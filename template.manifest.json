@@ -1,6 +1,6 @@
 {
-  "id": "minimal",
-  "name": "Balbina Safari (Astro)",
+  "id": "bs2027",
+  "name": "Balbina Safari 2027 (Astro)",
   "version": "0.2.0",
   "renderer": "astro",
   "contract": {
@@ -30,34 +30,86 @@
       "id": "home",
       "kind": "home",
       "sections": [
-        { "id": "hero", "type": "hero", "defaults": { "title": "Welcome", "kicker": "Tanzania" } },
-        { "id": "packages", "type": "list", "defaults": { "title": "Packages" } }
+        {
+          "id": "hero",
+          "type": "hero",
+          "defaults": {
+            "title": "Welcome",
+            "kicker": "Tanzania"
+          }
+        },
+        {
+          "id": "packages",
+          "type": "list",
+          "defaults": {
+            "title": "Packages"
+          }
+        }
       ],
-      "defaults": { "title": "Home" }
+      "defaults": {
+        "title": "Home"
+      }
     },
     {
       "id": "blog-list",
       "kind": "list",
-      "sections": [{ "id": "list", "type": "list", "defaults": { "title": "Journal" } }],
-      "defaults": { "title": "Journal" }
+      "sections": [
+        {
+          "id": "list",
+          "type": "list",
+          "defaults": {
+            "title": "Journal"
+          }
+        }
+      ],
+      "defaults": {
+        "title": "Journal"
+      }
     },
     {
       "id": "blog-detail",
       "kind": "detail",
-      "sections": [{ "id": "article", "type": "article" }],
-      "defaults": { "title": "Article" }
+      "sections": [
+        {
+          "id": "article",
+          "type": "article"
+        }
+      ],
+      "defaults": {
+        "title": "Article"
+      }
     },
     {
       "id": "item-list",
       "kind": "list",
-      "sections": [{ "id": "list", "type": "list", "defaults": { "title": "Resources" } }],
-      "defaults": { "title": "Resources" }
+      "sections": [
+        {
+          "id": "list",
+          "type": "list",
+          "defaults": {
+            "title": "Resources"
+          }
+        }
+      ],
+      "defaults": {
+        "title": "Resources"
+      }
     },
     {
       "id": "package-list",
       "kind": "list",
-      "sections": [{ "id": "list", "type": "list", "defaults": { "title": "Packages" } }],
-      "defaults": { "title": "Packages" }
+      "sections": [
+        {
+          "id": "list",
+          "type": "list",
+          "defaults": {
+            "title": "Packages"
+          }
+        }
+      ],
+      "defaults": {
+        "title": "Packages"
+      }
     }
   ]
 }

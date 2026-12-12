@@ -4,20 +4,16 @@ settings:
   autoInstallPeers: true
   excludeLinksFromLockfile: false
 
-overrides:
-  '@safari-systems-studio/schema': file:/tmp/sf-packs/safari-systems-studio-schema-0.1.0.tgz
-  '@safari-systems-studio/template-engine': file:/tmp/sf-packs/safari-systems-studio-template-engine-0.1.0.tgz
-
 importers:
 
   .:
     dependencies:
       '@safari-systems-studio/schema':
-        specifier: file:/tmp/sf-packs/safari-systems-studio-schema-0.1.0.tgz
-        version: file:../../../../tmp/sf-packs/safari-systems-studio-schema-0.1.0.tgz
+        specifier: ^0.1.0
+        version: 0.1.0
       '@safari-systems-studio/template-engine':
-        specifier: file:/tmp/sf-packs/safari-systems-studio-template-engine-0.1.0.tgz
-        version: file:../../../../tmp/sf-packs/safari-systems-studio-template-engine-0.1.0.tgz
+        specifier: ^0.1.0
+        version: 0.1.0
     devDependencies:
       typescript:
         specifier: ^7.0.2
@@ -25,13 +21,11 @@ importers:
 
 packages:
 
-  '@safari-systems-studio/schema@file:../../../../tmp/sf-packs/safari-systems-studio-schema-0.1.0.tgz':
-    resolution: {integrity: sha512-RJgy6sLmYSsSgBDbLECAhIZbkYmCU2qAgi6tK9z8s9JZ4gC1yZXUthutTseTfQ3ATGHrPcpl9a+sPjvkIIu2Cg==, tarball: file:../../../../tmp/sf-packs/safari-systems-studio-schema-0.1.0.tgz}
-    version: 0.1.0
+  '@safari-systems-studio/schema@0.1.0':
+    resolution: {integrity: sha512-RJgy6sLmYSsSgBDbLECAhIZbkYmCU2qAgi6tK9z8s9JZ4gC1yZXUthutTseTfQ3ATGHrPcpl9a+sPjvkIIu2Cg==, tarball: https://npm.pkg.github.com/download/@safari-systems-studio/schema/0.1.0/2ec66b866a5acab0962cb7ab54e9879c37a476e4}
 
-  '@safari-systems-studio/template-engine@file:../../../../tmp/sf-packs/safari-systems-studio-template-engine-0.1.0.tgz':
-    resolution: {integrity: sha512-VARXXpiazBmLBf3F8YSIjG9GLrQbBgNtNlJ2Wtvxgvv+rO23otxDjES8ORRWYhwhPmSzssv534nUrEgvpdl5Ow==, tarball: file:../../../../tmp/sf-packs/safari-systems-studio-template-engine-0.1.0.tgz}
-    version: 0.1.0
+  '@safari-systems-studio/template-engine@0.1.0':
+    resolution: {integrity: sha512-VARXXpiazBmLBf3F8YSIjG9GLrQbBgNtNlJ2Wtvxgvv+rO23otxDjES8ORRWYhwhPmSzssv534nUrEgvpdl5Ow==, tarball: https://npm.pkg.github.com/download/@safari-systems-studio/template-engine/0.1.0/4baf32838513ff2457ee0df9f5c90d60c45cd221}
 
   '@typescript/typescript-aix-ppc64@7.0.2':
     resolution: {integrity: sha512-MTKKkWB7p/0E9xi1d1tHtZ5PiLkGEMIq88pK2CubZjOsLtYTLqhgIgi6zepFa+9GHZ6h05NMCkQxGKiPXMxXtQ==}
@@ -163,13 +157,13 @@ packages:
 
 snapshots:
 
-  '@safari-systems-studio/schema@file:../../../../tmp/sf-packs/safari-systems-studio-schema-0.1.0.tgz':
+  '@safari-systems-studio/schema@0.1.0':
     dependencies:
       zod: 4.6.7
 
-  '@safari-systems-studio/template-engine@file:../../../../tmp/sf-packs/safari-systems-studio-template-engine-0.1.0.tgz':
+  '@safari-systems-studio/template-engine@0.1.0':
     dependencies:
-      '@safari-systems-studio/schema': file:../../../../tmp/sf-packs/safari-systems-studio-schema-0.1.0.tgz
+      '@safari-systems-studio/schema': 0.1.0
       zod: 4.6.7
 
   '@typescript/typescript-aix-ppc64@7.0.2':

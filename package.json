@@ -1,0 +1,22 @@
+{
+  "name": "@safari-systems-studio/template-minimal",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "preview": "node src/preview.mjs",
+    "build": "node src/build.mjs",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "node --test test/*.test.mjs"
+  },
+  "exports": {
+    "./manifest.json": "./template.manifest.json"
+  },
+  "dependencies": {
+    "@safari-systems-studio/template-engine": "^0.1.0",
+    "@safari-systems-studio/schema": "^0.1.0"
+  },
+  "devDependencies": {
+    "typescript": "^7.0.2"
+  }
+}

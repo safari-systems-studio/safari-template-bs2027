@@ -1,0 +1,62 @@
+{
+  "id": "minimal",
+  "name": "Minimal Safari",
+  "version": "0.1.0",
+  "contract": {
+    "contractVersion": "1.0",
+    "protocolVersion": "edit-bridge@1",
+    "input": "ContentBundle@1 + preview:boolean",
+    "output": {
+      "dist": "static",
+      "fieldAttribute": "data-field"
+    },
+    "commands": {
+      "build": "pnpm build"
+    },
+    "previewEndpoint": "http://127.0.0.1:8789"
+  },
+  "globals": {
+    "brand": "Balbina Safari",
+    "tagline": "Journeys in Tanzania",
+    "styles": {
+      "accent": "#8a6d3b",
+      "surface": "#f6f3ec",
+      "ink": "#23211d"
+    }
+  },
+  "pages": [
+    {
+      "id": "home",
+      "kind": "home",
+      "sections": [
+        { "id": "hero", "type": "hero", "defaults": { "title": "Welcome", "kicker": "Tanzania" } },
+        { "id": "packages", "type": "list", "defaults": { "title": "Packages" } }
+      ],
+      "defaults": { "title": "Home" }
+    },
+    {
+      "id": "blog-list",
+      "kind": "list",
+      "sections": [{ "id": "list", "type": "list", "defaults": { "title": "Journal" } }],
+      "defaults": { "title": "Journal" }
+    },
+    {
+      "id": "blog-detail",
+      "kind": "detail",
+      "sections": [{ "id": "article", "type": "article" }],
+      "defaults": { "title": "Article" }
+    },
+    {
+      "id": "item-list",
+      "kind": "list",
+      "sections": [{ "id": "list", "type": "list", "defaults": { "title": "Resources" } }],
+      "defaults": { "title": "Resources" }
+    },
+    {
+      "id": "package-list",
+      "kind": "list",
+      "sections": [{ "id": "list", "type": "list", "defaults": { "title": "Packages" } }],
+      "defaults": { "title": "Packages" }
+    }
+  ]
+}

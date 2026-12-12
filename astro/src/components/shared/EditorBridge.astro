@@ -1,0 +1,38 @@
+---
+import { isPreview } from "../../data/bridge.ts";
+const preview = isPreview();
+---
+
+{preview && (
+  <style is:inline>
+    [data-field]{cursor:pointer;transition:outline .1s,background .1s}
+    [data-field]:hover{outline:1px dashed #93c5fd;outline-offset:2px}
+    [data-field].hl{outline:2px solid #3b82f6;outline-offset:2px;background:rgba(59,130,246,.08)}
+  </style>
+  <script is:inline>
+    (() => {
+      const post = (type, payload = {}) => {
+        if (window.parent !== window) window.parent.postMessage({ source: 'sf-template', type, ...payload }, '*');
+      };
+      const closestField = (t) => t instanceof Element ? t.closest('[data-field]') : null;
+      document.addEventListener('click', (e) => {
+        const f = closestField(e.target);
+        if (f) { e.preventDefault(); e.stopPropagation(); post('field-select', { fieldId: f.getAttribute('data-field') }); }
+        else post('blank-click');
+      });
+      document.addEventListener('mouseover', (e) => { const f = closestField(e.target); if (f) post('field-hover', { fieldId: f.getAttribute('data-field') }); });
+      document.addEventListener('mouseout', () => post('field-hover', { fieldId: null }));
+      window.addEventListener('message', (e) => {
+        const d = e.data;
+        if (!d || d.source !== 'sf-workspace') return;
+        if (d.type === 'set-field') {
+          document.querySelectorAll('.hl').forEach((el) => el.classList.remove('hl'));
+          if (d.fieldId) document.querySelectorAll('[data-field]').forEach((el) => {
+            if (el.getAttribute('data-field') === d.fieldId) el.classList.add('hl');
+          });
+        }
+      });
+      post('ready');
+    })();
+  </script>
+)}

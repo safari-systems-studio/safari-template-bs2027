@@ -1,0 +1,53 @@
+{
+  "company": {
+    "brandName": "Balbina Safari",
+    "tagline": "The Safari of Your Dreams",
+    "domain": "balbinasafari.com",
+    "description": "Tanzania's premier tailor-made safari operator.",
+    "phone": "+255 653 486 509",
+    "registeredIn": "Arusha, Tanzania",
+    "socialMedia": {},
+    "values": [],
+    "stats": []
+  },
+  "destinations": [
+    {
+      "data": {
+        "name": "Serengeti",
+        "slug": "serengeti",
+        "tagline": "Endless plains",
+        "cardImage": "/images/photos/serengeti-card.jpg",
+        "heroImage": "",
+        "imageAlt": "Serengeti",
+        "location": "",
+        "description": "",
+        "highlights": [],
+        "bestSeason": "",
+        "featured": true,
+        "order": 10
+      }
+    }
+  ],
+  "journeys": [
+    {
+      "data": {
+        "title": "Northern Circuit",
+        "slug": "northern-circuit",
+        "tagline": "",
+        "duration": "7 Days",
+        "price": "From $4,500",
+        "cardImage": "/images/photos/journey-northern-circuit.jpg",
+        "heroImage": "",
+        "imageAlt": "Northern Circuit",
+        "overview": "Safari",
+        "highlights": [],
+        "itinerary": [],
+        "includes": [],
+        "excludes": [],
+        "featured": true,
+        "order": 10
+      }
+    }
+  ],
+  "values": {}
+}

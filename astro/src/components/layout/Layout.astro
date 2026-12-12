@@ -1,0 +1,74 @@
+---
+import { getCompany } from "../../data/site.ts";
+import EditorBridge from "../shared/EditorBridge.astro";
+import "../../styles/global.css";
+
+const company = getCompany();
+
+const siteUrl = `https://${company?.domain || "balbinasafari.com"}`;
+
+const {
+  title = `${company?.brandName || "Balbina Safari"} — ${company?.tagline || "The Safari of Your Dreams"}`,
+  description = company?.description?.split("\n")[0]?.trim() || "Tanzania's premier tailor-made safari operator. Private journeys across Serengeti, Ngorongoro, Tarangire and Lake Manyara.",
+  image = "/images/photos/hero.jpg",
+  url = siteUrl,
+} = Astro.props;
+
+// 社交平台要求 og:image / og:url 为绝对 URL,否则分享卡片不显示
+const absoluteImage = new URL(image, siteUrl).href;
+const absoluteUrl = new URL(url, siteUrl).href;
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+
+    <!-- Open Graph -->
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:image" content={absoluteImage} />
+    <meta property="og:url" content={absoluteUrl} />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={company?.brandName || "Balbina Safari"} />
+
+    <!-- Twitter -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={absoluteImage} />
+
+    <link rel="canonical" href={absoluteUrl} />
+
+    <!-- JSON-LD -->
+    <script type="application/ld+json" set:html={JSON.stringify({
+      "@context": "https://schema.org",
+      "@type": "TravelAgency",
+      "name": company?.brandName || "Balbina Safari",
+      "description": description,
+      "url": absoluteUrl,
+      "telephone": company?.phone,
+      "address": {
+        "@type": "PostalAddress",
+        "addressLocality": company?.registeredIn || "Arusha",
+        "addressCountry": "TZ",
+      },
+      "sameAs": [
+        company?.socialMedia?.facebook,
+        company?.socialMedia?.instagram,
+        company?.socialMedia?.youtube,
+      ].filter(Boolean),
+    })} />
+
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+
+    <!-- 字体通过 @fontsource 自托管 (global.css),不再请求 Google Fonts -->
+  </head>
+  <body class="font-sans text-brand-dark bg-white antialiased">
+    <slot />
+    <EditorBridge />
+  </body>
+</html>

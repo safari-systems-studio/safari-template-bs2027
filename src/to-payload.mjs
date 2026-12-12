@@ -1,0 +1,62 @@
+/** 把 ContentBundle (schema 0.2) 转成 Astro 组件期望的 site payload */
+export function bundleToPayload(bundle, values = {}) {
+  // pageOverrides 里 pageId='home' 的 values.company 是 workspace 编辑的真实公司数据
+  const homeOverride = (bundle.pageOverrides ?? [])
+    .filter((o) => o.deletedAt === null && o.pageId === 'home')
+    .sort((a, b) => b.updatedAt - a.updatedAt)[0];
+  const mergedValues = { ...(homeOverride?.values ?? {}), ...values };
+  const company = mergedValues.company ?? {
+    brandName: 'Balbina Safari',
+    tagline: 'The Safari of Your Dreams',
+    domain: 'balbinasafari.com',
+    description: 'Tanzania\'s premier tailor-made safari operator.',
+    phone: '+255 653 486 509',
+    registeredIn: 'Arusha, Tanzania',
+    socialMedia: {},
+    values: [],
+    stats: [],
+  };
+
+  const destinations = (bundle.items ?? [])
+    .filter((i) => i.deletedAt === null)
+    .map((i) => ({
+      data: {
+        name: i.name,
+        slug: i.slug,
+        tagline: i.tagline ?? '',
+        cardImage: i.cardImage ?? i.heroImage ?? '/images/photos/serengeti-card.jpg',
+        heroImage: i.heroImage ?? '',
+        imageAlt: i.imageAlt ?? i.name,
+        location: i.location ?? i.category,
+        description: i.description,
+        highlights: i.highlights ?? [],
+        bestSeason: i.bestSeason ?? '',
+        featured: i.featured ?? true,
+        order: i.order ?? 10,
+      },
+    }));
+
+  const journeys = (bundle.packages ?? [])
+    .filter((p) => p.deletedAt === null)
+    .map((p) => ({
+      data: {
+        title: p.title,
+        slug: p.slug,
+        tagline: p.tagline ?? '',
+        duration: `${p.days} Days`,
+        price: p.price ?? '',
+        cardImage: p.cardImage ?? p.heroImage ?? '/images/photos/journey-northern-circuit.jpg',
+        heroImage: p.heroImage ?? '',
+        imageAlt: p.imageAlt ?? p.title,
+        overview: p.overview ?? p.body,
+        highlights: p.highlights ?? [],
+        itinerary: p.itinerary ?? [],
+        includes: p.includes ?? [],
+        excludes: p.excludes ?? [],
+        featured: p.featured ?? true,
+        order: p.order ?? 10,
+      },
+    }));
+
+  return { company, destinations, journeys, values: mergedValues };
+}

@@ -1,0 +1,49 @@
+---
+// SectionHeader.astro — 通用板块标题
+// 装饰线 + 标签 + 装饰线 + h2 + 可选描述 + 可选「All →」链接
+interface Props {
+  label: string;
+  title: string;         // 支持 HTML（如 <br>）
+  description?: string;
+  variant?: 'default' | 'dark';
+  linkHref?: string;
+  linkLabel?: string;
+}
+
+const {
+  label,
+  title,
+  description,
+  variant = 'default',
+  linkHref,
+  linkLabel,
+} = Astro.props;
+
+const h2Color = variant === 'dark' ? 'text-white' : 'text-brand-dark';
+const descColor = variant === 'dark' ? 'text-white/50' : 'text-brand-gray';
+---
+
+<div class="text-center">
+  <div class="flex items-center justify-center gap-3 mb-3">
+    <span class="block w-8 h-0.5 bg-brand-gold" aria-hidden="true"></span>
+    <span class="text-base tracking-[0.25em] uppercase text-brand-gold font-bold">{label}</span>
+    <span class="block w-8 h-0.5 bg-brand-gold" aria-hidden="true"></span>
+  </div>
+  <h2 class={`font-serif text-3xl md:text-4xl xl:text-5xl ${h2Color} mt-2`}>
+    <Fragment set:html={title} />
+  </h2>
+  {description && (
+    <p class={`${descColor} mt-4 max-w-xl mx-auto text-base leading-relaxed`}>
+      {description}
+    </p>
+  )}
+  {linkHref && linkLabel && (
+    <a
+      href={linkHref}
+      class="inline-flex items-center gap-1.5 text-brand-gold text-sm font-bold tracking-tight hover:text-brand-dark transition-colors mt-4 border-b border-brand-gold hover:border-brand-dark pb-0.5"
+    >
+      {linkLabel}
+      <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+    </a>
+  )}
+</div>

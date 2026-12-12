@@ -1,0 +1,57 @@
+/* 自托管字体 (替代 Google Fonts CDN) */
+@import "@fontsource/playfair-display/400.css";
+@import "@fontsource/playfair-display/400-italic.css";
+@import "@fontsource/playfair-display/700.css";
+@import "@fontsource/playfair-display/700-italic.css";
+@import "@fontsource/lato/300.css";
+@import "@fontsource/lato/400.css";
+@import "@fontsource/lato/700.css";
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ========================================
+   全局基础
+   ======================================== */
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    font-family: Lato, system-ui, sans-serif;
+    color: #1A2F22;
+    background: #fff;
+  }
+
+  ::selection {
+    background: rgba(193, 155, 108, 0.3);
+    color: #1A2F22;
+  }
+}
+
+/* ========================================
+   通用工具类
+   ======================================== */
+.section-pad {
+  max-width: 80rem;
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: 1rem;
+  padding-right: 1rem;
+}
+@media (min-width: 640px) {
+  .section-pad {
+    padding-left: 1.5rem;
+    padding-right: 1.5rem;
+  }
+}
+@media (min-width: 1024px) {
+  .section-pad {
+    padding-left: 2rem;
+    padding-right: 2rem;
+  }
+}

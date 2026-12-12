@@ -1,45 +1,63 @@
-import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { spawnSync } from 'node:child_process';
+import { cpSync, mkdirSync, readFileSync, rmSync, writeFileSync, existsSync, readdirSync } from 'node:fs';
 import path from 'node:path';
-import { pathToFileURL } from 'node:url';
-import { renderPage } from '@safari-systems-studio/template-engine';
-import { manifest, render, pagesFor, withSlug } from './index.ts';
+import { fileURLToPath, pathToFileURL } from 'node:url';
+import { bundleToPayload } from './to-payload.mjs';
 
-const url = import.meta.url;
+const here = path.dirname(fileURLToPath(import.meta.url));
+const root = path.resolve(here, '..');
+const astroDir = path.join(root, 'astro');
+const payloadPath = path.join(astroDir, 'src/data/payload.json');
 
-function readBundle(argv) {
-  const idx = argv.indexOf('--bundle');
-  if (idx === -1 || !argv[idx + 1]) throw new Error('usage: build --bundle <bundle.json> --out <dir>');
-  return JSON.parse(readFileSync(argv[idx + 1], 'utf8'));
+function arg(argv, name) {
+  const i = argv.indexOf(name);
+  return i === -1 ? null : argv[i + 1];
 }
 
-function outDir(argv) {
-  const idx = argv.indexOf('--out');
-  if (idx === -1 || !argv[idx + 1]) throw new Error('usage: build --bundle <bundle.json> --out <dir>');
-  return argv[idx + 1];
-}
-
-export function build(bundle, out) {
-  mkdirSync(out, { recursive: true });
-  const written = [];
-  for (const page of pagesFor(bundle)) {
-    const target = path.join(out, page.path);
-    mkdirSync(path.dirname(target), { recursive: true });
-    const source = page.slug ? withSlug(bundle, page.slug) : bundle;
-    const { html } = renderPage(manifest, source, page.pageId, (ctx) => render(ctx, false));
-    writeFileSync(target, html);
-    written.push(page.path);
+/** 跑 Astro 编译；沙箱会拦截 Astro 清理空目录（EISDIR），产物已生成时容忍 */
+function runAstro(env = {}) {
+  const result = spawnSync('pnpm', ['astro:build'], {
+    cwd: root,
+    encoding: 'utf8',
+    env: { ...process.env, ...env },
+  });
+  const html = path.join(astroDir, 'dist/index.html');
+  if (!existsSync(html)) {
+    throw new Error(`astro build failed: ${result.stderr || result.stdout || `status ${result.status}`}`);
   }
-  return written;
+  return path.join(astroDir, 'dist');
 }
 
-if (process.argv[1] && pathToFileURL(process.argv[1]).href === url) {
-  const hasArgs = process.argv.includes('--bundle');
-  // 无参数时也产出可运行空站点，供 turbo build 自检；契约调用必须显式传 bundle
+function collectFiles(dir, base = dir) {
+  const files = [];
+  for (const entry of readdirSync(dir, { withFileTypes: true })) {
+    const full = path.join(dir, entry.name);
+    if (entry.isDirectory()) files.push(...collectFiles(full, base));
+    else files.push(path.relative(base, full).split(path.sep).join('/'));
+  }
+  return files;
+}
+
+export function build(bundle, out, values = {}) {
+  mkdirSync(out, { recursive: true });
+  writeFileSync(payloadPath, JSON.stringify(bundleToPayload(bundle, values), null, 2));
+  const dist = runAstro({ PREVIEW: 'false' });
+  for (const rel of collectFiles(dist)) {
+    const target = path.join(out, rel);
+    mkdirSync(path.dirname(target), { recursive: true });
+    cpSync(path.join(dist, rel), target);
+  }
+  return collectFiles(dist).filter((f) => f.endsWith('.html'));
+}
+
+if (process.argv[1] && pathToFileURL(process.argv[1]).href === import.meta.url) {
+  const bundleArg = arg(process.argv, '--bundle');
+  const outArg = arg(process.argv, '--out');
   let bundle;
   let out;
-  if (hasArgs) {
-    bundle = readBundle(process.argv);
-    out = outDir(process.argv);
+  if (bundleArg && outArg) {
+    bundle = JSON.parse(readFileSync(bundleArg, 'utf8'));
+    out = outArg;
   } else {
     const { emptyBundle } = await import('@safari-systems-studio/schema');
     bundle = emptyBundle();

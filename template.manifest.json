@@ -1,11 +1,12 @@
 {
   "id": "minimal",
-  "name": "Minimal Safari",
-  "version": "0.1.0",
+  "name": "Balbina Safari (Astro)",
+  "version": "0.2.0",
+  "renderer": "astro",
   "contract": {
     "contractVersion": "1.0",
     "protocolVersion": "edit-bridge@1",
-    "input": "ContentBundle@1 + preview:boolean",
+    "input": "ContentBundle@0.2 + preview:boolean",
     "output": {
       "dist": "static",
       "fieldAttribute": "data-field"

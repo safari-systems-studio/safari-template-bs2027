@@ -1,0 +1,92 @@
+---
+import { getCompany } from "../../data/site.ts";
+import Button from "../shared/Button.astro";
+
+const company = getCompany();
+const brandName = company?.brandName || "Balbina Safari";
+---
+
+<header class="bg-brand-dark">
+  <div class="section-pad flex items-center justify-between py-4">
+    <!-- Logo -->
+    <a href="/" class="flex items-center gap-3 group">
+      <span class="font-serif text-2xl lg:text-3xl text-white group-hover:text-brand-gold transition-colors">
+        {brandName}
+      </span>
+    </a>
+
+    <!-- Desktop Nav -->
+    <nav class="hidden lg:flex items-center gap-8">
+      <a href="/destinations" class="text-white/70 hover:text-brand-gold transition-colors text-sm tracking-wide uppercase">
+        Destinations
+      </a>
+      <a href="/journeys" class="text-white/70 hover:text-brand-gold transition-colors text-sm tracking-wide uppercase">
+        Journeys
+      </a>
+      <a href="/about" class="text-white/70 hover:text-brand-gold transition-colors text-sm tracking-wide uppercase">
+        About
+      </a>
+      <a href="/contact" class="text-white/70 hover:text-brand-gold transition-colors text-sm tracking-wide uppercase">
+        Contact
+      </a>
+      <Button href="/contact" variant="gold" size="sm">
+        Plan My Safari
+      </Button>
+    </nav>
+
+    <!-- Mobile Hamburger -->
+    <button
+      id="mobile-toggle"
+      class="lg:hidden flex flex-col gap-1.5 p-2"
+      aria-label="Toggle menu"
+    >
+      <span class="block w-6 h-0.5 bg-white transition-transform duration-300"></span>
+      <span class="block w-6 h-0.5 bg-white transition-opacity duration-300"></span>
+      <span class="block w-6 h-0.5 bg-white transition-transform duration-300"></span>
+    </button>
+  </div>
+
+  <!-- Mobile Menu -->
+  <div
+    id="mobile-menu"
+    class="lg:hidden hidden bg-brand-dark border-t border-white/10"
+  >
+    <nav class="section-pad py-6 flex flex-col gap-4">
+      <a href="/destinations" class="text-white/80 hover:text-brand-gold transition-colors text-lg">
+        Destinations
+      </a>
+      <a href="/journeys" class="text-white/80 hover:text-brand-gold transition-colors text-lg">
+        Journeys
+      </a>
+      <a href="/about" class="text-white/80 hover:text-brand-gold transition-colors text-lg">
+        About
+      </a>
+      <a href="/contact" class="text-white/80 hover:text-brand-gold transition-colors text-lg">
+        Contact
+      </a>
+      <Button href="/contact" variant="gold" size="md" class="mt-2">
+        Plan My Safari
+      </Button>
+    </nav>
+  </div>
+</header>
+
+<script>
+  const toggle = document.getElementById("mobile-toggle");
+  const menu = document.getElementById("mobile-menu");
+  if (toggle && menu) {
+    toggle.addEventListener("click", () => {
+      menu.classList.toggle("hidden");
+      const spans = toggle.querySelectorAll("span");
+      if (!menu.classList.contains("hidden")) {
+        spans[0].style.transform = "rotate(45deg) translate(5px, 5px)";
+        spans[1].style.opacity = "0";
+        spans[2].style.transform = "rotate(-45deg) translate(5px, -5px)";
+      } else {
+        spans[0].style.transform = "";
+        spans[1].style.opacity = "";
+        spans[2].style.transform = "";
+      }
+    });
+  }
+</script>

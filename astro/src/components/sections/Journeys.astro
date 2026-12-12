@@ -1,0 +1,80 @@
+---
+import SectionHeader from "./SectionHeader.astro";
+import Button from "../shared/Button.astro";
+
+interface Journey {
+  data: {
+    title: string;
+    slug: string;
+    tagline: string;
+    duration: string;
+    price: string;
+    cardImage: string;
+    imageAlt: string;
+    overview: string;
+    highlights: string[];
+  };
+}
+
+const { journeys = [] } = Astro.props as { journeys: Journey[] };
+---
+
+<section class="py-16 lg:py-24 bg-brand-bg">
+  <div class="section-pad">
+    <SectionHeader
+      label="Our Journeys"
+      title="Safari Itineraries"
+      description="Each itinerary is a starting point — we tailor every detail to your dates, budget, and interests."
+      href="/journeys"
+      linkLabel="View All Journeys"
+    />
+
+    <div class="grid gap-6 md:grid-cols-2 lg:grid-cols-4 mt-10">
+      {journeys.map((j) => (
+        <a
+          href={`/journeys/${j.data.slug}`}
+          class="group block bg-white rounded-sm overflow-hidden shadow-sm hover:shadow-lg transition-all duration-300"
+        >
+          <div class="relative overflow-hidden aspect-[4/3]">
+            <img
+              src={j.data.cardImage}
+              alt={j.data.imageAlt}
+              class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
+            />
+            <div class="absolute top-3 left-3">
+              <span class="bg-brand-gold text-white text-xs font-semibold px-2.5 py-1 rounded-sm">
+                {j.data.duration}
+              </span>
+            </div>
+            <div class="absolute bottom-3 right-3">
+              <span class="bg-black/60 text-white text-xs px-2.5 py-1 rounded-sm">
+                {j.data.price}
+              </span>
+            </div>
+          </div>
+          <div class="p-4">
+            <h3 class="font-serif text-lg text-brand-dark mb-1 group-hover:text-brand-gold transition-colors">
+              {j.data.title}
+            </h3>
+            <p class="text-brand-gold/80 text-sm font-serif italic mb-2">
+              {j.data.tagline}
+            </p>
+            <p class="text-brand-gray/60 text-xs line-clamp-2 leading-relaxed">
+              {j.data.overview}
+            </p>
+            <div class="mt-3 flex items-center gap-1 text-brand-gold text-sm group-hover:gap-2 transition-all">
+              <span class="text-xs tracking-wide uppercase">View Details</span>
+              <span>&rarr;</span>
+            </div>
+          </div>
+        </a>
+      ))}
+    </div>
+
+    {journeys.length === 0 && (
+      <div class="text-center py-12">
+        <p class="text-brand-gray/60">No journeys found.</p>
+      </div>
+    )}
+  </div>
+</section>

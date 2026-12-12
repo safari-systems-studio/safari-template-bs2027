@@ -1,0 +1,64 @@
+---
+import SectionHeader from "./SectionHeader.astro";
+import Button from "../shared/Button.astro";
+
+interface Destination {
+  data: {
+    name: string;
+    slug: string;
+    tagline: string;
+    cardImage: string;
+    imageAlt: string;
+    location: string;
+  };
+}
+
+const { destinations = [] } = Astro.props as { destinations: Destination[] };
+---
+
+<section class="py-16 lg:py-24 bg-brand-bg">
+  <div class="section-pad">
+    <SectionHeader
+      label="Where We Go"
+      title="Our Destinations"
+      description="Four iconic parks on Tanzania's legendary Northern Circuit — each with its own character, united by extraordinary wildlife."
+      href="/destinations"
+      linkLabel="View All Destinations"
+    />
+
+    <div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-4 mt-10">
+      {destinations.map((dest) => (
+        <a
+          href={`/destinations/${dest.data.slug}`}
+          class="group block bg-white rounded-sm overflow-hidden shadow-sm hover:shadow-lg transition-all duration-300"
+        >
+          <div class="relative overflow-hidden aspect-[3/4]">
+            <img
+              src={dest.data.cardImage}
+              alt={dest.data.imageAlt}
+              class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
+            />
+            <div class="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent"></div>
+            <div class="absolute bottom-0 left-0 right-0 p-4">
+              <p class="text-brand-gold/80 text-xs tracking-widest uppercase mb-1">
+                {dest.data.location}
+              </p>
+              <h3 class="font-serif text-lg lg:text-xl text-white leading-tight">
+                {dest.data.name}
+              </h3>
+              <p class="text-white/70 text-sm mt-1 font-serif italic">
+                {dest.data.tagline}
+              </p>
+            </div>
+          </div>
+        </a>
+      ))}
+    </div>
+
+    {destinations.length === 0 && (
+      <div class="text-center py-12">
+        <p class="text-brand-gray/60">No destinations found.</p>
+      </div>
+    )}
+  </div>
+</section>

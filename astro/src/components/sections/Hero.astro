@@ -1,0 +1,62 @@
+---
+import { getCompany } from "../../data/site.ts";
+import Button from "../shared/Button.astro";
+
+const company = getCompany();
+const brandName = company?.brandName || "Balbina Safari";
+const tagline = company?.tagline || "The Safari of Your Dreams";
+---
+
+<section class="bg-brand-bg">
+  <div class="section-pad py-20 lg:py-28">
+    <div class="grid lg:grid-cols-[5fr_4fr] gap-12 items-center">
+      <!-- Left: Video -->
+      <div class="overflow-hidden rounded-sm">
+        <video
+          src="/images/photos/hero.mp4"
+          poster="/images/photos/hero.jpg"
+          autoplay
+          loop
+          muted
+          playsinline
+          preload="metadata"
+          class="w-full h-auto hover:scale-105 transition-transform duration-700"
+        ></video>
+      </div>
+
+      <!-- Right: Text -->
+      <div class="max-w-xl">
+        <p class="text-brand-gold text-sm tracking-widest uppercase mb-3">
+          {brandName}
+        </p>
+        <h1 class="font-serif text-4xl lg:text-5xl xl:text-6xl text-brand-dark leading-tight mb-6">
+          {tagline}
+        </h1>
+        <p class="text-brand-gray/80 text-lg leading-relaxed mb-8">
+          From the endless Serengeti plains to the ancient Ngorongoro Crater.
+          Private guides, hand-picked lodges, and journeys designed around you —
+          by a Tanzanian team that knows the bush like home.
+        </p>
+        <div class="flex flex-wrap gap-4">
+          <Button href="/journeys" variant="primary" size="lg">
+            Explore Journeys
+          </Button>
+          <Button href="/contact" variant="secondary" size="lg">
+            Plan Your Safari
+          </Button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Rating bar at bottom -->
+    <div class="mt-12 pt-8 border-t border-brand-lightGray flex flex-col items-center gap-2">
+      <div class="flex items-center gap-2">
+        <span class="text-brand-gold text-sm">&#9733;&#9733;&#9733;&#9733;&#9733;</span>
+        <span class="text-brand-dark/70 text-xs">4.9 / 5</span>
+      </div>
+      <div class="text-brand-dark/50 text-xs">
+        Trusted by travellers worldwide
+      </div>
+    </div>
+  </div>
+</section>

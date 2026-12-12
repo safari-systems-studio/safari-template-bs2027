@@ -1,0 +1,37 @@
+---
+import { getCompany } from "../../data/site.ts";
+import Button from "../shared/Button.astro";
+
+const company = getCompany();
+---
+
+<section class="py-16 lg:py-24 bg-white">
+  <div class="section-pad text-center">
+    <p class="text-brand-gold text-sm tracking-widest uppercase mb-3">
+      Why Travel With Us
+    </p>
+    <h2 class="font-serif text-3xl lg:text-4xl text-brand-dark mb-6 text-center">
+      Trusted by Travellers Worldwide
+    </h2>
+
+    <!-- Stats -->
+    <div class="grid grid-cols-2 md:grid-cols-4 gap-8 max-w-3xl mx-auto mt-10">
+      {company?.stats && company.stats.map((s: any) => (
+        <div>
+          <p class="font-serif text-4xl lg:text-5xl text-brand-gold mb-2">
+            {s.value}
+          </p>
+          <p class="text-brand-gray/60 text-sm tracking-wider uppercase">
+            {s.label}
+          </p>
+        </div>
+      ))}
+    </div>
+
+    <div class="mt-12">
+      <Button href="/about" variant="secondary" size="md">
+        Learn More About Us
+      </Button>
+    </div>
+  </div>
+</section>

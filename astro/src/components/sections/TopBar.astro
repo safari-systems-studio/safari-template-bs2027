@@ -1,0 +1,20 @@
+---
+import { getCompany } from "../../data/site.ts";
+
+const company = getCompany();
+---
+
+<div class="bg-brand-dark border-b border-white/10">
+  <div class="section-pad flex items-center justify-end gap-6 py-2 text-xs text-white/50">
+    <a href={`https://wa.me/${company?.whatsapp?.replace(/\s|\+/g, "") || ""}`}
+       target="_blank" rel="noopener noreferrer"
+       class="hover:text-brand-gold transition-colors">
+      {company?.whatsapp || "+255 653 486 509"}
+    </a>
+    <span class="text-white/20">|</span>
+    <span>{company?.registeredIn || "Arusha, Tanzania"}</span>
+    <span class="text-white/20">|</span>
+    <a href="/about" class="hover:text-brand-gold transition-colors">About</a>
+    <a href="/contact" class="hover:text-brand-gold transition-colors">Contact</a>
+  </div>
+</div>

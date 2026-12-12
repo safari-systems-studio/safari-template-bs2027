@@ -1,0 +1,36 @@
+---
+import Layout from "../components/layout/Layout.astro";
+import TopBar from "../components/sections/TopBar.astro";
+import Header from "../components/sections/Header.astro";
+import Hero from "../components/sections/Hero.astro";
+import ValueProps from "../components/sections/ValueProps.astro";
+import Destinations from "../components/sections/Destinations.astro";
+import Journeys from "../components/sections/Journeys.astro";
+import AboutTestimonial from "../components/sections/AboutTestimonial.astro";
+import CTASection from "../components/sections/CTASection.astro";
+import Footer from "../components/sections/Footer.astro";
+import { getDestinations, getJourneys, value } from "../data/site.ts";
+import { getFieldAttrs } from "../data/bridge.ts";
+
+const field = (id: string) => getFieldAttrs(id);
+const featuredDestinations = getDestinations()
+  .filter((d) => d.data.featured)
+  .sort((a, b) => (a.data.order ?? 10) - (b.data.order ?? 10));
+const featuredJourneys = getJourneys()
+  .filter((j) => j.data.featured)
+  .sort((a, b) => (a.data.order ?? 10) - (b.data.order ?? 10));
+---
+
+<Layout title={value('title', 'Balbina Safari — The Safari You Have Been Dreaming Of')}>
+  <TopBar />
+  <Header />
+  <main>
+    <Hero />
+    <ValueProps />
+    <div {...field('destinations')}><Destinations destinations={featuredDestinations} /></div>
+    <div {...field('journeys')}><Journeys journeys={featuredJourneys} /></div>
+    <AboutTestimonial />
+    <CTASection />
+  </main>
+  <Footer />
+</Layout>

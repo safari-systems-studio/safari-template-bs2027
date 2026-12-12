@@ -1,0 +1,28 @@
+---
+import Button from "../shared/Button.astro";
+---
+
+<section
+  class="relative py-20 lg:py-28 bg-cover bg-center lg:bg-fixed"
+  style="background-image: url('/images/photos/serengeti-hero.jpg');"
+>
+  <div class="absolute inset-0 bg-black/60"></div>
+  <div class="section-pad relative z-10 text-center">
+    <h2 class="font-serif text-3xl lg:text-5xl text-white mb-6 max-w-3xl mx-auto text-center">
+      Ready to Experience the Safari You Have Been Dreaming Of?
+    </h2>
+    <p class="text-white/70 text-lg mb-8 max-w-xl mx-auto">
+      Every great safari begins with a conversation. Let our Arusha-based team
+      design the perfect Tanzanian journey for you.
+    </p>
+    <div class="flex flex-wrap gap-4 justify-center">
+      <Button href="/contact" variant="primary" size="lg">
+        Start Planning
+      </Button>
+      <Button href="/journeys" variant="secondary" size="lg"
+        class="bg-transparent border-white/30 text-white hover:bg-white/10">
+        Browse Journeys
+      </Button>
+    </div>
+  </div>
+</section>

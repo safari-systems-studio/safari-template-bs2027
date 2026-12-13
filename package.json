@@ -9,7 +9,8 @@
     "preview": "node src/preview.mjs",
     "build": "node src/build.mjs",
     "typecheck": "tsc -p tsconfig.json --noEmit",
-    "test": "node --test test/*.test.mjs"
+    "test": "node --test test/*.test.mjs",
+    "dev": "astro dev --root astro --host localhost --port 8789"
   },
   "exports": {
     "./manifest.json": "./template.manifest.json"

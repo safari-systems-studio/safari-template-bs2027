@@ -6,5 +6,8 @@ export function isPreview(): boolean {
 }
 
 export function getFieldAttrs(id: string): Record<string, string> {
-  return preview ? { 'data-field': id } : {};
+  return preview ? { 'data-field': id, 'data-slot': id } : {};
 }
+
+/** 字段级标记：绑定到具体元素（老版 fieldAttrs 惯例） */
+export const fieldAttrs = getFieldAttrs;

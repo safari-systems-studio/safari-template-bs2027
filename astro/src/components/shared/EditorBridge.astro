@@ -27,9 +27,11 @@ const preview = isPreview();
         if (!d || d.source !== 'sf-workspace') return;
         if (d.type === 'set-field') {
           document.querySelectorAll('.hl').forEach((el) => el.classList.remove('hl'));
-          if (d.fieldId) document.querySelectorAll('[data-field]').forEach((el) => {
-            if (el.getAttribute('data-field') === d.fieldId) el.classList.add('hl');
-          });
+          if (d.fieldId) {
+            const matches = [...document.querySelectorAll('[data-field]')].filter((el) => el.getAttribute('data-field') === d.fieldId);
+            matches.forEach((el) => el.classList.add('hl'));
+            matches[0]?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          }
         }
       });
       post('ready');

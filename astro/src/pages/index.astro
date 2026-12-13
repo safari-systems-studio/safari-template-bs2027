@@ -25,7 +25,7 @@ const featuredJourneys = getJourneys()
   <TopBar />
   <Header />
   <main>
-    <div {...field('hero.title')}><Hero /></div>
+    <Hero />
     <div {...field('valueProps')}><ValueProps /></div>
     <div {...field('destinations')}><Destinations destinations={featuredDestinations} /></div>
     <div {...field('journeys')}><Journeys journeys={featuredJourneys} /></div>

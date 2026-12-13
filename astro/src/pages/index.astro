@@ -25,12 +25,12 @@ const featuredJourneys = getJourneys()
   <TopBar />
   <Header />
   <main>
-    <Hero />
-    <ValueProps />
+    <div {...field('hero.title')}><Hero /></div>
+    <div {...field('valueProps')}><ValueProps /></div>
     <div {...field('destinations')}><Destinations destinations={featuredDestinations} /></div>
     <div {...field('journeys')}><Journeys journeys={featuredJourneys} /></div>
-    <AboutTestimonial />
-    <CTASection />
+    <div {...field('home.testimonialStats.1')}><AboutTestimonial /></div>
+    <div {...field('cta')}><CTASection /></div>
   </main>
   <Footer />
 </Layout>

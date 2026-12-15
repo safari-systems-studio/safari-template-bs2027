@@ -27,7 +27,7 @@ const destList = allDests.map((d) => ({
         <a {...fieldAttrs('globals.brandName')} href="/" class="font-serif text-2xl text-white hover:text-brand-gold transition-colors">
           {brandName}
         </a>
-        <p {...fieldAttrs('globals.description')} class="text-white/50 text-sm mt-3 leading-relaxed max-w-xs">
+        <p {...fieldAttrs('frame.footer.description')} class="text-white/50 text-sm mt-3 leading-relaxed max-w-xs">
           {shortDesc}
         </p>
         <!-- Social Icons -->
@@ -58,7 +58,7 @@ const destList = allDests.map((d) => ({
         <h4 class="font-serif text-lg text-white mb-4">Explore</h4>
         <ul class="space-y-2.5">
           <li><a href="/destinations" class="text-white/50 hover:text-brand-gold transition-colors text-sm">Destinations</a></li>
-          <li><a href="/journeys" class="text-white/50 hover:text-brand-gold transition-colors text-sm">Safari Journeys</a></li>
+          <li><a href="/packages" class="text-white/50 hover:text-brand-gold transition-colors text-sm">Safari Packages</a></li>
           <li><a href="/about" class="text-white/50 hover:text-brand-gold transition-colors text-sm">About Us</a></li>
           <li><a href="/contact" class="text-white/50 hover:text-brand-gold transition-colors text-sm">Contact</a></li>
         </ul>
@@ -117,8 +117,8 @@ const destList = allDests.map((d) => ({
 
     <!-- Bottom Bar -->
     <div class="border-t border-white/10 pt-6 flex flex-col sm:flex-row justify-between items-center gap-3">
-      <p class="text-white/30 text-xs">
-        &copy; {new Date().getFullYear()} <span {...fieldAttrs('globals.brandName')}>{brandName}</span>. All rights reserved.
+      <p {...fieldAttrs('frame.copyright.text')} class="text-white/30 text-xs">
+        &copy; {new Date().getFullYear()} {brandName}. All rights reserved.
       </p>
       <p class="text-white/30 text-xs">
         <a href={company?.socialMedia?.facebook || "#"} class="hover:text-brand-gold transition-colors">Facebook</a>

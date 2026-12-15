@@ -5,11 +5,11 @@ import Header from "../components/sections/Header.astro";
 import Hero from "../components/sections/Hero.astro";
 import ValueProps from "../components/sections/ValueProps.astro";
 import Destinations from "../components/sections/Destinations.astro";
-import Journeys from "../components/sections/Journeys.astro";
+import Packages from "../components/sections/Packages.astro";
 import AboutTestimonial from "../components/sections/AboutTestimonial.astro";
 import CTASection from "../components/sections/CTASection.astro";
 import Footer from "../components/sections/Footer.astro";
-import { getDestinations, getJourneys, value } from "../data/site.ts";
+import { getDestinations, getPackages, value } from "../data/site.ts";
 import { getFieldAttrs } from "../data/bridge.ts";
 import { sectionFieldId } from "../data/site.ts";
 
@@ -18,7 +18,7 @@ const heroFieldPrefix = sectionFieldId('home', 'hero');
 const featuredDestinations = getDestinations()
   .filter((d) => d.data.featured)
   .sort((a, b) => (a.data.order ?? 10) - (b.data.order ?? 10));
-const featuredJourneys = getJourneys()
+const featuredPackages = getPackages()
   .filter((j) => j.data.featured)
   .sort((a, b) => (a.data.order ?? 10) - (b.data.order ?? 10));
 ---
@@ -30,7 +30,7 @@ const featuredJourneys = getJourneys()
     <Hero fieldPrefix={heroFieldPrefix} />
     <div {...field('valueProps')}><ValueProps /></div>
     <div {...field('destinations')}><Destinations destinations={featuredDestinations} /></div>
-    <div {...field('journeys')}><Journeys journeys={featuredJourneys} /></div>
+    <div {...field('packages')}><Packages packages={featuredPackages} /></div>
     <div {...field('home.testimonialStats.1')}><AboutTestimonial /></div>
     <div {...field('cta')}><CTASection /></div>
   </main>

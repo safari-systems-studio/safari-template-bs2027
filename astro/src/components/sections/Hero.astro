@@ -8,7 +8,7 @@ const f = (prop: string) => fieldAttrs(`${fieldPrefix}.${prop}`);
 const company = getCompany();
 const brandName = eyebrow ?? company?.brandName ?? "Balbina Safari";
 const tagline = title ?? company?.tagline ?? "The Safari of Your Dreams";
-const bodyText = body ?? "From the endless Serengeti plains to the ancient Ngorongoro Crater. Private guides, hand-picked lodges, and journeys designed around you — by a Tanzanian team that knows the bush like home.";
+const bodyText = body ?? "From the endless Serengeti plains to the ancient Ngorongoro Crater. Private guides, hand-picked lodges, and packages designed around you — by a Tanzanian team that knows the bush like home.";
 ---
 
 <section class="bg-brand-bg">
@@ -40,8 +40,8 @@ const bodyText = body ?? "From the endless Serengeti plains to the ancient Ngoro
           {bodyText}
         </p>
         <div class="flex flex-wrap gap-4">
-          <span {...f('cta1Label')}><Button href="/journeys" variant="primary" size="lg">
-            Explore Journeys
+          <span {...f('cta1Label')}><Button href="/packages" variant="primary" size="lg">
+            Explore Packages
           </Button></span>
           <span {...f('cta2Label')}><Button href="/contact" variant="secondary" size="lg">
             Plan Your Safari

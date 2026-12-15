@@ -42,6 +42,6 @@ pnpm preview     # 起预览服务
 
 ## 已知边界
 
-- 当前只实现首页（index.astro）；about/contact/destinations/journeys 详情页待迁移
+- 当前只实现首页（index.astro）；about/contact/destinations/packages 详情页待迁移
 - 预览每次请求都跑一次 `astro build`（约 2 秒）；后续可优化为 payload 热更新
 - Tailwind config 在仓库根和 astro/ 各一份（cwd 兼容），改主题要同步两处

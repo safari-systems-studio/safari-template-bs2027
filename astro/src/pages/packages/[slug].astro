@@ -6,11 +6,11 @@ import Hero from "../../components/sections/Hero.astro";
 import Detail from "../../components/sections/Detail.astro";
 import CTASection from "../../components/sections/CTASection.astro";
 import Footer from "../../components/sections/Footer.astro";
-import { getJourneys, sectionFieldId } from "../../data/site.ts";
+import { getPackages, sectionFieldId } from "../../data/site.ts";
 import { getFieldAttrs } from "../../data/bridge.ts";
 
 export function getStaticPaths() {
-  return getJourneys().map((entry) => ({
+  return getPackages().map((entry) => ({
     params: { slug: entry.data.slug },
     props: { item: entry.data },
   }));
@@ -25,19 +25,19 @@ const field = (id: string) => getFieldAttrs(id);
   <Header />
   <main>
     <Hero
-      fieldPrefix={sectionFieldId('journey-detail', 'hero')}
-      eyebrow={item.duration ?? 'Safari Journey'}
+      fieldPrefix={sectionFieldId('package-detail', 'hero')}
+      eyebrow={item.duration ?? 'Safari Package'}
       title={item.title}
       body={item.tagline || item.overview || ''}
     />
     <Detail
-      fieldPrefix={sectionFieldId('journey-detail', 'detail')}
+      fieldPrefix={sectionFieldId('package-detail', 'detail')}
       title={item.title}
       body={item.overview || ''}
       highlights={item.highlights ?? []}
       image={item.heroImage || item.cardImage || ''}
     />
-    <div {...field(sectionFieldId('journey-detail', 'cta'))}><CTASection /></div>
+    <div {...field(sectionFieldId('package-detail', 'cta'))}><CTASection /></div>
   </main>
   <Footer />
 </Layout>

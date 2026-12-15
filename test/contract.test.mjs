@@ -25,7 +25,7 @@ describe('template contract (Astro)', () => {
     const payload = bundleToPayload(sample);
     assert.equal(payload.destinations.length, 1);
     assert.equal(payload.destinations[0].data.tagline, 'Endless plains');
-    assert.equal(payload.journeys[0].data.price, 'From $4,500');
+    assert.equal(payload.packages[0].data.price, 'From $4,500');
   });
 
   it('build command writes clean Astro dist', () => {
@@ -33,8 +33,8 @@ describe('template contract (Astro)', () => {
     const written = build(sample, out);
     const expected = [
       'index.html', 'about/index.html', 'contact/index.html',
-      'destinations/index.html', 'journeys/index.html',
-      'destinations/serengeti/index.html', 'journeys/northern-circuit/index.html',
+      'destinations/index.html', 'packages/index.html',
+      'destinations/serengeti/index.html', 'packages/northern-circuit/index.html',
       '404.html',
     ];
     for (const route of expected) {
@@ -48,9 +48,9 @@ describe('template contract (Astro)', () => {
       'about/index.html': /About Balbina Safari/,
       'contact/index.html': /Plan Your Safari/,
       'destinations/index.html': /Destinations/,
-      'journeys/index.html': /Safari Journeys/,
+      'packages/index.html': /Safari Packages/,
       'destinations/serengeti/index.html': /Serengeti/,
-      'journeys/northern-circuit/index.html': /Northern Circuit/,
+      'packages/northern-circuit/index.html': /Northern Circuit/,
       '404.html': /Page not found/,
     };
     // 发布产物零编辑痕迹：全站逐页检查

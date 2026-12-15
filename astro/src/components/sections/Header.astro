@@ -21,8 +21,8 @@ const brandName = company?.brandName || "Balbina Safari";
       <a href="/destinations" class="text-white/70 hover:text-brand-gold transition-colors text-sm tracking-wide uppercase">
         Destinations
       </a>
-      <a href="/journeys" class="text-white/70 hover:text-brand-gold transition-colors text-sm tracking-wide uppercase">
-        Journeys
+      <a href="/packages" class="text-white/70 hover:text-brand-gold transition-colors text-sm tracking-wide uppercase">
+        Packages
       </a>
       <a href="/about" class="text-white/70 hover:text-brand-gold transition-colors text-sm tracking-wide uppercase">
         About
@@ -30,9 +30,9 @@ const brandName = company?.brandName || "Balbina Safari";
       <a href="/contact" class="text-white/70 hover:text-brand-gold transition-colors text-sm tracking-wide uppercase">
         Contact
       </a>
-      <Button href="/contact" variant="gold" size="sm">
+      <span {...fieldAttrs('frame.header.cta.label')}><Button href="/contact" variant="gold" size="sm">
         Plan My Safari
-      </Button>
+      </Button></span>
     </nav>
 
     <!-- Mobile Hamburger -->
@@ -56,8 +56,8 @@ const brandName = company?.brandName || "Balbina Safari";
       <a href="/destinations" class="text-white/80 hover:text-brand-gold transition-colors text-lg">
         Destinations
       </a>
-      <a href="/journeys" class="text-white/80 hover:text-brand-gold transition-colors text-lg">
-        Journeys
+      <a href="/packages" class="text-white/80 hover:text-brand-gold transition-colors text-lg">
+        Packages
       </a>
       <a href="/about" class="text-white/80 hover:text-brand-gold transition-colors text-lg">
         About
@@ -65,9 +65,9 @@ const brandName = company?.brandName || "Balbina Safari";
       <a href="/contact" class="text-white/80 hover:text-brand-gold transition-colors text-lg">
         Contact
       </a>
-      <Button href="/contact" variant="gold" size="md" class="mt-2">
+      <span {...fieldAttrs('frame.header.cta.label')}><Button href="/contact" variant="gold" size="md" class="mt-2">
         Plan My Safari
-      </Button>
+      </Button></span>
     </nav>
   </div>
 </header>

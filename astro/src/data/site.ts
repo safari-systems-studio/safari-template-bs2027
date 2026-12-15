@@ -4,7 +4,7 @@ import payload from './payload.json';
 export interface SitePayload {
   company: Record<string, any>;
   destinations: { data: Record<string, any> }[];
-  journeys: { data: Record<string, any> }[];
+  packages: { data: Record<string, any> }[];
   values: Record<string, any>;
   /** 系统分配的 section 稳定 ID，按 页面 -> section type 索引 */
   sectionIds?: Record<string, Record<string, string>>;
@@ -20,8 +20,8 @@ export function getDestinations(): { data: Record<string, any> }[] {
   return site.destinations ?? [];
 }
 
-export function getJourneys(): { data: Record<string, any> }[] {
-  return site.journeys ?? [];
+export function getPackages(): { data: Record<string, any> }[] {
+  return site.packages ?? [];
 }
 
 export function value(key: string, fallback = ''): string {

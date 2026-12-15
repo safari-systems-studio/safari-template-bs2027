@@ -43,7 +43,7 @@ export function bundleToPayload(bundle, values = {}) {
       },
     }));
 
-  const journeys = (bundle.packages ?? [])
+  const packages = (bundle.packages ?? [])
     .filter((p) => p.deletedAt === null)
     .map((p) => ({
       data: {
@@ -65,5 +65,5 @@ export function bundleToPayload(bundle, values = {}) {
       },
     }));
 
-  return { company, destinations, journeys, values: mergedValues, sectionIds };
+  return { company, destinations, packages, values: mergedValues, sectionIds };
 }

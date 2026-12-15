@@ -2,7 +2,7 @@
 import SectionHeader from "./SectionHeader.astro";
 import Button from "../shared/Button.astro";
 
-interface Journey {
+interface Package {
   data: {
     title: string;
     slug: string;
@@ -16,23 +16,23 @@ interface Journey {
   };
 }
 
-const { journeys = [] } = Astro.props as { journeys: Journey[] };
+const { packages = [] } = Astro.props as { packages: Package[] };
 ---
 
 <section class="py-16 lg:py-24 bg-brand-bg">
   <div class="section-pad">
     <SectionHeader
-      label="Our Journeys"
+      label="Our Packages"
       title="Safari Itineraries"
       description="Each itinerary is a starting point — we tailor every detail to your dates, budget, and interests."
-      href="/journeys"
-      linkLabel="View All Journeys"
+      href="/packages"
+      linkLabel="View All Packages"
     />
 
     <div class="grid gap-6 md:grid-cols-2 lg:grid-cols-4 mt-10">
-      {journeys.map((j) => (
+      {packages.map((j) => (
         <a
-          href={`/journeys/${j.data.slug}`}
+          href={`/packages/${j.data.slug}`}
           class="group block bg-white rounded-sm overflow-hidden shadow-sm hover:shadow-lg transition-all duration-300"
         >
           <div class="relative overflow-hidden aspect-[4/3]">
@@ -71,9 +71,9 @@ const { journeys = [] } = Astro.props as { journeys: Journey[] };
       ))}
     </div>
 
-    {journeys.length === 0 && (
+    {packages.length === 0 && (
       <div class="text-center py-12">
-        <p class="text-brand-gray/60">No journeys found.</p>
+        <p class="text-brand-gray/60">No packages found.</p>
       </div>
     )}
   </div>

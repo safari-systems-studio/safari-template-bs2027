@@ -9,7 +9,7 @@ const siteUrl = `https://${company?.domain || "balbinasafari.com"}`;
 
 const {
   title = `${company?.brandName || "Balbina Safari"} — ${company?.tagline || "The Safari of Your Dreams"}`,
-  description = company?.description?.split("\n")[0]?.trim() || "Tanzania's premier tailor-made safari operator. Private journeys across Serengeti, Ngorongoro, Tarangire and Lake Manyara.",
+  description = company?.description?.split("\n")[0]?.trim() || "Tanzania's premier tailor-made safari operator. Private packages across Serengeti, Ngorongoro, Tarangire and Lake Manyara.",
   image = "/images/photos/hero.jpg",
   url = siteUrl,
 } = Astro.props;

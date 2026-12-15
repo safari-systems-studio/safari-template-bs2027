@@ -1,5 +1,5 @@
 ---
-import { getCompany, getDestinations, frameValue, navLabel } from "../../data/site.ts";
+import { getCompany, getDestinations, frameValue, navLabel, frameText } from "../../data/site.ts";
 import { fieldAttrs } from "../../data/bridge.ts";
 import Button from "../shared/Button.astro";
 
@@ -52,7 +52,7 @@ const destList = allDests.map((d) => ({
 
       <!-- Quick Links -->
       <div>
-        <h4 class="font-serif text-lg text-white mb-4">Explore</h4>
+        <h4 class="font-serif text-lg text-white mb-4"><span {...fieldAttrs('frame.footer.navColumns.0.title')}>{frameText('footer.navColumns.0.title', 'Explore')}</span></h4>
         <ul class="space-y-2.5">
           <li><a href="/destinations" class="text-white/50 hover:text-brand-gold transition-colors text-sm"><span {...fieldAttrs('nav.0.label')}>{navLabel(0, 'Destinations')}</span></a></li>
           <li><a href="/packages" class="text-white/50 hover:text-brand-gold transition-colors text-sm"><span {...fieldAttrs('nav.1.label')}>{navLabel(1, 'Packages')}</span></a></li>
@@ -63,7 +63,7 @@ const destList = allDests.map((d) => ({
 
       <!-- Destinations -->
       <div>
-        <h4 class="font-serif text-lg text-white mb-4">Destinations</h4>
+        <h4 class="font-serif text-lg text-white mb-4"><span {...fieldAttrs('frame.footer.navColumns.1.title')}>{frameText('footer.navColumns.1.title', 'Destinations')}</span></h4>
         <ul class="space-y-2.5">
           {destList.map((d) => (
             <li>
@@ -116,11 +116,11 @@ const destList = allDests.map((d) => ({
     <div class="border-t border-white/10 pt-6 flex flex-col sm:flex-row justify-between items-center gap-3">
       <p class="text-white/30 text-xs"><span {...fieldAttrs('frame.copyright.text')}>{copyright}</span></p>
       <p class="text-white/30 text-xs">
-        <a href={company?.socialMedia?.facebook || "#"} class="hover:text-brand-gold transition-colors">Facebook</a>
+        <a href={company?.socialMedia?.facebook || "#"} class="hover:text-brand-gold transition-colors"><span {...fieldAttrs('frame.footer.socialMedia.0.label')}>{frameText('footer.socialMedia.0.label', 'Facebook')}</span></a>
         <span class="mx-2">·</span>
-        <a href={company?.socialMedia?.instagram || "#"} class="hover:text-brand-gold transition-colors">Instagram</a>
+        <a href={company?.socialMedia?.instagram || "#"} class="hover:text-brand-gold transition-colors"><span {...fieldAttrs('frame.footer.socialMedia.1.label')}>{frameText('footer.socialMedia.1.label', 'Instagram')}</span></a>
         <span class="mx-2">·</span>
-        <a href={company?.socialMedia?.youtube || "#"} class="hover:text-brand-gold transition-colors">YouTube</a>
+        <a href={company?.socialMedia?.youtube || "#"} class="hover:text-brand-gold transition-colors"><span {...fieldAttrs('frame.footer.socialMedia.2.label')}>{frameText('footer.socialMedia.2.label', 'YouTube')}</span></a>
       </p>
     </div>
   </div>

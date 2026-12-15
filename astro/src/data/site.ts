@@ -41,6 +41,12 @@ export function navLabel(index: number, fallback: string): string {
   return Array.isArray(nav) && nav[index] != null ? String(nav[index]) : fallback;
 }
 
+/** 按点路径从 values.frame 读任意 chrome 字段（workspace 写回的完整 chrome 对象） */
+export function frameText(path: string, fallback = ''): string {
+  const v = path.split('.').reduce<any>((o, k) => o?.[k], site.values?.frame);
+  return v === undefined || v === null || typeof v === 'object' ? fallback : String(v);
+}
+
 /** 字段级标记前缀：<pageId>.<sectionId>；未配置时返回空串，由 bridge 跳过标记 */
 export function sectionFieldId(pageId: string, sectionType: string): string {
   const id = site.sectionIds?.[pageId]?.[sectionType];

@@ -1,0 +1,123 @@
+{
+  "topBar": {
+    "message": "Talk to us on WhatsApp",
+    "links": [
+      {
+        "label": "WhatsApp",
+        "href": "https://wa.me/255653486509",
+        "external": true
+      },
+      {
+        "label": "About",
+        "href": "/about"
+      },
+      {
+        "label": "Contact",
+        "href": "/contact"
+      }
+    ]
+  },
+  "header": {
+    "logoText": "BS",
+    "nav": [
+      {
+        "label": "Destinations",
+        "href": "/destinations"
+      },
+      {
+        "label": "Packages",
+        "href": "/packages"
+      },
+      {
+        "label": "About",
+        "href": "/about"
+      },
+      {
+        "label": "Contact",
+        "href": "/contact"
+      }
+    ],
+    "cta": {
+      "label": "Plan Your Safari",
+      "href": "/contact"
+    }
+  },
+  "footer": {
+    "description": "Balbina Safari is a Tanzanian-owned tour operator based in Arusha, the safari capital of East Africa.",
+    "navColumns": [
+      {
+        "title": "Explore",
+        "links": [
+          {
+            "label": "Destinations",
+            "href": "/destinations"
+          },
+          {
+            "label": "Packages",
+            "href": "/packages"
+          },
+          {
+            "label": "About",
+            "href": "/about"
+          },
+          {
+            "label": "Contact",
+            "href": "/contact"
+          }
+        ]
+      },
+      {
+        "title": "Destinations",
+        "links": [
+          {
+            "label": "Lake Manyara National Park",
+            "href": "/destinations/lake-manyara"
+          },
+          {
+            "label": "Ngorongoro Crater",
+            "href": "/destinations/ngorongoro"
+          },
+          {
+            "label": "Serengeti National Park",
+            "href": "/destinations/serengeti"
+          },
+          {
+            "label": "Tarangire National Park",
+            "href": "/destinations/tarangire"
+          }
+        ]
+      }
+    ],
+    "socialMedia": [
+      {
+        "label": "Facebook",
+        "href": "https://web.facebook.com/balbinasafarilimited",
+        "external": true
+      },
+      {
+        "label": "Instagram",
+        "href": "https://www.instagram.com/balbinasafariltd/",
+        "external": true
+      },
+      {
+        "label": "YouTube",
+        "href": "https://www.youtube.com/channel/UCPgI_4YYOrl7e1y1Or1A_ow",
+        "external": true
+      }
+    ],
+    "contactLink": {
+      "label": "+255 653 486 509",
+      "href": "https://wa.me/255653486509",
+      "external": true
+    }
+  },
+  "copyright": {
+    "text": "© {year} Balbina Safari. All rights reserved.",
+    "links": [
+      {
+        "label": "Privacy",
+        "href": "/privacy"
+      }
+    ]
+  }
+}

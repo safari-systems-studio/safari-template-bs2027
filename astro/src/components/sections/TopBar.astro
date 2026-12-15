@@ -1,22 +1,27 @@
 ---
-import { getCompany } from "../../data/site.ts";
+import { getCompany, frameText } from "../../data/site.ts";
 import { fieldAttrs } from "../../data/bridge.ts";
 
 const company = getCompany();
+const about = frameText('topBar.links.1.label', 'About');
+const contact = frameText('topBar.links.2.label', 'Contact');
+const message = frameText('topBar.message', 'Talk to us on WhatsApp');
 ---
 
 <div class="bg-brand-dark border-b border-white/10">
-  <div class="section-pad flex items-center justify-end gap-6 py-2 text-xs text-white/50">
-    <a {...fieldAttrs('globals.whatsapp')}
-       href={`https://wa.me/${company?.whatsapp?.replace(/\s|\+/g, "") || ""}`}
-       target="_blank" rel="noopener noreferrer"
-       class="hover:text-brand-gold transition-colors">
-      {company?.whatsapp || "+255 653 486 509"}
-    </a>
-    <span class="text-white/20">|</span>
-    <span {...fieldAttrs('globals.registeredIn')}>{company?.registeredIn || "Arusha, Tanzania"}</span>
-    <span class="text-white/20">|</span>
-    <a href="/about" class="hover:text-brand-gold transition-colors">About</a>
-    <a href="/contact" class="hover:text-brand-gold transition-colors">Contact</a>
+  <div class="section-pad flex items-center justify-between gap-6 py-2 text-xs text-white/50">
+    <span {...fieldAttrs('frame.topBar.message')}>{message}</span>
+    <div class="flex items-center gap-6">
+      <a href={`https://wa.me/${company?.whatsapp?.replace(/\s|\+/g, "") || ""}`}
+         target="_blank" rel="noopener noreferrer"
+         class="hover:text-brand-gold transition-colors">
+        <span {...fieldAttrs('globals.whatsapp')}>{company?.whatsapp || "+255 653 486 509"}</span>
+      </a>
+      <span class="text-white/20">|</span>
+      <span {...fieldAttrs('globals.registeredIn')}>{company?.registeredIn || "Arusha, Tanzania"}</span>
+      <span class="text-white/20">|</span>
+      <a href="/about" class="hover:text-brand-gold transition-colors"><span {...fieldAttrs('frame.topBar.links.1.label')}>{about}</span></a>
+      <a href="/contact" class="hover:text-brand-gold transition-colors"><span {...fieldAttrs('frame.topBar.links.2.label')}>{contact}</span></a>
+    </div>
   </div>
 </div>

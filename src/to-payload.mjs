@@ -8,6 +8,10 @@ const sectionIds = JSON.parse(
 const defaultCollections = JSON.parse(
   readFileSync(new URL('./default-collections.json', import.meta.url), 'utf8'),
 );
+/** workspace chrome 数据，供 Frame 字段渲染初始值 */
+const defaultChrome = JSON.parse(
+  readFileSync(new URL('./default-chrome.json', import.meta.url), 'utf8'),
+);
 
 /** bundle 数据优先，缺失的记录用默认集合补齐（按 slug 去重） */
 function withDefaults(fromBundle, defaults) {
@@ -77,10 +81,11 @@ export function bundleToPayload(bundle, values = {}) {
 
   // Frame / globals 默认值（workspace 编辑后由写回通道覆盖）
   mergedValues.frame = {
-    headerCta: 'Plan Your Safari',
-    footerDescription: company.description ?? '',
-    copyright: `© ${new Date().getFullYear()} ${company.brandName ?? 'Balbina Safari'}. All rights reserved.`,
-    nav: ['Destinations', 'Packages', 'About', 'Contact'],
+    ...structuredClone(defaultChrome),
+    headerCta: defaultChrome.header?.cta?.label ?? 'Plan Your Safari',
+    footerDescription: defaultChrome.footer?.description ?? company.description ?? '',
+    copyright: defaultChrome.copyright?.text ?? `© ${new Date().getFullYear()} ${company.brandName ?? 'Balbina Safari'}. All rights reserved.`,
+    nav: (defaultChrome.header?.nav ?? []).map((n) => n.label),
     ...(mergedValues.frame ?? {}),
   };
   company.phone = company.phone ?? '+255 653 486 509';

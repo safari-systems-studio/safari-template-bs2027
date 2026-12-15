@@ -1,5 +1,6 @@
 ---
 import { getCompany, getDestinations } from "../../data/site.ts";
+import { fieldAttrs } from "../../data/bridge.ts";
 import Button from "../shared/Button.astro";
 
 const company = getCompany();
@@ -23,10 +24,10 @@ const destList = allDests.map((d) => ({
     <div class="grid gap-10 sm:grid-cols-2 lg:grid-cols-4 mb-12">
       <!-- Brand -->
       <div class="sm:col-span-2 lg:col-span-1">
-        <a href="/" class="font-serif text-2xl text-white hover:text-brand-gold transition-colors">
+        <a {...fieldAttrs('globals.brandName')} href="/" class="font-serif text-2xl text-white hover:text-brand-gold transition-colors">
           {brandName}
         </a>
-        <p class="text-white/50 text-sm mt-3 leading-relaxed max-w-xs">
+        <p {...fieldAttrs('globals.description')} class="text-white/50 text-sm mt-3 leading-relaxed max-w-xs">
           {shortDesc}
         </p>
         <!-- Social Icons -->
@@ -117,7 +118,7 @@ const destList = allDests.map((d) => ({
     <!-- Bottom Bar -->
     <div class="border-t border-white/10 pt-6 flex flex-col sm:flex-row justify-between items-center gap-3">
       <p class="text-white/30 text-xs">
-        &copy; {new Date().getFullYear()} {brandName}. All rights reserved.
+        &copy; {new Date().getFullYear()} <span {...fieldAttrs('globals.brandName')}>{brandName}</span>. All rights reserved.
       </p>
       <p class="text-white/30 text-xs">
         <a href={company?.socialMedia?.facebook || "#"} class="hover:text-brand-gold transition-colors">Facebook</a>

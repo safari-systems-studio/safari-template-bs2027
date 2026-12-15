@@ -33,6 +33,12 @@ const preview = isPreview();
             matches[0]?.scrollIntoView({ behavior: 'smooth', block: 'center' });
           }
         }
+        if (d.type === 'set-value' && d.fieldId) {
+          // 编辑即时生效：同 fieldId 的所有标记元素一起更新（brand 同时出现在 Header/Footer）
+          document.querySelectorAll('[data-field]').forEach((el) => {
+            if (el.getAttribute('data-field') === d.fieldId && typeof d.value === 'string') el.textContent = d.value;
+          });
+        }
       });
       post('ready');
     })();

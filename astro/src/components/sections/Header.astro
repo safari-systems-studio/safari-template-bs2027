@@ -1,5 +1,6 @@
 ---
 import { getCompany } from "../../data/site.ts";
+import { fieldAttrs } from "../../data/bridge.ts";
 import Button from "../shared/Button.astro";
 
 const company = getCompany();
@@ -10,7 +11,7 @@ const brandName = company?.brandName || "Balbina Safari";
   <div class="section-pad flex items-center justify-between py-4">
     <!-- Logo -->
     <a href="/" class="flex items-center gap-3 group">
-      <span class="font-serif text-2xl lg:text-3xl text-white group-hover:text-brand-gold transition-colors">
+      <span {...fieldAttrs('globals.brandName')} class="font-serif text-2xl lg:text-3xl text-white group-hover:text-brand-gold transition-colors">
         {brandName}
       </span>
     </a>

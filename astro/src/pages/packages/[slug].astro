@@ -2,12 +2,9 @@
 import Layout from "../../components/layout/Layout.astro";
 import TopBar from "../../components/sections/TopBar.astro";
 import Header from "../../components/sections/Header.astro";
-import Hero from "../../components/sections/Hero.astro";
 import Detail from "../../components/sections/Detail.astro";
-import CTASection from "../../components/sections/CTASection.astro";
 import Footer from "../../components/sections/Footer.astro";
-import { getPackages, sectionFieldId } from "../../data/site.ts";
-import { getFieldAttrs } from "../../data/bridge.ts";
+import { getPackages } from "../../data/site.ts";
 
 export function getStaticPaths() {
   return getPackages().map((entry) => ({
@@ -17,29 +14,30 @@ export function getStaticPaths() {
 }
 
 const { item } = Astro.props as { item: Record<string, any> };
-const field = (id: string) => getFieldAttrs(id);
 ---
 
 <Layout title={`${item.title} — Balbina Safari`}>
   <TopBar />
   <Header />
   <main>
-    <Hero
-      fieldPrefix={sectionFieldId('package-detail', 'hero')}
+    <Detail
       eyebrow={item.duration ?? 'Safari Package'}
       title={item.title}
-      body={item.tagline || item.overview || ''}
-      dataFields={{ eyebrow: 'item.packages.duration', title: 'item.packages.title', body: 'item.packages.tagline' }}
-    />
-    <Detail
-      fieldPrefix={sectionFieldId('package-detail', 'detail')}
-      title={item.title}
-      body={item.overview || ''}
-      dataFields={{ title: 'item.packages.title', body: 'item.packages.overview' }}
+      subtitle={item.tagline ?? ''}
+      body={item.overview ?? ''}
       highlights={item.highlights ?? []}
       image={item.heroImage || item.cardImage || ''}
+      meta={[
+        { label: 'Duration', value: item.duration ?? '', key: 'duration' },
+        { label: 'Price', value: item.price ?? '', key: 'price' },
+      ].filter((m) => m.value)}
+      dataFields={{
+        eyebrow: 'item.packages.duration',
+        title: 'item.packages.title',
+        subtitle: 'item.packages.tagline',
+        body: 'item.packages.overview',
+      }}
     />
-    <div {...field(sectionFieldId('package-detail', 'cta'))}><CTASection /></div>
   </main>
   <Footer />
 </Layout>

@@ -2,12 +2,9 @@
 import Layout from "../../components/layout/Layout.astro";
 import TopBar from "../../components/sections/TopBar.astro";
 import Header from "../../components/sections/Header.astro";
-import Hero from "../../components/sections/Hero.astro";
 import Detail from "../../components/sections/Detail.astro";
-import CTASection from "../../components/sections/CTASection.astro";
 import Footer from "../../components/sections/Footer.astro";
-import { getDestinations, sectionFieldId } from "../../data/site.ts";
-import { getFieldAttrs } from "../../data/bridge.ts";
+import { getDestinations } from "../../data/site.ts";
 
 export function getStaticPaths() {
   return getDestinations().map((entry) => ({
@@ -17,29 +14,27 @@ export function getStaticPaths() {
 }
 
 const { item } = Astro.props as { item: Record<string, any> };
-const field = (id: string) => getFieldAttrs(id);
 ---
 
 <Layout title={`${item.name} — Balbina Safari`}>
   <TopBar />
   <Header />
   <main>
-    <Hero
-      fieldPrefix={sectionFieldId('destination-detail', 'hero')}
+    <Detail
       eyebrow={item.location ?? 'Tanzania'}
       title={item.name}
-      body={item.tagline || item.description || ''}
-      dataFields={{ eyebrow: 'item.destinations.location', title: 'item.destinations.name', body: 'item.destinations.tagline' }}
-    />
-    <Detail
-      fieldPrefix={sectionFieldId('destination-detail', 'detail')}
-      title={item.name}
-      body={item.description || ''}
-      dataFields={{ title: 'item.destinations.name', body: 'item.destinations.description' }}
+      subtitle={item.tagline ?? ''}
+      body={item.description ?? ''}
       highlights={item.highlights ?? []}
       image={item.heroImage || item.cardImage || ''}
+      meta={item.bestSeason ? [{ label: 'Best season', value: item.bestSeason, key: 'bestSeason' }] : []}
+      dataFields={{
+        eyebrow: 'item.destinations.location',
+        title: 'item.destinations.name',
+        subtitle: 'item.destinations.tagline',
+        body: 'item.destinations.description',
+      }}
     />
-    <div {...field(sectionFieldId('destination-detail', 'cta'))}><CTASection /></div>
   </main>
   <Footer />
 </Layout>

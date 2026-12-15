@@ -1,0 +1,31 @@
+---
+import Layout from "../components/layout/Layout.astro";
+import TopBar from "../components/sections/TopBar.astro";
+import Header from "../components/sections/Header.astro";
+import Hero from "../components/sections/Hero.astro";
+import Journeys from "../components/sections/Journeys.astro";
+import CTASection from "../components/sections/CTASection.astro";
+import Footer from "../components/sections/Footer.astro";
+import { getJourneys, sectionFieldId } from "../data/site.ts";
+import { getFieldAttrs } from "../data/bridge.ts";
+
+const field = (id: string) => getFieldAttrs(id);
+---
+
+<Layout title="Safari Journeys — Balbina Safari">
+  <TopBar />
+  <Header />
+  <main>
+    <Hero
+      fieldPrefix={sectionFieldId('journeys-index', 'hero')}
+      eyebrow="Our Journeys"
+      title="Safari Journeys"
+      body="Each itinerary is a starting point — we tailor every detail to your dates, budget, and interests."
+    />
+    <div {...field(sectionFieldId('journeys-index', 'cardGrid'))}>
+      <Journeys journeys={getJourneys()} />
+    </div>
+    <div {...field(sectionFieldId('journeys-index', 'cta'))}><CTASection /></div>
+  </main>
+  <Footer />
+</Layout>

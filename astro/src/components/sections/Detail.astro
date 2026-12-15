@@ -1,0 +1,38 @@
+---
+import { fieldAttrs } from "../../data/bridge.ts";
+
+const {
+  fieldPrefix = '',
+  eyebrow = '',
+  title = '',
+  body = '',
+  image = '',
+  highlights = [],
+} = Astro.props as {
+  fieldPrefix?: string;
+  eyebrow?: string;
+  title?: string;
+  body?: string;
+  image?: string;
+  highlights?: string[];
+};
+const f = (prop: string) => fieldAttrs(`${fieldPrefix}.${prop}`);
+---
+
+<section class="py-16 lg:py-24 bg-white">
+  <div class="section-pad grid gap-10 lg:grid-cols-2 items-start">
+    {image && (
+      <img src={image} alt={title} class="w-full rounded-sm aspect-[4/3] object-cover" />
+    )}
+    <div>
+      {eyebrow && <p class="text-brand-gold text-sm tracking-widest uppercase mb-3" {...f('eyebrow')}>{eyebrow}</p>}
+      <h1 class="font-serif text-3xl lg:text-4xl text-brand-dark mb-6" {...f('title')}>{title}</h1>
+      {body && <p class="text-brand-gray/80 leading-relaxed whitespace-pre-line" {...f('body')}>{body}</p>}
+      {highlights.length > 0 && (
+        <ul class="mt-6 space-y-2 text-brand-gray/80 text-sm">
+          {highlights.map((h) => <li class="flex gap-2"><span class="text-brand-gold">✦</span>{h}</li>)}
+        </ul>
+      )}
+    </div>
+  </div>
+</section>

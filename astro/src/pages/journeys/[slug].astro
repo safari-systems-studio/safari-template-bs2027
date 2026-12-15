@@ -1,0 +1,43 @@
+---
+import Layout from "../../components/layout/Layout.astro";
+import TopBar from "../../components/sections/TopBar.astro";
+import Header from "../../components/sections/Header.astro";
+import Hero from "../../components/sections/Hero.astro";
+import Detail from "../../components/sections/Detail.astro";
+import CTASection from "../../components/sections/CTASection.astro";
+import Footer from "../../components/sections/Footer.astro";
+import { getJourneys, sectionFieldId } from "../../data/site.ts";
+import { getFieldAttrs } from "../../data/bridge.ts";
+
+export function getStaticPaths() {
+  return getJourneys().map((entry) => ({
+    params: { slug: entry.data.slug },
+    props: { item: entry.data },
+  }));
+}
+
+const { item } = Astro.props as { item: Record<string, any> };
+const field = (id: string) => getFieldAttrs(id);
+---
+
+<Layout title={`${item.title} — Balbina Safari`}>
+  <TopBar />
+  <Header />
+  <main>
+    <Hero
+      fieldPrefix={sectionFieldId('journey-detail', 'hero')}
+      eyebrow={item.duration ?? 'Safari Journey'}
+      title={item.title}
+      body={item.tagline || item.overview || ''}
+    />
+    <Detail
+      fieldPrefix={sectionFieldId('journey-detail', 'detail')}
+      title={item.title}
+      body={item.overview || ''}
+      highlights={item.highlights ?? []}
+      image={item.heroImage || item.cardImage || ''}
+    />
+    <div {...field(sectionFieldId('journey-detail', 'cta'))}><CTASection /></div>
+  </main>
+  <Footer />
+</Layout>

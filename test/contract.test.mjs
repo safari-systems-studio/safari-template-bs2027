@@ -31,18 +31,33 @@ describe('template contract (Astro)', () => {
   it('build command writes clean Astro dist', () => {
     const out = mkdtempSync(path.join(tmpdir(), 'sf-tpl-'));
     const written = build(sample, out);
-    assert.ok(written.includes('index.html'));
-    assert.ok(written.includes('about/index.html'), 'about route missing');
-    assert.ok(written.includes('contact/index.html'), 'contact route missing');
-    const html = readFileSync(path.join(out, 'index.html'), 'utf8');
+    const expected = [
+      'index.html', 'about/index.html', 'contact/index.html',
+      'destinations/index.html', 'journeys/index.html',
+      'destinations/serengeti/index.html', 'journeys/northern-circuit/index.html',
+      '404.html',
+    ];
+    for (const route of expected) {
+      assert.ok(written.includes(route), `${route} route missing`);
+    }
+    const read = (route) => readFileSync(path.join(out, route), 'utf8');
+    const html = read('index.html');
     assert.match(html, /<!DOCTYPE html>/);
     assert.match(html, /Serengeti/);
-    const aboutHtml = readFileSync(path.join(out, 'about/index.html'), 'utf8');
-    assert.match(aboutHtml, /About Balbina Safari/);
-    const contactHtml = readFileSync(path.join(out, 'contact/index.html'), 'utf8');
-    assert.match(contactHtml, /Plan Your Safari/);
-    // 发布产物零编辑痕迹
-    for (const page of [html, aboutHtml, contactHtml]) {
+    const expectedText = {
+      'about/index.html': /About Balbina Safari/,
+      'contact/index.html': /Plan Your Safari/,
+      'destinations/index.html': /Destinations/,
+      'journeys/index.html': /Safari Journeys/,
+      'destinations/serengeti/index.html': /Serengeti/,
+      'journeys/northern-circuit/index.html': /Northern Circuit/,
+      '404.html': /Page not found/,
+    };
+    // 发布产物零编辑痕迹：全站逐页检查
+    for (const route of expected) {
+      const page = read(route);
+      assert.match(page, /<!DOCTYPE html>/);
+      if (expectedText[route]) assert.match(page, expectedText[route]);
       assert.doesNotMatch(page, /data-field=/);
       assert.doesNotMatch(page, /source: 'sf-template'/);
     }

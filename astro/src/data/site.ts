@@ -47,8 +47,19 @@ export function frameText(path: string, fallback = ''): string {
   return v === undefined || v === null || typeof v === 'object' ? fallback : String(v);
 }
 
+/** section 文本：从 values.sections[sectionId][prop] 读，未写回时用 fallback */
+export function sectionText(sectionId: string, prop: string, fallback = ''): string {
+  const v = site.values?.sections?.[sectionId]?.[prop];
+  return v === undefined || v === null ? fallback : String(v);
+}
+
 /** 字段级标记前缀：<pageId>.<sectionId>；未配置时返回空串，由 bridge 跳过标记 */
 export function sectionFieldId(pageId: string, sectionType: string): string {
   const id = site.sectionIds?.[pageId]?.[sectionType];
   return id ? `${pageId}.${id}` : '';
+}
+
+/** section 原始稳定 id（查 values.sections 用） */
+export function sectionRawId(pageId: string, sectionType: string): string {
+  return site.sectionIds?.[pageId]?.[sectionType] ?? '';
 }

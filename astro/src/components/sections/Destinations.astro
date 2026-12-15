@@ -1,6 +1,7 @@
 ---
 import SectionHeader from "./SectionHeader.astro";
 import Button from "../shared/Button.astro";
+import { sectionText } from "../../data/site.ts";
 
 interface Destination {
   data: {
@@ -13,15 +14,18 @@ interface Destination {
   };
 }
 
-const { destinations = [] } = Astro.props as { destinations: Destination[] };
+const { destinations = [], sectionId = '', fieldPrefix = '' } = Astro.props as {
+  destinations: Destination[]; sectionId?: string; fieldPrefix?: string;
+};
 ---
 
 <section class="py-16 lg:py-24 bg-brand-bg">
   <div class="section-pad">
     <SectionHeader
-      label="Where We Go"
-      title="Our Destinations"
-      description="Four iconic parks on Tanzania's legendary Northern Circuit — each with its own character, united by extraordinary wildlife."
+      label={sectionText(sectionId, 'eyebrow', 'Where We Go')}
+      title={sectionText(sectionId, 'title', 'Our Destinations')}
+      description={sectionText(sectionId, 'subtitle', "Four iconic parks on Tanzania's legendary Northern Circuit")}
+      fieldPrefix={fieldPrefix}
       href="/destinations"
       linkLabel="View All Destinations"
     />

@@ -1,10 +1,12 @@
 ---
+import { fieldAttrs } from "../../data/bridge.ts";
 // SectionHeader.astro — 通用板块标题
 // 装饰线 + 标签 + 装饰线 + h2 + 可选描述 + 可选「All →」链接
 interface Props {
   label: string;
   title: string;         // 支持 HTML（如 <br>）
   description?: string;
+  fieldPrefix?: string;
   variant?: 'default' | 'dark';
   linkHref?: string;
   linkLabel?: string;
@@ -14,6 +16,7 @@ const {
   label,
   title,
   description,
+  fieldPrefix = '',
   variant = 'default',
   linkHref,
   linkLabel,
@@ -26,14 +29,14 @@ const descColor = variant === 'dark' ? 'text-white/50' : 'text-brand-gray';
 <div class="text-center">
   <div class="flex items-center justify-center gap-3 mb-3">
     <span class="block w-8 h-0.5 bg-brand-gold" aria-hidden="true"></span>
-    <span class="text-base tracking-[0.25em] uppercase text-brand-gold font-bold">{label}</span>
+    <span class="text-base tracking-[0.25em] uppercase text-brand-gold font-bold" {...fieldAttrs(`${fieldPrefix}.eyebrow`)}>{label}</span>
     <span class="block w-8 h-0.5 bg-brand-gold" aria-hidden="true"></span>
   </div>
   <h2 class={`font-serif text-3xl md:text-4xl xl:text-5xl ${h2Color} mt-2`}>
-    <Fragment set:html={title} />
+    <span {...fieldAttrs(`${fieldPrefix}.title`)}><Fragment set:html={title} /></span>
   </h2>
   {description && (
-    <p class={`${descColor} mt-4 max-w-xl mx-auto text-base leading-relaxed`}>
+    <p class={`${descColor} mt-4 max-w-xl mx-auto text-base leading-relaxed`} {...fieldAttrs(`${fieldPrefix}.subtitle`)}>
       {description}
     </p>
   )}

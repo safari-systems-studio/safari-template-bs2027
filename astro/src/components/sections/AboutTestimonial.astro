@@ -1,17 +1,19 @@
 ---
-import { getCompany } from "../../data/site.ts";
+import { getCompany, sectionText } from "../../data/site.ts";
+import { fieldAttrs } from "../../data/bridge.ts";
 import Button from "../shared/Button.astro";
 
 const company = getCompany();
+const { sectionId = '', fieldPrefix = '' } = Astro.props as { sectionId?: string; fieldPrefix?: string };
 ---
 
 <section class="py-16 lg:py-24 bg-white">
   <div class="section-pad text-center">
-    <p class="text-brand-gold text-sm tracking-widest uppercase mb-3">
-      Why Travel With Us
+    <p class="text-brand-gold text-sm tracking-widest uppercase mb-3" {...fieldAttrs(`${fieldPrefix}.eyebrow`)}>
+      {sectionText(sectionId, 'eyebrow', 'Why Travel With Us')}
     </p>
-    <h2 class="font-serif text-3xl lg:text-4xl text-brand-dark mb-6 text-center">
-      Trusted by Travellers Worldwide
+    <h2 class="font-serif text-3xl lg:text-4xl text-brand-dark mb-6 text-center" {...fieldAttrs(`${fieldPrefix}.title`)}>
+      {sectionText(sectionId, 'title', 'Trusted by Travellers Worldwide')}
     </h2>
 
     <!-- Stats -->

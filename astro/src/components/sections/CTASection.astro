@@ -1,5 +1,9 @@
 ---
 import Button from "../shared/Button.astro";
+import { sectionText } from "../../data/site.ts";
+import { fieldAttrs } from "../../data/bridge.ts";
+
+const { sectionId = '', fieldPrefix = '' } = Astro.props as { sectionId?: string; fieldPrefix?: string };
 ---
 
 <section
@@ -8,12 +12,11 @@ import Button from "../shared/Button.astro";
 >
   <div class="absolute inset-0 bg-black/60"></div>
   <div class="section-pad relative z-10 text-center">
-    <h2 class="font-serif text-3xl lg:text-5xl text-white mb-6 max-w-3xl mx-auto text-center">
-      Ready to Experience the Safari You Have Been Dreaming Of?
+    <h2 class="font-serif text-3xl lg:text-5xl text-white mb-6 max-w-3xl mx-auto text-center" {...fieldAttrs(`${fieldPrefix}.title`)}>
+      {sectionText(sectionId, 'title', 'Ready to Experience the Safari You Have Been Dreaming Of?')}
     </h2>
-    <p class="text-white/70 text-lg mb-8 max-w-xl mx-auto">
-      Every great safari begins with a conversation. Let our Arusha-based team
-      design the perfect Tanzanian package for you.
+    <p class="text-white/70 text-lg mb-8 max-w-xl mx-auto" {...fieldAttrs(`${fieldPrefix}.body`)}>
+      {sectionText(sectionId, 'body', 'Every great safari begins with a conversation.')}
     </p>
     <div class="flex flex-wrap gap-4 justify-center">
       <Button href="/contact" variant="primary" size="lg">

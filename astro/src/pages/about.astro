@@ -9,7 +9,7 @@ import AboutTestimonial from "../components/sections/AboutTestimonial.astro";
 import CTASection from "../components/sections/CTASection.astro";
 import Footer from "../components/sections/Footer.astro";
 import { getFieldAttrs } from "../data/bridge.ts";
-import { sectionFieldId } from "../data/site.ts";
+import { sectionFieldId, sectionRawId, sectionText } from "../data/site.ts";
 
 const field = (id: string) => getFieldAttrs(id);
 ---
@@ -20,18 +20,18 @@ const field = (id: string) => getFieldAttrs(id);
   <main>
     <Hero
       fieldPrefix={sectionFieldId('about', 'hero')}
-      eyebrow="Balbina Safari"
-      title="About Balbina Safari"
-      body="Balbina Safari is a Tanzanian-owned tour operator based in Arusha, the safari capital of East Africa. Founded in 2019, we specialise in tailor-made safari experiences across Tanzania's Northern Circuit and beyond."
+      eyebrow={sectionText(sectionRawId('about', 'hero'), 'eyebrow', 'Balbina Safari')}
+      title={sectionText(sectionRawId('about', 'hero'), 'title', 'About Balbina Safari')}
+      body={sectionText(sectionRawId('about', 'hero'), 'body', 'Balbina Safari is a Tanzanian-owned tour operator based in Arusha.')}
     />
     <RichText
       fieldPrefix={sectionFieldId('about', 'richText')}
-      title="Who We Are"
-      body="As a local ground operator, we handle every detail — from airport pickup to the last sundowner — with deep regional knowledge, trusted guides, and genuine warmth. Our team knows the bush like home, and we design every package around the people travelling with us."
+      title={sectionText(sectionRawId('about', 'richText'), 'title', 'Who We Are')}
+      body={sectionText(sectionRawId('about', 'richText'), 'body', 'As a local ground operator, we handle every detail with deep regional knowledge and genuine warmth.')}
     />
-    <div {...field(sectionFieldId('about', 'valueProps'))}><ValueProps /></div>
-    <div {...field(sectionFieldId('about', 'testimonialStats'))}><AboutTestimonial /></div>
-    <div {...field(sectionFieldId('about', 'cta'))}><CTASection /></div>
+    <ValueProps sectionId={sectionRawId('about', 'valueProps')} fieldPrefix={sectionFieldId('about', 'valueProps')} />
+    <AboutTestimonial sectionId={sectionRawId('about', 'testimonialStats')} fieldPrefix={sectionFieldId('about', 'testimonialStats')} />
+    <CTASection sectionId={sectionRawId('about', 'cta')} fieldPrefix={sectionFieldId('about', 'cta')} />
   </main>
   <Footer />
 </Layout>

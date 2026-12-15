@@ -17,7 +17,7 @@
       "data": {
         "name": "Serengeti",
         "slug": "serengeti",
-        "tagline": "Endless plains",
+        "tagline": "",
         "cardImage": "/images/photos/serengeti-card.jpg",
         "heroImage": "",
         "imageAlt": "Serengeti",
@@ -100,10 +100,10 @@
     {
       "data": {
         "title": "Northern Circuit",
-        "slug": "northern-circuit",
+        "slug": "northern",
         "tagline": "",
         "duration": "7 Days",
-        "price": "From $4,500",
+        "price": "",
         "cardImage": "/images/photos/journey-northern-circuit.jpg",
         "heroImage": "",
         "imageAlt": "Northern Circuit",
@@ -612,7 +612,8 @@
       "valueProps": "sec_5191c8a074",
       "cardGrid": "sec_26000a7a57",
       "testimonialStats": "sec_fc70989c15",
-      "cta": "sec_4b6c6bfc04"
+      "cta": "sec_4b6c6bfc04",
+      "cardGrid2": "sec_7d7c1b8a33"
     },
     "about": {
       "hero": "sec_c9ee6fd495",

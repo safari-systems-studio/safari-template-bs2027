@@ -10,10 +10,8 @@ import AboutTestimonial from "../components/sections/AboutTestimonial.astro";
 import CTASection from "../components/sections/CTASection.astro";
 import Footer from "../components/sections/Footer.astro";
 import { getDestinations, getPackages, value } from "../data/site.ts";
-import { getFieldAttrs } from "../data/bridge.ts";
-import { sectionFieldId } from "../data/site.ts";
+import { sectionFieldId, sectionRawId } from "../data/site.ts";
 
-const field = (id: string) => getFieldAttrs(id);
 const heroFieldPrefix = sectionFieldId('home', 'hero');
 const featuredDestinations = getDestinations()
   .filter((d) => d.data.featured)
@@ -28,11 +26,11 @@ const featuredPackages = getPackages()
   <Header />
   <main>
     <Hero fieldPrefix={heroFieldPrefix} />
-    <div {...field('valueProps')}><ValueProps /></div>
-    <div {...field('destinations')}><Destinations destinations={featuredDestinations} /></div>
-    <div {...field('packages')}><Packages packages={featuredPackages} /></div>
-    <div {...field('home.testimonialStats.1')}><AboutTestimonial /></div>
-    <div {...field('cta')}><CTASection /></div>
+    <ValueProps sectionId={sectionRawId('home', 'valueProps')} fieldPrefix={sectionFieldId('home', 'valueProps')} />
+    <Destinations destinations={featuredDestinations} sectionId={sectionRawId('home', 'cardGrid')} fieldPrefix={sectionFieldId('home', 'cardGrid')} />
+    <Packages packages={featuredPackages} sectionId={sectionRawId('home', 'cardGrid2')} fieldPrefix={sectionFieldId('home', 'cardGrid2')} />
+    <AboutTestimonial sectionId={sectionRawId('home', 'testimonialStats')} fieldPrefix={sectionFieldId('home', 'testimonialStats')} />
+    <CTASection sectionId={sectionRawId('home', 'cta')} fieldPrefix={sectionFieldId('home', 'cta')} />
   </main>
   <Footer />
 </Layout>

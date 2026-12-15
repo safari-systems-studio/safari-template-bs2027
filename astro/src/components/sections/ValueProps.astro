@@ -1,13 +1,18 @@
 ---
 import SectionHeader from "./SectionHeader.astro";
+import { sectionText } from "../../data/site.ts";
+
+const { sectionId = '', fieldPrefix = '' } = Astro.props as { sectionId?: string; fieldPrefix?: string };
+const eyebrow = sectionText(sectionId, 'eyebrow', 'Why Travel With Us');
+const title = sectionText(sectionId, 'title', 'The Balbina Difference');
 ---
 
 <section class="py-16 lg:py-24 bg-white">
   <div class="section-pad">
     <SectionHeader
-      label="Why Travel With Us"
-      title="The Balbina Difference"
-      description="As a local, Arusha-based operator, we bring something the big international companies cannot — deep roots here in Tanzania."
+      label={eyebrow}
+      title={title}
+      fieldPrefix={fieldPrefix}
     />
     <div class="grid gap-8 md:grid-cols-3 mt-12">
       <div class="text-center px-4">

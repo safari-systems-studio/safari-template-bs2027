@@ -1,6 +1,7 @@
 ---
 import SectionHeader from "./SectionHeader.astro";
 import Button from "../shared/Button.astro";
+import { sectionText } from "../../data/site.ts";
 
 interface Package {
   data: {
@@ -16,15 +17,18 @@ interface Package {
   };
 }
 
-const { packages = [] } = Astro.props as { packages: Package[] };
+const { packages = [], sectionId = '', fieldPrefix = '' } = Astro.props as {
+  packages: Package[]; sectionId?: string; fieldPrefix?: string;
+};
 ---
 
 <section class="py-16 lg:py-24 bg-brand-bg">
   <div class="section-pad">
     <SectionHeader
-      label="Our Packages"
-      title="Safari Itineraries"
-      description="Each itinerary is a starting point — we tailor every detail to your dates, budget, and interests."
+      label={sectionText(sectionId, 'eyebrow', 'Our Packages')}
+      title={sectionText(sectionId, 'title', 'Safari Itineraries')}
+      description={sectionText(sectionId, 'subtitle', 'Each itinerary is a starting point')}
+      fieldPrefix={fieldPrefix}
       href="/packages"
       linkLabel="View All Packages"
     />

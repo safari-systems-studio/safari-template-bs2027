@@ -80,6 +80,7 @@ export function bundleToPayload(bundle, values = {}) {
     headerCta: 'Plan Your Safari',
     footerDescription: company.description ?? '',
     copyright: `© ${new Date().getFullYear()} ${company.brandName ?? 'Balbina Safari'}. All rights reserved.`,
+    nav: ['Destinations', 'Packages', 'About', 'Contact'],
     ...(mergedValues.frame ?? {}),
   };
   company.phone = company.phone ?? '+255 653 486 509';

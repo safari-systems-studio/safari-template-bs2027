@@ -1,11 +1,17 @@
 ---
-import { getCompany, frameValue } from "../../data/site.ts";
+import { getCompany, frameValue, navLabel } from "../../data/site.ts";
 import { fieldAttrs } from "../../data/bridge.ts";
 import Button from "../shared/Button.astro";
 
 const company = getCompany();
 const brandName = company?.brandName || "Balbina Safari";
 const ctaLabel = frameValue('headerCta', 'Plan My Safari');
+const nav = [
+  { href: '/destinations', label: navLabel(0, 'Destinations') },
+  { href: '/packages', label: navLabel(1, 'Packages') },
+  { href: '/about', label: navLabel(2, 'About') },
+  { href: '/contact', label: navLabel(3, 'Contact') },
+];
 ---
 
 <header class="bg-brand-dark">
@@ -19,18 +25,11 @@ const ctaLabel = frameValue('headerCta', 'Plan My Safari');
 
     <!-- Desktop Nav -->
     <nav class="hidden lg:flex items-center gap-8">
-      <a href="/destinations" class="text-white/70 hover:text-brand-gold transition-colors text-sm tracking-wide uppercase">
-        Destinations
-      </a>
-      <a href="/packages" class="text-white/70 hover:text-brand-gold transition-colors text-sm tracking-wide uppercase">
-        Packages
-      </a>
-      <a href="/about" class="text-white/70 hover:text-brand-gold transition-colors text-sm tracking-wide uppercase">
-        About
-      </a>
-      <a href="/contact" class="text-white/70 hover:text-brand-gold transition-colors text-sm tracking-wide uppercase">
-        Contact
-      </a>
+      {nav.map((item, i) => (
+        <a href={item.href} class="text-white/70 hover:text-brand-gold transition-colors text-sm tracking-wide uppercase">
+          <span {...fieldAttrs(`nav.${i}.label`)}>{item.label}</span>
+        </a>
+      ))}
       <Button href="/contact" variant="gold" size="sm"><span {...fieldAttrs('frame.header.cta.label')}>{ctaLabel}</span></Button>
     </nav>
 
@@ -52,18 +51,11 @@ const ctaLabel = frameValue('headerCta', 'Plan My Safari');
     class="lg:hidden hidden bg-brand-dark border-t border-white/10"
   >
     <nav class="section-pad py-6 flex flex-col gap-4">
-      <a href="/destinations" class="text-white/80 hover:text-brand-gold transition-colors text-lg">
-        Destinations
-      </a>
-      <a href="/packages" class="text-white/80 hover:text-brand-gold transition-colors text-lg">
-        Packages
-      </a>
-      <a href="/about" class="text-white/80 hover:text-brand-gold transition-colors text-lg">
-        About
-      </a>
-      <a href="/contact" class="text-white/80 hover:text-brand-gold transition-colors text-lg">
-        Contact
-      </a>
+      {nav.map((item, i) => (
+        <a href={item.href} class="text-white/80 hover:text-brand-gold transition-colors text-lg">
+          <span {...fieldAttrs(`nav.${i}.label`)}>{item.label}</span>
+        </a>
+      ))}
       <Button href="/contact" variant="gold" size="md" class="mt-2"><span {...fieldAttrs('frame.header.cta.label')}>{ctaLabel}</span></Button>
     </nav>
   </div>

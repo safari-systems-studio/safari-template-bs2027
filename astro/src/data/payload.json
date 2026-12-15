@@ -3,18 +3,32 @@
     "brandName": "Balbina Safari",
     "tagline": "The Safari of Your Dreams",
     "domain": "balbinasafari.com",
-    "description": "Balbina Safari is a Tanzanian-owned tour operator based in Arusha, the safari capital of East Africa. Founded in 2019, we specialise in tailor-made, mid-to-luxury safari experiences across Tanzania's Northern Circuit and beyond. As a local ground operator, we handle every detail — from airport pickup to the last sundowner — with deep regional knowledge, trusted guides, and genuine warmth. Whether you are planning your first safari, a family adventure, a romantic honeymoon, or a photographic expedition, we design each package around you.\n",
+    "description": "Tanzania's premier tailor-made safari operator.",
     "phone": "+255 653 486 509",
     "registeredIn": "Arusha, Tanzania",
     "socialMedia": {},
     "values": [],
     "stats": [],
     "whatsapp": "+255 653 486 509",
-    "email": "info@balbinasafari.com",
-    "brandChinese": "巴比游猎",
-    "ctaLabel": "PERSIST TEST"
+    "email": "info@balbinasafari.com"
   },
   "destinations": [
+    {
+      "data": {
+        "name": "Serengeti",
+        "slug": "serengeti",
+        "tagline": "Endless plains",
+        "cardImage": "/images/photos/serengeti-card.jpg",
+        "heroImage": "",
+        "imageAlt": "Serengeti",
+        "location": "",
+        "description": "",
+        "highlights": [],
+        "bestSeason": "",
+        "featured": true,
+        "order": 10
+      }
+    },
     {
       "data": {
         "name": "Lake Manyara National Park",
@@ -61,28 +75,6 @@
     },
     {
       "data": {
-        "name": "Serengeti National Park",
-        "slug": "serengeti",
-        "tagline": "Endless plains, timeless rhythms",
-        "cardImage": "/images/photos/serengeti-card.jpg",
-        "heroImage": "/images/photos/serengeti-hero.jpg",
-        "imageAlt": "Vast Serengeti plains with acacia trees at golden hour",
-        "location": "Northern Tanzania",
-        "description": "Serengeti National Park is Tanzania's oldest and most iconic national park, a UNESCO World Heritage Site spanning nearly 15,000 square kilometres. The name comes from the Maasai word \"siringet,\" meaning endless plains — and once you stand on its golden savannah, you understand why. This is where the Great Migration unfolds, with over two million wildebeest, zebra, and gazelle thundering across the Mara River in one of nature's most dramatic spectacles. From the vast southern plains to the wooded northern hills, the Serengeti offers year-round wildlife viewing of extraordinary density: lion prides, solitary leopards, cheetah sprints, elephant herds, and over 500 bird species. A Balbina Safari here means private concessions, expert guides who read the bush like a book, and a front-row seat to Africa's greatest wildlife theater.\n",
-        "highlights": [
-          "The Great Migration (river crossings July–October)",
-          "Big Five in abundance — lion, leopard, elephant, buffalo, rhino",
-          "Golden savannah as far as the eye can see",
-          "Over 500 bird species",
-          "Private concessions for exclusive game drives"
-        ],
-        "bestSeason": "June to October (dry season, migration river crossings)",
-        "featured": true,
-        "order": 1
-      }
-    },
-    {
-      "data": {
         "name": "Tarangire National Park",
         "tagline": "Home of giants — where elephants rule the land",
         "location": "Manyara Region, Tanzania",
@@ -105,6 +97,25 @@
     }
   ],
   "packages": [
+    {
+      "data": {
+        "title": "Northern Circuit",
+        "slug": "northern-circuit",
+        "tagline": "",
+        "duration": "7 Days",
+        "price": "From $4,500",
+        "cardImage": "/images/photos/journey-northern-circuit.jpg",
+        "heroImage": "",
+        "imageAlt": "Northern Circuit",
+        "overview": "Safari",
+        "highlights": [],
+        "itinerary": [],
+        "includes": [],
+        "excludes": [],
+        "featured": true,
+        "order": 10
+      }
+    },
     {
       "data": {
         "title": "Family Discovery Safari",
@@ -473,8 +484,14 @@
   "values": {
     "frame": {
       "headerCta": "Plan Your Safari",
-      "footerDescription": "Balbina Safari is a Tanzanian-owned tour operator based in Arusha, the safari capital of East Africa.",
-      "copyright": "© {year} Balbina Safari. All rights reserved."
+      "footerDescription": "Tanzania's premier tailor-made safari operator.",
+      "copyright": "© 2026 Balbina Safari. All rights reserved.",
+      "nav": [
+        "Destinations",
+        "Packages",
+        "About",
+        "Contact"
+      ]
     }
   },
   "sectionIds": {

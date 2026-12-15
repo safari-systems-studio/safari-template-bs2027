@@ -35,6 +35,12 @@ export function frameValue(key: string, fallback = ''): string {
   return v === undefined || v === null ? fallback : String(v);
 }
 
+/** 导航项文案：按索引从 values.frame.nav 读，未写回时用 fallback */
+export function navLabel(index: number, fallback: string): string {
+  const nav = site.values?.frame?.nav;
+  return Array.isArray(nav) && nav[index] != null ? String(nav[index]) : fallback;
+}
+
 /** 字段级标记前缀：<pageId>.<sectionId>；未配置时返回空串，由 bridge 跳过标记 */
 export function sectionFieldId(pageId: string, sectionType: string): string {
   const id = site.sectionIds?.[pageId]?.[sectionType];

@@ -1,5 +1,5 @@
 ---
-import { getCompany, getDestinations, frameValue } from "../../data/site.ts";
+import { getCompany, getDestinations, frameValue, navLabel } from "../../data/site.ts";
 import { fieldAttrs } from "../../data/bridge.ts";
 import Button from "../shared/Button.astro";
 
@@ -54,10 +54,10 @@ const destList = allDests.map((d) => ({
       <div>
         <h4 class="font-serif text-lg text-white mb-4">Explore</h4>
         <ul class="space-y-2.5">
-          <li><a href="/destinations" class="text-white/50 hover:text-brand-gold transition-colors text-sm">Destinations</a></li>
-          <li><a href="/packages" class="text-white/50 hover:text-brand-gold transition-colors text-sm">Safari Packages</a></li>
-          <li><a href="/about" class="text-white/50 hover:text-brand-gold transition-colors text-sm">About Us</a></li>
-          <li><a href="/contact" class="text-white/50 hover:text-brand-gold transition-colors text-sm">Contact</a></li>
+          <li><a href="/destinations" class="text-white/50 hover:text-brand-gold transition-colors text-sm"><span {...fieldAttrs('nav.0.label')}>{navLabel(0, 'Destinations')}</span></a></li>
+          <li><a href="/packages" class="text-white/50 hover:text-brand-gold transition-colors text-sm"><span {...fieldAttrs('nav.1.label')}>{navLabel(1, 'Packages')}</span></a></li>
+          <li><a href="/about" class="text-white/50 hover:text-brand-gold transition-colors text-sm"><span {...fieldAttrs('nav.2.label')}>{navLabel(2, 'About')}</span></a></li>
+          <li><a href="/contact" class="text-white/50 hover:text-brand-gold transition-colors text-sm"><span {...fieldAttrs('nav.3.label')}>{navLabel(3, 'Contact')}</span></a></li>
         </ul>
       </div>
 

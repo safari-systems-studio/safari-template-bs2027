@@ -15,6 +15,21 @@ const preview = isPreview();
         if (window.parent !== window) window.parent.postMessage({ source: 'sf-template', type, ...payload }, '*');
       };
       const closestField = (t) => t instanceof Element ? t.closest('[data-field]') : null;
+      /** 自动统计每个 field 在 DOM 中的出现位置，标签由最近的语义容器推断 */
+      const collectOccurrences = () => {
+        const map = {};
+        document.querySelectorAll('[data-field]').forEach((el) => {
+          const id = el.getAttribute('data-field');
+          if (!id) return;
+          const host = el.closest('header, footer, nav, main, section, article');
+          let label = host ? host.tagName.toLowerCase() : 'page';
+          if (!map[id]) map[id] = [];
+          const seen = map[id].filter((o) => o.label === label || o.label.startsWith(label + ' ')).length;
+          if (seen > 0) label = `${label} ${seen + 1}`;
+          map[id].push({ label, index: map[id].length });
+        });
+        return map;
+      };
       document.addEventListener('click', (e) => {
         const f = closestField(e.target);
         if (f) { e.preventDefault(); e.stopPropagation(); post('field-select', { fieldId: f.getAttribute('data-field') }); }
@@ -30,7 +45,8 @@ const preview = isPreview();
           if (d.fieldId) {
             const matches = [...document.querySelectorAll('[data-field]')].filter((el) => el.getAttribute('data-field') === d.fieldId);
             matches.forEach((el) => el.classList.add('hl'));
-            matches[0]?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            const idx = Number.isInteger(d.occurrence) ? d.occurrence : 0;
+            matches[idx]?.scrollIntoView({ behavior: 'smooth', block: 'center' });
           }
         }
         if (d.type === 'set-value' && d.fieldId) {
@@ -40,7 +56,7 @@ const preview = isPreview();
           });
         }
       });
-      post('ready');
+      post('ready', { occurrences: collectOccurrences() });
     })();
   </script>
 )}

@@ -51,7 +51,7 @@ export function navLabel(index: number, fallback: string): string {
 /** section 文本直接从 SiteData.pages[].sections[] 读（不再有 values.sections 副本） */
 export function sectionText(sectionId: string, prop: string, fallback = ''): string {
   for (const page of site.pages) {
-    const sec = (page.sections as any[]).find((s) => (s.id ?? s.fieldId) === sectionId);
+    const sec = (page.sections as any[]).find((s) => s.id === sectionId);
     if (sec && sec[prop] !== undefined) return String(sec[prop]);
   }
   return fallback;
@@ -65,10 +65,10 @@ function findSection(pageId: string, sectionType: string): any {
 
 export function sectionFieldId(pageId: string, sectionType: string): string {
   const sec = findSection(pageId, sectionType);
-  return sec ? `${pageId}.${sec.id ?? sec.fieldId}` : '';
+  return sec?.id ? `${pageId}.${sec.id}` : '';
 }
 
 export function sectionRawId(pageId: string, sectionType: string): string {
   const sec = findSection(pageId, sectionType);
-  return String(sec?.id ?? sec?.fieldId ?? '');
+  return String(sec?.id ?? '');
 }

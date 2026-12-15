@@ -12,5 +12,5 @@
     "allowImportingTsExtensions": true,
     "types": []
   },
-  "include": ["src", "test", "template.manifest.json"]
+  "include": ["src", "test", "astro/src", "template.manifest.json"]
 }

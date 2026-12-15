@@ -1,13 +1,12 @@
 import { spawnSync } from 'node:child_process';
-import { cpSync, mkdirSync, readFileSync, rmSync, writeFileSync, existsSync, readdirSync } from 'node:fs';
+import { cpSync, mkdirSync, readFileSync, writeFileSync, existsSync, readdirSync, rmSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
-import { bundleToPayload } from "./bundle-to-site.mjs";
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const root = path.resolve(here, '..');
 const astroDir = path.join(root, 'astro');
-const sitePath = path.join(astroDir, "src/data/site.json");
+const sitePath = path.join(astroDir, 'src/data/site.json');
 
 function arg(argv, name) {
   const i = argv.indexOf(name);
@@ -38,31 +37,37 @@ function collectFiles(dir, base = dir) {
   return files;
 }
 
-export function build(bundle, out, values = {}) {
-  mkdirSync(out, { recursive: true });
-  writeFileSync(sitePath, JSON.stringify(bundleToPayload(bundle, values), null, 2));
-  const dist = runAstro({ PREVIEW: 'false' });
-  for (const rel of collectFiles(dist)) {
-    const target = path.join(out, rel);
-    mkdirSync(path.dirname(target), { recursive: true });
-    cpSync(path.join(dist, rel), target);
+/**
+ * 模板唯一入参：SiteData@1。
+ * 构建期把入参临时写入 site.json 供 Astro 编译；结束后还原，运行数据不被构建污染。
+ */
+export function build(site, out) {
+  if (!site || site.contractVersion !== '1.0') {
+    throw new Error('template build expects SiteData@1 (contractVersion "1.0")');
   }
-  return collectFiles(dist).filter((f) => f.endsWith('.html'));
+  mkdirSync(out, { recursive: true });
+  const prev = existsSync(sitePath) ? readFileSync(sitePath, 'utf8') : null;
+  writeFileSync(sitePath, JSON.stringify(site, null, 2));
+  try {
+    const dist = runAstro({ PREVIEW: 'false' });
+    for (const rel of collectFiles(dist)) {
+      const target = path.join(out, rel);
+      mkdirSync(path.dirname(target), { recursive: true });
+      cpSync(path.join(dist, rel), target);
+    }
+    return collectFiles(dist).filter((f) => f.endsWith('.html'));
+  } finally {
+    if (prev !== null) writeFileSync(sitePath, prev);
+    else rmSync(sitePath, { force: true });
+  }
 }
 
 if (process.argv[1] && pathToFileURL(process.argv[1]).href === import.meta.url) {
-  const bundleArg = arg(process.argv, '--bundle');
-  const outArg = arg(process.argv, '--out');
-  let bundle;
-  let out;
-  if (bundleArg && outArg) {
-    bundle = JSON.parse(readFileSync(bundleArg, 'utf8'));
-    out = outArg;
-  } else {
-    const { emptyBundle } = await import('@safari-systems-studio/schema');
-    bundle = emptyBundle();
-    out = path.resolve('dist');
-  }
-  const written = build(bundle, out);
+  const siteArg = arg(process.argv, '--site');
+  const outArg = arg(process.argv, '--out') ?? path.resolve('dist');
+  const site = siteArg
+    ? JSON.parse(readFileSync(siteArg, 'utf8'))
+    : JSON.parse(readFileSync(sitePath, 'utf8'));
+  const written = build(site, outArg);
   console.log(JSON.stringify({ ok: true, pages: written }));
 }

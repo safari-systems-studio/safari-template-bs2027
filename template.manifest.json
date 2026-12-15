@@ -6,7 +6,7 @@
   "contract": {
     "contractVersion": "1.0",
     "protocolVersion": "edit-bridge@1",
-    "input": "ContentBundle@0.2 + preview:boolean",
+    "input": "SiteData@1",
     "output": {
       "dist": "static",
       "fieldAttribute": "data-field"
@@ -14,7 +14,7 @@
     "commands": {
       "build": "pnpm build"
     },
-    "previewEndpoint": "http://127.0.0.1:8789"
+    "previewEndpoint": "http://localhost:8789"
   },
   "globals": {
     "brand": "Balbina Safari",

@@ -6,7 +6,6 @@
   "scripts": {
     "astro:build": "astro build --root astro",
     "astro:dev": "astro dev --root astro --host 127.0.0.1 --port 4322",
-    "preview": "node src/preview.mjs",
     "build": "node src/build.mjs",
     "typecheck": "tsc -p tsconfig.json --noEmit",
     "test": "node --test test/*.test.mjs",
@@ -16,8 +15,7 @@
     "./manifest.json": "./template.manifest.json"
   },
   "dependencies": {
-    "@safari-systems-studio/template-engine": "^0.2.0",
-    "@safari-systems-studio/schema": "^0.2.0",
+    "@safari-systems-studio/template-engine": "^0.3.0",
     "@astrojs/tailwind": "^5.1.5",
     "astro": "^5.7.13",
     "tailwindcss": "^3.4.17",

@@ -6,6 +6,8 @@ export interface SitePayload {
   destinations: { data: Record<string, any> }[];
   journeys: { data: Record<string, any> }[];
   values: Record<string, any>;
+  /** 系统分配的 section 稳定 ID，按 页面 -> section type 索引 */
+  sectionIds?: Record<string, Record<string, string>>;
 }
 
 export const site: SitePayload = payload as SitePayload;
@@ -25,4 +27,10 @@ export function getJourneys(): { data: Record<string, any> }[] {
 export function value(key: string, fallback = ''): string {
   const v = site.values?.[key];
   return v === undefined || v === null ? fallback : String(v);
+}
+
+/** 字段级标记前缀：<pageId>.<sectionId>；未配置时返回空串，由 bridge 跳过标记 */
+export function sectionFieldId(pageId: string, sectionType: string): string {
+  const id = site.sectionIds?.[pageId]?.[sectionType];
+  return id ? `${pageId}.${id}` : '';
 }

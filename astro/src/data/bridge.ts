@@ -6,6 +6,8 @@ export function isPreview(): boolean {
 }
 
 export function getFieldAttrs(id: string): Record<string, string> {
+  // 无有效前缀时不输出标记，避免生成 .title 这类孤儿 fieldId
+  if (!id || id.startsWith('.')) return {};
   return preview ? { 'data-field': id, 'data-slot': id } : {};
 }
 

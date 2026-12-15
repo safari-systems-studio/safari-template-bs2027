@@ -1,3 +1,10 @@
+import { readFileSync } from 'node:fs';
+
+/** 系统分配的 section 稳定 ID（与 workspace fixture 同源生成） */
+const sectionIds = JSON.parse(
+  readFileSync(new URL('./section-ids.json', import.meta.url), 'utf8'),
+);
+
 /** 把 ContentBundle (schema 0.2) 转成 Astro 组件期望的 site payload */
 export function bundleToPayload(bundle, values = {}) {
   // pageOverrides 里 pageId='home' 的 values.company 是 workspace 编辑的真实公司数据
@@ -58,5 +65,5 @@ export function bundleToPayload(bundle, values = {}) {
       },
     }));
 
-  return { company, destinations, journeys, values: mergedValues };
+  return { company, destinations, journeys, values: mergedValues, sectionIds };
 }

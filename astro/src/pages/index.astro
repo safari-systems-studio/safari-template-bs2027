@@ -11,8 +11,10 @@ import CTASection from "../components/sections/CTASection.astro";
 import Footer from "../components/sections/Footer.astro";
 import { getDestinations, getJourneys, value } from "../data/site.ts";
 import { getFieldAttrs } from "../data/bridge.ts";
+import { sectionFieldId } from "../data/site.ts";
 
 const field = (id: string) => getFieldAttrs(id);
+const heroFieldPrefix = sectionFieldId('home', 'hero');
 const featuredDestinations = getDestinations()
   .filter((d) => d.data.featured)
   .sort((a, b) => (a.data.order ?? 10) - (b.data.order ?? 10));
@@ -25,7 +27,7 @@ const featuredJourneys = getJourneys()
   <TopBar />
   <Header />
   <main>
-    <Hero />
+    <Hero fieldPrefix={heroFieldPrefix} />
     <div {...field('valueProps')}><ValueProps /></div>
     <div {...field('destinations')}><Destinations destinations={featuredDestinations} /></div>
     <div {...field('journeys')}><Journeys journeys={featuredJourneys} /></div>

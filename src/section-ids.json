@@ -1,0 +1,44 @@
+{
+  "home": {
+    "hero": "sec_f26c53fff8",
+    "valueProps": "sec_5191c8a074",
+    "cardGrid": "sec_26000a7a57",
+    "testimonialStats": "sec_fc70989c15",
+    "cta": "sec_4b6c6bfc04"
+  },
+  "about": {
+    "hero": "sec_c9ee6fd495",
+    "richText": "sec_b3cdefb5ee",
+    "valueProps": "sec_21bdfeb851",
+    "testimonialStats": "sec_3ed6a35876",
+    "cta": "sec_993da2b953"
+  },
+  "contact": {
+    "hero": "sec_45cfa990d1",
+    "richText": "sec_3d8b9a0a74"
+  },
+  "destinations-index": {
+    "hero": "sec_181788f752",
+    "cardGrid": "sec_bca39f0bd0",
+    "cta": "sec_767879f749"
+  },
+  "journeys-index": {
+    "hero": "sec_f6cf1a0763",
+    "cardGrid": "sec_ba9701ecca",
+    "cta": "sec_1a305e9ffa"
+  },
+  "destination-detail": {
+    "hero": "sec_ee6b9b97a6",
+    "detail": "sec_948c9d6bf0",
+    "cta": "sec_58ac50f130"
+  },
+  "journey-detail": {
+    "hero": "sec_5286ee8cc2",
+    "detail": "sec_f92808df19",
+    "cta": "sec_4dac7cfdc0"
+  },
+  "not-found": {
+    "richText": "sec_7c1566942e",
+    "cta": "sec_790e4bd86e"
+  }
+}

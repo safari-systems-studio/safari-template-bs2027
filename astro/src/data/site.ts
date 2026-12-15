@@ -1,65 +1,74 @@
-import payload from './payload.json';
+import siteJson from './site.json';
+import type { SiteData } from '@safari-systems-studio/template-engine';
 
-/** build/preview 时由外壳写入；Astro 组件只读这一处 */
-export interface SitePayload {
-  company: Record<string, any>;
-  destinations: { data: Record<string, any> }[];
-  packages: { data: Record<string, any> }[];
-  values: Record<string, any>;
-  /** 系统分配的 section 稳定 ID，按 页面 -> section type 索引 */
-  sectionIds?: Record<string, Record<string, string>>;
-}
+/** 唯一真源：SiteData。workspace 编辑后经 /__site 写回本文件，Astro HMR 重建。 */
+export const site = siteJson as SiteData;
 
-export const site: SitePayload = payload as SitePayload;
+export function getSite(): SiteData { return site; }
 
+/** 兼容名：组件统一从 SiteData.globals 读（不再有 company 中间格式） */
 export function getCompany(): Record<string, any> {
-  return site.company ?? {};
+  return site.globals as Record<string, any>;
 }
 
-export function getDestinations(): { data: Record<string, any> }[] {
-  return site.destinations ?? [];
+/** 归一化：SiteData 的 slug 在顶层，组件统一读 data.slug */
+function withSlug(items: any[]) {
+  return items.map((i) => ({ ...i, data: { ...i.data, slug: i.data?.slug ?? i.slug } }));
 }
 
-export function getPackages(): { data: Record<string, any> }[] {
-  return site.packages ?? [];
+export function getDestinations() {
+  return withSlug(site.collections.find((c) => c.id === 'destinations')?.items ?? []);
+}
+
+export function getPackages() {
+  return withSlug(site.collections.find((c) => c.id === 'packages')?.items ?? []);
 }
 
 export function value(key: string, fallback = ''): string {
-  const v = site.values?.[key];
+  const v = (site.globals as any)[key];
   return v === undefined || v === null ? fallback : String(v);
 }
 
-/** Frame（站点框架）文案：workspace 写回 values.frame，未写回时用 fallback */
-export function frameValue(key: string, fallback = ''): string {
-  const v = site.values?.frame?.[key];
-  return v === undefined || v === null ? fallback : String(v);
-}
-
-/** 导航项文案：按索引从 values.frame.nav 读，未写回时用 fallback */
-export function navLabel(index: number, fallback: string): string {
-  const nav = site.values?.frame?.nav;
-  return Array.isArray(nav) && nav[index] != null ? String(nav[index]) : fallback;
-}
-
-/** 按点路径从 values.frame 读任意 chrome 字段（workspace 写回的完整 chrome 对象） */
+/** chrome 字段按点路径读取（替代 frameValue/frameText/navLabel） */
 export function frameText(path: string, fallback = ''): string {
-  const v = path.split('.').reduce<any>((o, k) => o?.[k], site.values?.frame);
+  const v = path.split('.').reduce<any>((o, k) => o?.[k], site.chrome);
   return v === undefined || v === null || typeof v === 'object' ? fallback : String(v);
 }
 
-/** section 文本：从 values.sections[sectionId][prop] 读，未写回时用 fallback */
+export function frameValue(key: string, fallback = ''): string {
+  const frame: Record<string, any> = {
+    headerCta: (site.chrome as any).header?.cta?.label,
+    footerDescription: (site.chrome as any).footer?.description,
+    copyright: (site.chrome as any).copyright?.text,
+  };
+  return frame[key] ?? fallback;
+}
+
+export function navLabel(index: number, fallback: string): string {
+  return (site.chrome as any).header?.nav?.[index]?.label ?? fallback;
+}
+
+/** section 文本直接从 SiteData.pages[].sections[] 读（不再有 values.sections 副本） */
 export function sectionText(sectionId: string, prop: string, fallback = ''): string {
-  const v = site.values?.sections?.[sectionId]?.[prop];
-  return v === undefined || v === null ? fallback : String(v);
+  for (const page of site.pages) {
+    const sec = (page.sections as any[]).find((s) => (s.id ?? s.fieldId) === sectionId);
+    if (sec && sec[prop] !== undefined) return String(sec[prop]);
+  }
+  return fallback;
 }
 
-/** 字段级标记前缀：<pageId>.<sectionId>；未配置时返回空串，由 bridge 跳过标记 */
+/** 按页面+类型定位 section 的稳定 id */
+function findSection(pageId: string, sectionType: string): any {
+  return site.pages.find((p) => p.id === pageId)
+    ?.sections.find((s: any) => s.type === sectionType);
+}
+
 export function sectionFieldId(pageId: string, sectionType: string): string {
-  const id = site.sectionIds?.[pageId]?.[sectionType];
-  return id ? `${pageId}.${id}` : '';
+  const sec = findSection(pageId, sectionType);
+  return sec ? `${pageId}.${sec.id ?? sec.fieldId}` : '';
 }
 
-/** section 原始稳定 id（查 values.sections 用） */
 export function sectionRawId(pageId: string, sectionType: string): string {
-  return site.sectionIds?.[pageId]?.[sectionType] ?? '';
+  const sec = findSection(pageId, sectionType);
+  return String(sec?.id ?? sec?.fieldId ?? '');
 }

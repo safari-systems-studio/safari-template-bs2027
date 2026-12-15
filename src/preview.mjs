@@ -3,11 +3,11 @@ import { spawnSync } from 'node:child_process';
 import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { bundleToPayload } from './to-payload.mjs';
+import { bundleToPayload } from "./bundle-to-site.mjs";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const astroDir = path.join(root, 'astro');
-const payloadPath = path.join(astroDir, 'src/data/payload.json');
+const sitePath = path.join(astroDir, "src/data/site.json");
 const port = Number(process.env.PORT ?? 8789);
 const host = process.env.HOST ?? '127.0.0.1';
 const base = `http://${host}:${port}`;
@@ -57,7 +57,7 @@ function serveStatic(response, pathname) {
 
 /** 每次预览重新编译 Astro（PREVIEW=true 输出 data-field + 桥接） */
 function renderAstro(bundle, values = {}) {
-  writeFileSync(payloadPath, JSON.stringify(bundleToPayload(bundle, values), null, 2));
+  writeFileSync(sitePath, JSON.stringify(bundleToPayload(bundle, values), null, 2));
   const result = spawnSync('pnpm', ['astro:build'], {
     cwd: root,
     encoding: 'utf8',

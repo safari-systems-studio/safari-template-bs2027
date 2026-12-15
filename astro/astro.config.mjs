@@ -6,14 +6,14 @@ import { readFileSync, writeFileSync } from "node:fs";
 const preview = process.env.PREVIEW === "true";
 const tailwindConfig = fileURLToPath(new URL("./tailwind.config.mjs", import.meta.url));
 
-/** 编辑写回通道：workspace 编辑后 POST 新 payload，Astro HMR 自动重建预览 */
+/** 编辑写回通道：workspace 编辑后 POST 新 SiteData，Astro HMR 自动重建预览 */
 function payloadBridge() {
-  const payloadFile = fileURLToPath(new URL("./src/data/payload.json", import.meta.url));
+  const payloadFile = fileURLToPath(new URL("./src/data/site.json", import.meta.url));
   const read = () => JSON.parse(readFileSync(payloadFile, "utf8"));
   return {
     name: "sf-payload-bridge",
     configureServer(server) {
-      server.middlewares.use("/__payload", (req, res) => {
+      server.middlewares.use("/__site", (req, res) => {
         res.setHeader("Access-Control-Allow-Origin", "*");
         res.setHeader("Access-Control-Allow-Headers", "content-type");
         res.setHeader("Access-Control-Allow-Methods", "GET, POST, OPTIONS");

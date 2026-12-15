@@ -6,7 +6,7 @@ import path from 'node:path';
 import { emptyBundle, newItem, newPackage } from '@safari-systems-studio/schema';
 import { manifest } from '../src/index.ts';
 import { build } from '../src/build.mjs';
-import { bundleToPayload } from '../src/to-payload.mjs';
+import { bundleToPayload } from '../src/bundle-to-site.mjs';
 
 const sample = {
   ...emptyBundle(),
@@ -21,14 +21,15 @@ describe('template contract (Astro)', () => {
     assert.equal(manifest.contract.output.fieldAttribute, 'data-field');
   });
 
-  it('converts bundle to site payload with rich fields', () => {
-    const payload = bundleToPayload(sample);
-    // bundle 数据优先，其余记录由默认集合补齐，保证每条记录都有详情页
-    assert.equal(payload.destinations[0].data.tagline, 'Endless plains');
-    assert.equal(payload.packages[0].data.price, 'From $4,500');
-    assert.ok(payload.destinations.some((d) => d.data.slug === 'lake-manyara'));
-    assert.ok(payload.packages.some((p) => p.data.slug === 'family-discovery'));
-    assert.equal(new Set(payload.destinations.map((d) => d.data.slug)).size, payload.destinations.length);
+  it('converts bundle to SiteData with single source', () => {
+    const site = bundleToPayload(sample);
+    assert.ok(site.contractVersion, 'returns SiteData, not payload');
+    const dests = site.collections.find((c) => c.id === 'destinations').items;
+    const packages = site.collections.find((c) => c.id === 'packages').items;
+    assert.ok(dests.some((d) => d.data.tagline === 'Endless plains'));
+    assert.ok(packages.some((p) => p.data.price === 'From $4,500'));
+    assert.ok(dests.some((d) => d.slug === 'lake-manyara'));
+    assert.equal(new Set(dests.map((d) => d.slug)).size, dests.length);
   });
 
   it('build command writes clean Astro dist', () => {

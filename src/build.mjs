@@ -2,12 +2,12 @@ import { spawnSync } from 'node:child_process';
 import { cpSync, mkdirSync, readFileSync, rmSync, writeFileSync, existsSync, readdirSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
-import { bundleToPayload } from './to-payload.mjs';
+import { bundleToPayload } from "./bundle-to-site.mjs";
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const root = path.resolve(here, '..');
 const astroDir = path.join(root, 'astro');
-const payloadPath = path.join(astroDir, 'src/data/payload.json');
+const sitePath = path.join(astroDir, "src/data/site.json");
 
 function arg(argv, name) {
   const i = argv.indexOf(name);
@@ -40,7 +40,7 @@ function collectFiles(dir, base = dir) {
 
 export function build(bundle, out, values = {}) {
   mkdirSync(out, { recursive: true });
-  writeFileSync(payloadPath, JSON.stringify(bundleToPayload(bundle, values), null, 2));
+  writeFileSync(sitePath, JSON.stringify(bundleToPayload(bundle, values), null, 2));
   const dist = runAstro({ PREVIEW: 'false' });
   for (const rel of collectFiles(dist)) {
     const target = path.join(out, rel);

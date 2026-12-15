@@ -8,6 +8,7 @@ const {
   body = '',
   image = '',
   highlights = [],
+  dataFields,
 } = Astro.props as {
   fieldPrefix?: string;
   eyebrow?: string;
@@ -15,8 +16,9 @@ const {
   body?: string;
   image?: string;
   highlights?: string[];
+  dataFields?: Record<string, string>;
 };
-const f = (prop: string) => fieldAttrs(`${fieldPrefix}.${prop}`);
+const f = (prop: string) => fieldAttrs(dataFields?.[prop] ?? `${fieldPrefix}.${prop}`);
 ---
 
 <section class="py-16 lg:py-24 bg-white">

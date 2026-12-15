@@ -23,9 +23,12 @@ describe('template contract (Astro)', () => {
 
   it('converts bundle to site payload with rich fields', () => {
     const payload = bundleToPayload(sample);
-    assert.equal(payload.destinations.length, 1);
+    // bundle 数据优先，其余记录由默认集合补齐，保证每条记录都有详情页
     assert.equal(payload.destinations[0].data.tagline, 'Endless plains');
     assert.equal(payload.packages[0].data.price, 'From $4,500');
+    assert.ok(payload.destinations.some((d) => d.data.slug === 'lake-manyara'));
+    assert.ok(payload.packages.some((p) => p.data.slug === 'family-discovery'));
+    assert.equal(new Set(payload.destinations.map((d) => d.data.slug)).size, payload.destinations.length);
   });
 
   it('build command writes clean Astro dist', () => {

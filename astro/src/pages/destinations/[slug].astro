@@ -29,11 +29,13 @@ const field = (id: string) => getFieldAttrs(id);
       eyebrow={item.location ?? 'Tanzania'}
       title={item.name}
       body={item.tagline || item.description || ''}
+      dataFields={{ eyebrow: 'item.destinations.location', title: 'item.destinations.name', body: 'item.destinations.tagline' }}
     />
     <Detail
       fieldPrefix={sectionFieldId('destination-detail', 'detail')}
       title={item.name}
       body={item.description || ''}
+      dataFields={{ title: 'item.destinations.name', body: 'item.destinations.description' }}
       highlights={item.highlights ?? []}
       image={item.heroImage || item.cardImage || ''}
     />

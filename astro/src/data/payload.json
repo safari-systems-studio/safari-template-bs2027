@@ -26,6 +26,72 @@
         "featured": true,
         "order": 10
       }
+    },
+    {
+      "data": {
+        "name": "Lake Manyara National Park",
+        "tagline": "Emerald park beneath the Rift Valley wall",
+        "location": "Arusha & Manyara Regions, Tanzania",
+        "description": "Lake Manyara National Park may be compact at 330 square kilometres — but what it lacks in size, it makes up for in sheer diversity. Stretching along the base of the Great Rift Valley escarpment, the park is a ribbon of emerald green: groundwater forest, acacia woodland, open grasslands, and the shimmering alkaline lake itself. Ernest Hemingway famously called it \"the loveliest I had seen in Africa.\" Lake Manyara is famous for its tree-climbing lions — a rare behavior that still puzzles scientists — and its vast flocks of flamingos that turn the shoreline pink. The park is also a paradise for primates: troops of baboons and blue monkeys move through the forest canopy. Balbina Safari includes Lake Manyara as a perfect entry or finale to the northern circuit, offering a completely different ecosystem in just one day.\n",
+        "highlights": [
+          "Tree-climbing lions — a rare and famous behaviour",
+          "Thousands of flamingos on the soda lake (seasonal)",
+          "Dense primate populations — baboons, blue monkeys",
+          "Dramatic Rift Valley escarpment backdrop",
+          "Compact park — ideal for a day trip with rich sightings"
+        ],
+        "bestSeason": "June to October (dry), November–May for birding and lush scenery",
+        "heroImage": "/images/photos/lake-manyara-hero.jpg",
+        "cardImage": "/images/photos/lake-manyara-card.jpg",
+        "imageAlt": "Flamingos wading in the alkaline waters of Lake Manyara",
+        "featured": true,
+        "order": 4,
+        "slug": "lake-manyara"
+      }
+    },
+    {
+      "data": {
+        "name": "Ngorongoro Crater",
+        "tagline": "The world's largest intact volcanic caldera",
+        "location": "Arusha Region, Tanzania",
+        "description": "The Ngorongoro Crater is a geological marvel — the world's largest intact, inactive volcanic caldera, formed two to three million years ago when a giant volcano collapsed in on itself. Today, its 260-square-kilometre floor is a natural amphitheater of wildlife, often called the \"Garden of Eden of Africa.\" Descending the 600-metre walls into the crater is like entering a lost world: dense populations of lion, elephant, buffalo, and the rare black rhinoceros thrive on the nutrient-rich grasslands. Ngorongoro is one of the few places where seeing all members of the Big Five in a single day is not just possible, but likely. Balbina Safari's guides know the crater's rhythm intimately — where the lions hunt at dawn, which hippo pools are most active, and where to pause for a picnic with a view that defies description.\n",
+        "highlights": [
+          "One of the best places in Africa to see black rhino",
+          "Dense predator populations — lion, hyena, jackal",
+          "Lake Magadi attracting flamingos and water birds",
+          "Maasai villages coexisting with wildlife on the crater rim",
+          "Stunning panoramic views from the crater rim lodges"
+        ],
+        "bestSeason": "Year-round (dry season June–October for easiest game viewing)",
+        "heroImage": "/images/photos/ngorongoro-hero.jpg",
+        "cardImage": "/images/photos/ngorongoro-card.jpg",
+        "imageAlt": "View from the rim overlooking the vast Ngorongoro Crater floor",
+        "featured": true,
+        "order": 2,
+        "slug": "ngorongoro"
+      }
+    },
+    {
+      "data": {
+        "name": "Tarangire National Park",
+        "tagline": "Home of giants — where elephants rule the land",
+        "location": "Manyara Region, Tanzania",
+        "description": "Tarangire National Park is Tanzania's hidden gem — often overlooked but deeply rewarding for those who venture here. Named after the life-giving Tarangire River that snakes through the park, this landscape is defined by its ancient baobab trees and some of Africa's largest elephant herds. During the dry season (June–October), the river becomes the only permanent water source for miles, drawing an extraordinary concentration of wildlife — thousands of elephants, zebra, wildebeest, and the predators that follow them. Tarangire is also famous for a behavior rarely seen elsewhere: its lions and pythons climbing into the branches of sausage trees and acacias. With Balbina Safari, you explore the quieter corners — the Silale Swamp where buffalo graze, the baobab-dotted ridges where leopards rest, and the river bends where elephant families gather at sunset.\n",
+        "highlights": [
+          "Africa's largest elephant concentration (3,000+ in dry season)",
+          "Iconic baobab trees — some over 1,000 years old",
+          "Tree-climbing lions and pythons",
+          "Exceptional birding — over 550 species recorded",
+          "Quiet, uncrowded game drives with authentic bush feel"
+        ],
+        "bestSeason": "June to October (dry season, best wildlife concentration)",
+        "heroImage": "/images/photos/tarangire-hero.jpg",
+        "cardImage": "/images/photos/tarangire-card.jpg",
+        "imageAlt": "Majestic baobab trees and elephants in Tarangire National Park",
+        "featured": true,
+        "order": 3,
+        "slug": "tarangire"
+      }
     }
   ],
   "packages": [
@@ -46,6 +112,370 @@
         "excludes": [],
         "featured": true,
         "order": 10
+      }
+    },
+    {
+      "data": {
+        "title": "Family Discovery Safari",
+        "tagline": "A safari designed for families — wonder for all ages",
+        "duration": "8 Days / 7 Nights",
+        "price": "From $3,800 per person",
+        "overview": "Balbina Safari's Family Discovery package is crafted for families who want to share the magic of the African bush together. We have designed each day with children in mind: shorter drives, kid-friendly meals, engaging guides who spark curiosity, and lodges with pools and family rooms. The itinerary moves at a relaxed pace through Tanzania's most accessible parks — Tarangire, Lake Manyara, and the Ngorongoro Crater — with an optional two-night Serengeti extension. Expect animal checklists, guided nature walks, Maasai storytelling, and the kind of shared wonder that becomes family legend.\n",
+        "highlights": [
+          "Family-friendly pacing with shorter drives",
+          "Kid-engaging activities — animal checklists, nature walks",
+          "Maasai village visit and cultural exchange",
+          "Pool time at family-friendly lodges",
+          "Flexible itinerary with child-friendly meal options"
+        ],
+        "itinerary": [
+          {
+            "day": "Day 1",
+            "title": "Welcome to Tanzania",
+            "description": "Arrive at Kilimanjaro Airport. Transfer to Arusha with a stop at a cultural centre to meet local artisans. Family lodge with garden and pool."
+          },
+          {
+            "day": "Day 2",
+            "title": "Arusha National Park – Gentle Start",
+            "description": "Half-day in Arusha National Park. Canoe safari on Momella Lakes, walk to a waterfall, spot giraffes and colobus monkeys. Perfect safari warm-up."
+          },
+          {
+            "day": "Day 3",
+            "title": "Tarangire – Elephant Day",
+            "description": "Drive to Tarangire. Afternoon game drive — kids will be amazed by the elephant families. Evening animal checklist and campfire stories."
+          },
+          {
+            "day": "Day 4",
+            "title": "Tarangire – Full Day",
+            "description": "Morning game drive, then return for lunch and pool time. Late afternoon nature walk with a Maasai guide — learn tracking, birds, and plants."
+          },
+          {
+            "day": "Day 5",
+            "title": "Lake Manyara & Karatu",
+            "description": "Morning in Lake Manyara: baboons, flamingos, tree-climbing lions. Afternoon drive to Karatu. Visit an Iraqw cultural village."
+          },
+          {
+            "day": "Day 6",
+            "title": "Ngorongoro Crater",
+            "description": "Descend into the crater. Big Five day! Picnic by the hippo pool. Kids safari journal activity. Evening at a rim-view lodge."
+          },
+          {
+            "day": "Day 7",
+            "title": "Maasai Village & Return",
+            "description": "Visit a Maasai boma — learn about their culture, try beadwork, hear warrior stories. Afternoon drive back to Arusha. Farewell dinner."
+          },
+          {
+            "day": "Day 8",
+            "title": "Departure",
+            "description": "Transfer to the airport. Optional stop at the Shanga workshop for last-minute gifts and crafts."
+          }
+        ],
+        "includes": [
+          "Private family 4x4 vehicle with child-friendly guide",
+          "Family accommodation (7 nights) with pools where available",
+          "All park fees and activities listed",
+          "Kid-friendly meals and snacks",
+          "Maasai village visit and cultural activities",
+          "Airport transfers"
+        ],
+        "excludes": [
+          "International flights",
+          "Tanzanian visa",
+          "Travel insurance",
+          "Premium drinks",
+          "Tips"
+        ],
+        "accommodation": "Family lodges with pools, family rooms, and garden spaces",
+        "suitableFor": [
+          "Families with children 4+",
+          "Multi-generational groups",
+          "First-time safari families"
+        ],
+        "destinations": [
+          "Tarangire National Park",
+          "Lake Manyara National Park",
+          "Ngorongoro Crater",
+          "Arusha National Park"
+        ],
+        "heroImage": "/images/photos/journey-family.jpg",
+        "cardImage": "/images/photos/journey-family.jpg",
+        "imageAlt": "A family enjoying a safari game drive together",
+        "featured": true,
+        "order": 3,
+        "slug": "family-discovery"
+      }
+    },
+    {
+      "data": {
+        "title": "Great Migration Safari",
+        "tagline": "Witness the greatest wildlife spectacle on Earth",
+        "duration": "9 Days / 8 Nights",
+        "price": "From $6,200 per person",
+        "overview": "There is nothing on Earth like the Great Migration — over two million wildebeest, zebra, and gazelle moving in an ancient clockwise rhythm across the Serengeti ecosystem. This nine-day package is timed and positioned to put you at the heart of the action, following the herds with expert precision. Whether it is the dramatic river crossings of the north (July–October) or the calving season in the southern plains (January–March), Balbina Safari's mobile camps move with the wildlife so you are always in the right place at the right time. This is not just a safari — it is a front-row seat to the circle of life.\n",
+        "highlights": [
+          "Timed for peak migration movements",
+          "Mobile camps that follow the herds",
+          "River crossing days with expert positioning",
+          "Predator action — crocodile ambushes, lion hunts",
+          "Ngorongoro Crater finale"
+        ],
+        "itinerary": [
+          {
+            "day": "Day 1",
+            "title": "Arusha Arrival",
+            "description": "Arrive at Kilimanjaro Airport, transfer to Arusha for an overnight rest and safari briefing."
+          },
+          {
+            "day": "Day 2",
+            "title": "Tarangire – Elephant Paradise",
+            "description": "Game drive through Tarangire, enjoying the giant baobabs and massive elephant herds. Overnight at a charming lodge."
+          },
+          {
+            "day": "Day 3",
+            "title": "Fly to Northern Serengeti",
+            "description": "Scenic flight to the northern Serengeti. Afternoon game drive along the Mara River, scouting crossing points."
+          },
+          {
+            "day": "Day 4",
+            "title": "Mara River – Crossing Day",
+            "description": "Full day positioned along the Mara River. Watch the drama unfold as herds gather, hesitate, and surge across — crocodiles waiting."
+          },
+          {
+            "day": "Day 5",
+            "title": "Northern Serengeti Plains",
+            "description": "Explore the Kogatende area. Lion prides, leopard sightings, and vast horizons stretching into Kenya's Maasai Mara."
+          },
+          {
+            "day": "Day 6",
+            "title": "Central Serengeti – Seronera",
+            "description": "Drive south through the Serengeti, game viewing en route. The Seronera Valley is famous for big cat sightings."
+          },
+          {
+            "day": "Day 7",
+            "title": "Serengeti – Full Day",
+            "description": "Full-day exploration of kopjes, river valleys, and open plains. Visit a kopje for a sundowner with breathtaking views."
+          },
+          {
+            "day": "Day 8",
+            "title": "Ngorongoro Crater",
+            "description": "Depart Serengeti, descend into Ngorongoro Crater for a full-day game drive. Overnight at a rim-view lodge."
+          },
+          {
+            "day": "Day 9",
+            "title": "Departure",
+            "description": "Scenic drive back to Arusha via the Rift Valley viewpoint. Transfer to Kilimanjaro Airport for your flight home."
+          }
+        ],
+        "includes": [
+          "Private 4x4 safari vehicle with expert guide",
+          "Domestic flight Arusha–Kogatende",
+          "Mobile camp accommodation (7 nights)",
+          "All park fees and conservation levies",
+          "Full-board meals and drinking water",
+          "Airport transfers"
+        ],
+        "excludes": [
+          "International flights",
+          "Tanzanian visa",
+          "Travel insurance",
+          "Premium drinks",
+          "Tips and personal expenses"
+        ],
+        "accommodation": "Mobile tented camps in prime wildlife areas; mid-range lodge in Arusha",
+        "suitableFor": [
+          "Wildlife photographers",
+          "Experienced travellers",
+          "Nature enthusiasts",
+          "Couples and solo travellers"
+        ],
+        "destinations": [
+          "Serengeti National Park",
+          "Tarangire National Park",
+          "Ngorongoro Crater"
+        ],
+        "heroImage": "/images/photos/journey-migration.jpg",
+        "cardImage": "/images/photos/journey-migration.jpg",
+        "imageAlt": "Wildebeest herd crossing the Mara River during the Great Migration",
+        "featured": true,
+        "order": 2,
+        "slug": "great-migration-safari"
+      }
+    },
+    {
+      "data": {
+        "title": "Honeymoon Safari & Beach",
+        "tagline": "Begin your forever in the heart of the wild",
+        "duration": "12 Days / 11 Nights",
+        "price": "From $7,800 per couple",
+        "overview": "A Balbina Safari honeymoon is love story meets adventure — the Northern Circuit's finest wildlife followed by the white sands and turquoise waters of Zanzibar. Think private sundowners on the Serengeti plains, a champagne picnic on the Ngorongoro Crater floor, and a lantern-lit bush dinner under the stars. Then trade your safari boots for bare feet on the spice island of Zanzibar, where you will unwind in a boutique beach resort with swaying palms and warm Indian Ocean breezes. Every detail is handled so all you have to do is be together.\n",
+        "highlights": [
+          "Romantic sundowners and private bush dinners",
+          "Ngorongoro Crater champagne picnic",
+          "Serengeti at its most intimate — private game drives",
+          "Zanzibar beach relaxation — 4 nights",
+          "Boutique luxury throughout"
+        ],
+        "itinerary": [
+          {
+            "day": "Day 1",
+            "title": "Arusha Arrival",
+            "description": "Private transfer to a boutique Arusha lodge. Welcome cocktail and safari briefing. Relax in tropical gardens."
+          },
+          {
+            "day": "Day 2",
+            "title": "Lake Manyara",
+            "description": "Scenic drive to Lake Manyara. Afternoon game drive followed by a cocktail at the escarpment-view lodge."
+          },
+          {
+            "day": "Day 3",
+            "title": "Ngorongoro Crater",
+            "description": "Descend into the crater. Champagne picnic by the hippo pool. Romantic dinner at your crater-rim lodge with panoramic views."
+          },
+          {
+            "day": "Day 4–5",
+            "title": "Serengeti – Central",
+            "description": "Two full days in the Serengeti. Private game drives, a hot-air balloon safari (optional), and a lantern-lit bush dinner."
+          },
+          {
+            "day": "Day 6",
+            "title": "Serengeti Balloon & Fly to Zanzibar",
+            "description": "Sunrise balloon ride over the plains (optional). Fly from Seronera to Zanzibar. Transfer to your beach resort."
+          },
+          {
+            "day": "Day 7–11",
+            "title": "Zanzibar Beach Bliss",
+            "description": "Five days of pure relaxation. Spice tour, Stone Town walk, snorkeling, dhow cruise at sunset, or simply lounge on the beach."
+          },
+          {
+            "day": "Day 12",
+            "title": "Departure",
+            "description": "Transfer to Zanzibar Airport for your flight home or onward connection."
+          }
+        ],
+        "includes": [
+          "Private 4x4 safari vehicle with expert guide",
+          "Luxury lodge and tented camp accommodation (6 nights)",
+          "Boutique beach resort in Zanzibar (5 nights)",
+          "Domestic flight Serengeti–Zanzibar",
+          "All park fees and conservation levies",
+          "Romantic extras — sundowners, champagne picnic, bush dinner",
+          "Airport transfers"
+        ],
+        "excludes": [
+          "International flights",
+          "Tanzanian visa",
+          "Travel insurance",
+          "Premium drinks (except where specified)",
+          "Tips and personal expenses",
+          "Optional hot-air balloon safari"
+        ],
+        "accommodation": "Luxury lodges, tented camps, and boutique beach resort",
+        "suitableFor": [
+          "Honeymooners",
+          "Anniversary couples",
+          "Romantic getaways"
+        ],
+        "destinations": [
+          "Lake Manyara National Park",
+          "Ngorongoro Crater",
+          "Serengeti National Park",
+          "Zanzibar"
+        ],
+        "heroImage": "/images/photos/journey-honeymoon.jpg",
+        "cardImage": "/images/photos/journey-honeymoon.jpg",
+        "imageAlt": "Romantic bush dinner setup under the African stars",
+        "featured": true,
+        "order": 4,
+        "slug": "honeymoon"
+      }
+    },
+    {
+      "data": {
+        "title": "Classic Northern Circuit",
+        "tagline": "Tanzania's greatest hits — the definitive first safari",
+        "duration": "7 Days / 6 Nights",
+        "price": "From $4,500 per person",
+        "overview": "The Classic Northern Circuit is Balbina Safari's signature package — seven days that capture the absolute best of Tanzania in one seamless itinerary. From the elephant herds of Tarangire to the flamingo-fringed shores of Lake Manyara, from the Ngorongoro Crater's wildlife theater to the boundless Serengeti plains, this is the safari that first-timers dream of and experienced travellers return for. You travel in a private 4x4 with a dedicated Balbina guide, staying at hand-picked lodges and tented camps that blend comfort with an authentic bush feel.\n",
+        "highlights": [
+          "Four iconic parks in one package",
+          "Private vehicle and dedicated guide throughout",
+          "Ngorongoro Crater full-day game drive",
+          "Serengeti game drives at sunrise and sunset",
+          "Tree-climbing lions at Lake Manyara"
+        ],
+        "itinerary": [
+          {
+            "day": "Day 1",
+            "title": "Arrival in Arusha",
+            "description": "Welcome at Kilimanjaro International Airport. Transfer to your lodge for a briefing and relaxation before the safari begins."
+          },
+          {
+            "day": "Day 2",
+            "title": "Tarangire National Park",
+            "description": "Full-day game drive in Tarangire, home to massive elephant herds and ancient baobabs. Picnic lunch by the river."
+          },
+          {
+            "day": "Day 3",
+            "title": "Lake Manyara National Park",
+            "description": "Morning game drive beneath the Rift Valley wall. Look for tree-climbing lions and flamingos. Afternoon drive to Karatu."
+          },
+          {
+            "day": "Day 4",
+            "title": "Ngorongoro Crater",
+            "description": "Descend 600 metres into the crater for a full day among the Big Five. Picnic by the hippo pool. Evening at a rim-view lodge."
+          },
+          {
+            "day": "Day 5",
+            "title": "Serengeti National Park – Central",
+            "description": "Travel through the Ngorongoro highlands to the central Serengeti. Afternoon game drive among the endless plains."
+          },
+          {
+            "day": "Day 6",
+            "title": "Serengeti National Park – Full Day",
+            "description": "Full-day exploration of the Serengeti. Track predators at dawn, witness the migration (seasonal), and enjoy a sundowner on the plains."
+          },
+          {
+            "day": "Day 7",
+            "title": "Departure",
+            "description": "Optional morning game drive, then fly from Seronera airstrip back to Arusha for your onward flight (flight included)."
+          }
+        ],
+        "includes": [
+          "Private 4x4 safari vehicle with pop-up roof",
+          "Professional English-speaking driver-guide",
+          "All park fees and crater service fees",
+          "Full-board accommodation (6 nights)",
+          "Bottled water throughout the safari",
+          "Seronera–Arusha domestic flight on Day 7",
+          "Airport transfers"
+        ],
+        "excludes": [
+          "International flights",
+          "Tanzanian visa fees",
+          "Travel insurance (required)",
+          "Alcoholic and premium drinks",
+          "Personal expenses and tips",
+          "Optional activities not in itinerary"
+        ],
+        "accommodation": "Mid-range lodges and tented camps; luxury upgrades available on request",
+        "suitableFor": [
+          "First-time safari-goers",
+          "Couples and honeymooners",
+          "Families with children 6+",
+          "Small groups (2–6 guests)"
+        ],
+        "destinations": [
+          "Serengeti National Park",
+          "Ngorongoro Crater",
+          "Tarangire National Park",
+          "Lake Manyara National Park"
+        ],
+        "heroImage": "/images/photos/journey-northern-circuit.jpg",
+        "cardImage": "/images/photos/journey-northern-circuit.jpg",
+        "imageAlt": "Safari vehicle on the Serengeti plains at sunset",
+        "featured": true,
+        "order": 1,
+        "slug": "classic-northern-circuit"
       }
     }
   ],

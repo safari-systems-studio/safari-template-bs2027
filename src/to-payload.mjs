@@ -4,6 +4,16 @@ import { readFileSync } from 'node:fs';
 const sectionIds = JSON.parse(
   readFileSync(new URL('./section-ids.json', import.meta.url), 'utf8'),
 );
+/** workspace 里的完整集合数据，保证每个记录都有可预览的详情页 */
+const defaultCollections = JSON.parse(
+  readFileSync(new URL('./default-collections.json', import.meta.url), 'utf8'),
+);
+
+/** bundle 数据优先，缺失的记录用默认集合补齐（按 slug 去重） */
+function withDefaults(fromBundle, defaults) {
+  const seen = new Set(fromBundle.map((d) => d.data.slug));
+  return [...fromBundle, ...defaults.filter((d) => !seen.has(d.data.slug))];
+}
 
 /** 把 ContentBundle (schema 0.2) 转成 Astro 组件期望的 site payload */
 export function bundleToPayload(bundle, values = {}) {
@@ -24,7 +34,7 @@ export function bundleToPayload(bundle, values = {}) {
     stats: [],
   };
 
-  const destinations = (bundle.items ?? [])
+  const destinations = withDefaults((bundle.items ?? [])
     .filter((i) => i.deletedAt === null)
     .map((i) => ({
       data: {
@@ -41,9 +51,9 @@ export function bundleToPayload(bundle, values = {}) {
         featured: i.featured ?? true,
         order: i.order ?? 10,
       },
-    }));
+    })), defaultCollections.destinations ?? []);
 
-  const packages = (bundle.packages ?? [])
+  const packages = withDefaults((bundle.packages ?? [])
     .filter((p) => p.deletedAt === null)
     .map((p) => ({
       data: {
@@ -63,7 +73,7 @@ export function bundleToPayload(bundle, values = {}) {
         featured: p.featured ?? true,
         order: p.order ?? 10,
       },
-    }));
+    })), defaultCollections.packages ?? []);
 
   return { company, destinations, packages, values: mergedValues, sectionIds };
 }

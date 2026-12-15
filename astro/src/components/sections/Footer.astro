@@ -1,15 +1,12 @@
 ---
-import { getCompany, getDestinations } from "../../data/site.ts";
+import { getCompany, getDestinations, frameValue } from "../../data/site.ts";
 import { fieldAttrs } from "../../data/bridge.ts";
 import Button from "../shared/Button.astro";
 
 const company = getCompany();
 const brandName = company?.brandName || "Balbina Safari";
-
-// 品牌简述：取 company.description 第一句
-const shortDesc = company?.description
-  ? company.description.split(".")[0] + "."
-  : "";
+const footerDescription = frameValue('footerDescription', company?.description ?? '');
+const copyright = frameValue('copyright', `© ${new Date().getFullYear()} ${brandName}. All rights reserved.`);
 
 // 目的地链接：从 destinations collection 动态生成
 const allDests = getDestinations();
@@ -28,7 +25,7 @@ const destList = allDests.map((d) => ({
           {brandName}
         </a>
         <p {...fieldAttrs('frame.footer.description')} class="text-white/50 text-sm mt-3 leading-relaxed max-w-xs">
-          {shortDesc}
+          {footerDescription}
         </p>
         <!-- Social Icons -->
         <div class="flex gap-4 mt-5">
@@ -117,9 +114,7 @@ const destList = allDests.map((d) => ({
 
     <!-- Bottom Bar -->
     <div class="border-t border-white/10 pt-6 flex flex-col sm:flex-row justify-between items-center gap-3">
-      <p {...fieldAttrs('frame.copyright.text')} class="text-white/30 text-xs">
-        &copy; {new Date().getFullYear()} {brandName}. All rights reserved.
-      </p>
+      <p class="text-white/30 text-xs"><span {...fieldAttrs('frame.copyright.text')}>{copyright}</span></p>
       <p class="text-white/30 text-xs">
         <a href={company?.socialMedia?.facebook || "#"} class="hover:text-brand-gold transition-colors">Facebook</a>
         <span class="mx-2">·</span>

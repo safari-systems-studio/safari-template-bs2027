@@ -1,10 +1,11 @@
 ---
-import { getCompany } from "../../data/site.ts";
+import { getCompany, frameValue } from "../../data/site.ts";
 import { fieldAttrs } from "../../data/bridge.ts";
 import Button from "../shared/Button.astro";
 
 const company = getCompany();
 const brandName = company?.brandName || "Balbina Safari";
+const ctaLabel = frameValue('headerCta', 'Plan My Safari');
 ---
 
 <header class="bg-brand-dark">
@@ -30,9 +31,7 @@ const brandName = company?.brandName || "Balbina Safari";
       <a href="/contact" class="text-white/70 hover:text-brand-gold transition-colors text-sm tracking-wide uppercase">
         Contact
       </a>
-      <span {...fieldAttrs('frame.header.cta.label')}><Button href="/contact" variant="gold" size="sm">
-        Plan My Safari
-      </Button></span>
+      <Button href="/contact" variant="gold" size="sm"><span {...fieldAttrs('frame.header.cta.label')}>{ctaLabel}</span></Button>
     </nav>
 
     <!-- Mobile Hamburger -->
@@ -65,9 +64,7 @@ const brandName = company?.brandName || "Balbina Safari";
       <a href="/contact" class="text-white/80 hover:text-brand-gold transition-colors text-lg">
         Contact
       </a>
-      <span {...fieldAttrs('frame.header.cta.label')}><Button href="/contact" variant="gold" size="md" class="mt-2">
-        Plan My Safari
-      </Button></span>
+      <Button href="/contact" variant="gold" size="md" class="mt-2"><span {...fieldAttrs('frame.header.cta.label')}>{ctaLabel}</span></Button>
     </nav>
   </div>
 </header>

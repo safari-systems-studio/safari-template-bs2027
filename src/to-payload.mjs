@@ -75,5 +75,16 @@ export function bundleToPayload(bundle, values = {}) {
       },
     })), defaultCollections.packages ?? []);
 
+  // Frame / globals 默认值（workspace 编辑后由写回通道覆盖）
+  mergedValues.frame = {
+    headerCta: 'Plan Your Safari',
+    footerDescription: company.description ?? '',
+    copyright: `© ${new Date().getFullYear()} ${company.brandName ?? 'Balbina Safari'}. All rights reserved.`,
+    ...(mergedValues.frame ?? {}),
+  };
+  company.phone = company.phone ?? '+255 653 486 509';
+  company.whatsapp = company.whatsapp ?? '+255 653 486 509';
+  company.email = company.email ?? 'info@balbinasafari.com';
+
   return { company, destinations, packages, values: mergedValues, sectionIds };
 }

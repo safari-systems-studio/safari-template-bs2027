@@ -29,6 +29,12 @@ export function value(key: string, fallback = ''): string {
   return v === undefined || v === null ? fallback : String(v);
 }
 
+/** Frame（站点框架）文案：workspace 写回 values.frame，未写回时用 fallback */
+export function frameValue(key: string, fallback = ''): string {
+  const v = site.values?.frame?.[key];
+  return v === undefined || v === null ? fallback : String(v);
+}
+
 /** 字段级标记前缀：<pageId>.<sectionId>；未配置时返回空串，由 bridge 跳过标记 */
 export function sectionFieldId(pageId: string, sectionType: string): string {
   const id = site.sectionIds?.[pageId]?.[sectionType];

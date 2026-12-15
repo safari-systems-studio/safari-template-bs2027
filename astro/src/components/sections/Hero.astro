@@ -3,11 +3,12 @@ import { getCompany } from "../../data/site.ts";
 import { fieldAttrs } from "../../data/bridge.ts";
 import Button from "../shared/Button.astro";
 
-const { fieldPrefix = '' } = Astro.props;
+const { fieldPrefix = '', eyebrow, title, body } = Astro.props;
 const f = (prop: string) => fieldAttrs(`${fieldPrefix}.${prop}`);
 const company = getCompany();
-const brandName = company?.brandName || "Balbina Safari";
-const tagline = company?.tagline || "The Safari of Your Dreams";
+const brandName = eyebrow ?? company?.brandName ?? "Balbina Safari";
+const tagline = title ?? company?.tagline ?? "The Safari of Your Dreams";
+const bodyText = body ?? "From the endless Serengeti plains to the ancient Ngorongoro Crater. Private guides, hand-picked lodges, and journeys designed around you — by a Tanzanian team that knows the bush like home.";
 ---
 
 <section class="bg-brand-bg">
@@ -36,9 +37,7 @@ const tagline = company?.tagline || "The Safari of Your Dreams";
           {tagline}
         </h1>
         <p class="text-brand-gray/80 text-lg leading-relaxed mb-8" {...f('body')}>
-          From the endless Serengeti plains to the ancient Ngorongoro Crater.
-          Private guides, hand-picked lodges, and journeys designed around you —
-          by a Tanzanian team that knows the bush like home.
+          {bodyText}
         </p>
         <div class="flex flex-wrap gap-4">
           <span {...f('cta1Label')}><Button href="/journeys" variant="primary" size="lg">

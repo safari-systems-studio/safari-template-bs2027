@@ -32,12 +32,20 @@ describe('template contract (Astro)', () => {
     const out = mkdtempSync(path.join(tmpdir(), 'sf-tpl-'));
     const written = build(sample, out);
     assert.ok(written.includes('index.html'));
+    assert.ok(written.includes('about/index.html'), 'about route missing');
+    assert.ok(written.includes('contact/index.html'), 'contact route missing');
     const html = readFileSync(path.join(out, 'index.html'), 'utf8');
     assert.match(html, /<!DOCTYPE html>/);
     assert.match(html, /Serengeti/);
+    const aboutHtml = readFileSync(path.join(out, 'about/index.html'), 'utf8');
+    assert.match(aboutHtml, /About Balbina Safari/);
+    const contactHtml = readFileSync(path.join(out, 'contact/index.html'), 'utf8');
+    assert.match(contactHtml, /Plan Your Safari/);
     // 发布产物零编辑痕迹
-    assert.doesNotMatch(html, /data-field=/);
-    assert.doesNotMatch(html, /source: 'sf-template'/);
+    for (const page of [html, aboutHtml, contactHtml]) {
+      assert.doesNotMatch(page, /data-field=/);
+      assert.doesNotMatch(page, /source: 'sf-template'/);
+    }
     // Astro 资源产出
     assert.ok(existsSync(path.join(out, '_astro/index.CMXUT82r.css')) || html.includes('/_astro/'));
   });

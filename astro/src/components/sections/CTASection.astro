@@ -4,10 +4,11 @@ import { sectionFieldAttrs } from "../../data/bridge.ts";
 import ButtonGroup from "../shared/ButtonGroup.astro";
 
 const { pageId, section } = Astro.props as SectionProps;
-const backgroundImage = section.backgroundImage;
-const title = section.title ?? '';
-const body = section.body ?? '';
-const links = section.links ?? [];
+if (section.type !== 'cta') {
+  throw new Error(`CTASection expects cta, got ${section.type}`);
+}
+
+const { title, body, links, backgroundImage } = section;
 const style = backgroundImage ? `background-image: url('${backgroundImage}');` : undefined;
 ---
 

@@ -201,7 +201,7 @@
       "image": "/images/photos/hero.jpg",
       "sections": [
         {
-          "type": "hero",
+          "type": "heroMedia",
           "eyebrow": "Balbina Safari",
           "title": "The Safari of Your Dreams",
           "body": "From the endless Serengeti plains to the ancient Ngorongoro Crater. Private guides, hand-picked lodges, and packages designed around you — by a Tanzanian team that knows the bush like home.",
@@ -217,12 +217,14 @@
               "href": "/contact"
             }
           ],
-          "id": "sec_f26c53fff8",
-          "rating": {
-            "value": "4.9 / 5",
-            "label": "Trusted by travellers worldwide",
-            "stars": 5
-          }
+          "id": "sec_f26c53fff8"
+        },
+        {
+          "id": "sec_b290c041e3",
+          "type": "ratingStats",
+          "value": "4.9 / 5",
+          "label": "Trusted by travellers worldwide",
+          "stars": 5
         },
         {
           "type": "valueProps",
@@ -291,7 +293,8 @@
             }
           ],
           "emptyState": "No packages found.",
-          "ctaLabel": "View Details"
+          "ctaLabel": "View Details",
+          "subtitle": "Each itinerary is a starting point"
         },
         {
           "type": "testimonialStats",
@@ -349,7 +352,7 @@
       "title": "About Balbina Safari",
       "sections": [
         {
-          "type": "hero",
+          "type": "heroText",
           "title": "About Balbina Safari",
           "eyebrow": "Our Story",
           "backgroundImage": "/images/photos/about-team.jpg",
@@ -399,7 +402,8 @@
               "id": "sec_21bdfeb851.card.2"
             }
           ],
-          "id": "sec_21bdfeb851"
+          "id": "sec_21bdfeb851",
+          "eyebrow": "Why Choose Us"
         },
         {
           "type": "testimonialStats",
@@ -450,7 +454,7 @@
       "title": "Contact Balbina Safari",
       "sections": [
         {
-          "type": "hero",
+          "type": "heroText",
           "title": "Plan Your Safari",
           "eyebrow": "Get in Touch",
           "backgroundImage": "/images/photos/contact-bg.jpg",
@@ -494,7 +498,7 @@
       "title": "Our Destinations",
       "sections": [
         {
-          "type": "hero",
+          "type": "heroText",
           "eyebrow": "Where We Go",
           "title": "Destinations",
           "body": "Tanzania's Northern Circuit",
@@ -523,7 +527,10 @@
               "href": "/destinations"
             }
           ],
-          "emptyState": "No destinations found."
+          "emptyState": "No destinations found.",
+          "eyebrow": "Where We Go",
+          "title": "Explore Destinations",
+          "subtitle": "Tanzania's Northern Circuit"
         },
         {
           "type": "cta",
@@ -544,7 +551,7 @@
       "title": "Safari Packages",
       "sections": [
         {
-          "type": "hero",
+          "type": "heroText",
           "eyebrow": "Experiences",
           "title": "Safari Packages",
           "body": "Tailor-made packages across Tanzania",
@@ -574,7 +581,10 @@
             }
           ],
           "emptyState": "No packages found.",
-          "ctaLabel": "View Details"
+          "ctaLabel": "View Details",
+          "eyebrow": "Our Packages",
+          "title": "Safari Itineraries",
+          "subtitle": "Tailor-made packages across Tanzania"
         },
         {
           "type": "cta",
@@ -594,23 +604,6 @@
       "path": "/destinations/[slug]",
       "title": "Destination Detail",
       "sections": [
-        {
-          "type": "hero",
-          "eyebrow": "Destination",
-          "image": "/images/photos/serengeti-hero.jpg",
-          "backgroundImage": "/images/photos/serengeti-hero.jpg",
-          "id": "sec_ee6b9b97a6",
-          "links": [
-            {
-              "label": "Explore Packages",
-              "href": "/packages"
-            },
-            {
-              "label": "Plan Your Safari",
-              "href": "/contact"
-            }
-          ]
-        },
         {
           "type": "detail",
           "ref": {
@@ -644,22 +637,6 @@
       "path": "/packages/[slug]",
       "title": "Package Detail",
       "sections": [
-        {
-          "type": "hero",
-          "eyebrow": "Safari Package",
-          "backgroundImage": "/images/photos/journey-northern-circuit.jpg",
-          "id": "sec_5286ee8cc2",
-          "links": [
-            {
-              "label": "Explore Packages",
-              "href": "/packages"
-            },
-            {
-              "label": "Plan Your Safari",
-              "href": "/contact"
-            }
-          ]
-        },
         {
           "type": "detail",
           "ref": {

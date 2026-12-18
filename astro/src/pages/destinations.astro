@@ -3,15 +3,15 @@ import Layout from "../components/layout/Layout.astro";
 import Hero from "../components/sections/Hero.astro";
 import Destinations from "../components/sections/Destinations.astro";
 import CTASection from "../components/sections/CTASection.astro";
-import { getDestinations, getSection } from "../data/site.ts";
+import { getDestinations, getSectionProps } from "../data/site.ts";
 
-const heroSection = getSection('destinations-index', 'hero');
-const gridSection = getSection('destinations-index', 'cardGrid');
-const ctaSection = getSection('destinations-index', 'cta');
+const heroProps = getSectionProps('destinations-index', 'heroText');
+const gridProps = getSectionProps('destinations-index', 'cardGrid', 0, getDestinations());
+const ctaProps = getSectionProps('destinations-index', 'cta');
 ---
 
 <Layout title="Destinations — Balbina Safari">
-  <Hero pageId="destinations-index" section={heroSection} />
-  <Destinations pageId="destinations-index" section={gridSection} items={getDestinations()} />
-  <CTASection pageId="destinations-index" section={ctaSection} />
+  <Hero {...heroProps} />
+  <Destinations {...gridProps} />
+  <CTASection {...ctaProps} />
 </Layout>

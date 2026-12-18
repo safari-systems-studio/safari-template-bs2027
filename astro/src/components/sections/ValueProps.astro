@@ -4,9 +4,11 @@ import { sectionFieldAttrs } from "../../data/bridge.ts";
 import SectionHeader from "../shared/SectionHeader.astro";
 
 const { pageId, section } = Astro.props as SectionProps;
-const eyebrow = section.eyebrow ?? '';
-const title = section.title ?? '';
-const cards = section.cards ?? [];
+if (section.type !== 'valueProps') {
+  throw new Error(`ValueProps expects valueProps, got ${section.type}`);
+}
+
+const { eyebrow, title, cards } = section;
 
 const icons: Record<string, string> = {
   compass: '<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="text-brand-dark" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M16.24 7.76l-2.12 6.36-2.12 2.12-2.12-6.36L7.76 7.76l6.36 2.12 2.12-2.12z"/></svg>',
@@ -26,7 +28,9 @@ const icons: Record<string, string> = {
     <div class="grid gap-8 md:grid-cols-3 mt-12">
       {cards.map((card) => (
         <div class="text-center px-4">
-          <div class="w-16 h-16 mx-auto mb-5 rounded-full bg-brand-bg flex items-center justify-center" set:html={icons[card.image ?? ''] ?? icons.compass} />
+          {card.image && icons[card.image] && (
+            <div class="w-16 h-16 mx-auto mb-5 rounded-full bg-brand-bg flex items-center justify-center" set:html={icons[card.image]} />
+          )}
           {card.title && <h3 class="font-serif text-xl text-brand-dark mb-3">{card.title}</h3>}
           {card.body && <p class="text-brand-gray/80 text-sm leading-relaxed">{card.body}</p>}
         </div>

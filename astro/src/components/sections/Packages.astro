@@ -18,18 +18,21 @@ interface Package {
 }
 
 const { pageId, section, items = [] } = Astro.props as SectionProps;
+if (section.type !== 'cardGrid') {
+  throw new Error(`Packages expects cardGrid, got ${section.type}`);
+}
+
 const packages = items as unknown as Package[];
-const link = section.links?.[0];
-const emptyState = section.emptyState;
-const ctaLabel = section.ctaLabel;
+const { eyebrow, title, subtitle, links, emptyState, ctaLabel } = section;
+const link = links?.[0];
 ---
 
 <section class="py-16 lg:py-24 bg-brand-bg">
   <div class="section-pad">
     <SectionHeader
-      label={section.eyebrow ?? ''}
-      title={section.title ?? ''}
-      description={section.subtitle ?? ''}
+      label={eyebrow}
+      title={title}
+      description={subtitle}
       eyebrowAttrs={sectionFieldAttrs(pageId, section, 'eyebrow')}
       titleAttrs={sectionFieldAttrs(pageId, section, 'title')}
       descriptionAttrs={sectionFieldAttrs(pageId, section, 'subtitle')}

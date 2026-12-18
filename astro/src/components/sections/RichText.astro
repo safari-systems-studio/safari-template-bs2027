@@ -3,9 +3,12 @@ import type { SectionProps } from "../../data/site.ts";
 import { sectionFieldAttrs } from "../../data/bridge.ts";
 
 const { pageId, section } = Astro.props as SectionProps;
-const eyebrow = section.eyebrow ?? '';
-const title = section.title ?? '';
-const body = section.body ?? '';
+if (section.type !== 'richText') {
+  throw new Error(`RichText expects richText, got ${section.type}`);
+}
+
+const { title, body } = section;
+const eyebrow = section.eyebrow;
 ---
 
 <section class="py-16 lg:py-24 bg-white">

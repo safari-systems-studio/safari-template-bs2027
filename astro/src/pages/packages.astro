@@ -3,15 +3,15 @@ import Layout from "../components/layout/Layout.astro";
 import Hero from "../components/sections/Hero.astro";
 import Packages from "../components/sections/Packages.astro";
 import CTASection from "../components/sections/CTASection.astro";
-import { getPackages, getSection } from "../data/site.ts";
+import { getPackages, getSectionProps } from "../data/site.ts";
 
-const heroSection = getSection('packages-index', 'hero');
-const gridSection = getSection('packages-index', 'cardGrid');
-const ctaSection = getSection('packages-index', 'cta');
+const heroProps = getSectionProps('packages-index', 'heroText');
+const gridProps = getSectionProps('packages-index', 'cardGrid', 0, getPackages());
+const ctaProps = getSectionProps('packages-index', 'cta');
 ---
 
 <Layout title="Safari Packages — Balbina Safari">
-  <Hero pageId="packages-index" section={heroSection} />
-  <Packages pageId="packages-index" section={gridSection} items={getPackages()} />
-  <CTASection pageId="packages-index" section={ctaSection} />
+  <Hero {...heroProps} />
+  <Packages {...gridProps} />
+  <CTASection {...ctaProps} />
 </Layout>

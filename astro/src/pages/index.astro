@@ -1,19 +1,13 @@
 ---
 import Layout from "../components/layout/Layout.astro";
 import Hero from "../components/sections/Hero.astro";
+import RatingStats from "../components/sections/RatingStats.astro";
 import ValueProps from "../components/sections/ValueProps.astro";
 import Destinations from "../components/sections/Destinations.astro";
 import Packages from "../components/sections/Packages.astro";
 import AboutTestimonial from "../components/sections/AboutTestimonial.astro";
 import CTASection from "../components/sections/CTASection.astro";
-import { getDestinations, getPackages, getSection } from "../data/site.ts";
-
-const heroSection = getSection('home', 'hero');
-const valuePropsSection = getSection('home', 'valueProps');
-const destinationSection = getSection('home', 'cardGrid', 0);
-const packageSection = getSection('home', 'cardGrid', 1);
-const statsSection = getSection('home', 'testimonialStats');
-const ctaSection = getSection('home', 'cta');
+import { getDestinations, getPackages, getSectionProps } from "../data/site.ts";
 
 const featuredDestinations = getDestinations()
   .filter((d) => d.data.featured)
@@ -21,13 +15,22 @@ const featuredDestinations = getDestinations()
 const featuredPackages = getPackages()
   .filter((j) => j.data.featured)
   .sort((a, b) => (a.data.order ?? 10) - (b.data.order ?? 10));
+
+const heroProps = getSectionProps('home', 'heroMedia');
+const ratingProps = getSectionProps('home', 'ratingStats');
+const valuesProps = getSectionProps('home', 'valueProps');
+const destProps = getSectionProps('home', 'cardGrid', 0, featuredDestinations);
+const packageProps = getSectionProps('home', 'cardGrid', 1, featuredPackages);
+const statsProps = getSectionProps('home', 'testimonialStats');
+const ctaProps = getSectionProps('home', 'cta');
 ---
 
 <Layout>
-  <Hero pageId="home" section={heroSection} />
-  <ValueProps pageId="home" section={valuePropsSection} />
-  <Destinations pageId="home" section={destinationSection} items={featuredDestinations} />
-  <Packages pageId="home" section={packageSection} items={featuredPackages} />
-  <AboutTestimonial pageId="home" section={statsSection} />
-  <CTASection pageId="home" section={ctaSection} />
+  <Hero {...heroProps} />
+  <RatingStats {...ratingProps} />
+  <ValueProps {...valuesProps} />
+  <Destinations {...destProps} />
+  <Packages {...packageProps} />
+  <AboutTestimonial {...statsProps} />
+  <CTASection {...ctaProps} />
 </Layout>

@@ -5,19 +5,19 @@ import RichText from "../components/sections/RichText.astro";
 import ValueProps from "../components/sections/ValueProps.astro";
 import AboutTestimonial from "../components/sections/AboutTestimonial.astro";
 import CTASection from "../components/sections/CTASection.astro";
-import { getSection } from "../data/site.ts";
+import { getSectionProps } from "../data/site.ts";
 
-const heroSection = getSection('about', 'hero');
-const richTextSection = getSection('about', 'richText');
-const valuePropsSection = getSection('about', 'valueProps');
-const statsSection = getSection('about', 'testimonialStats');
-const ctaSection = getSection('about', 'cta');
+const heroProps = getSectionProps('about', 'heroText');
+const richTextProps = getSectionProps('about', 'richText');
+const valuesProps = getSectionProps('about', 'valueProps');
+const statsProps = getSectionProps('about', 'testimonialStats');
+const ctaProps = getSectionProps('about', 'cta');
 ---
 
 <Layout title="About — Balbina Safari">
-  <Hero pageId="about" section={heroSection} />
-  <RichText pageId="about" section={richTextSection} />
-  <ValueProps pageId="about" section={valuePropsSection} />
-  <AboutTestimonial pageId="about" section={statsSection} />
-  <CTASection pageId="about" section={ctaSection} />
+  <Hero {...heroProps} />
+  <RichText {...richTextProps} />
+  <ValueProps {...valuesProps} />
+  <AboutTestimonial {...statsProps} />
+  <CTASection {...ctaProps} />
 </Layout>

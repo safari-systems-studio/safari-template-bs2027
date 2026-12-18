@@ -1,7 +1,7 @@
 ---
 import Layout from "../../components/layout/Layout.astro";
 import Detail from "../../components/sections/Detail.astro";
-import { siteData, getPackages, getSection } from "../../data/site.ts";
+import { siteData, getPackages, getSectionProps } from "../../data/site.ts";
 
 export function getStaticPaths() {
   return getPackages().map((entry) => ({
@@ -11,23 +11,24 @@ export function getStaticPaths() {
 }
 
 const { item } = Astro.props as { item: Record<string, any> };
-const section = getSection('package-detail', 'detail');
-const highlightsTitle = 'highlightsTitle' in section ? section.highlightsTitle : undefined;
-const metaLabels = 'metaLabels' in section ? section.metaLabels : undefined;
+const section = getSectionProps('package-detail', 'detail').section;
+if (section.type !== 'detail') throw new Error('package-detail section must be detail');
+
+const { metaLabels, highlightsTitle } = section;
 ---
 
 <Layout title={`${item.title} — ${siteData.globals.brandName}`}>
   <Detail
-    eyebrow={item.duration ?? ''}
+    eyebrow={item.duration}
     title={item.title}
-    subtitle={item.tagline ?? ''}
-    body={item.overview ?? ''}
-    highlights={item.highlights ?? []}
+    subtitle={item.tagline}
+    body={item.overview}
+    highlights={item.highlights}
     highlightsTitle={highlightsTitle}
-    image={item.heroImage || item.cardImage || ''}
+    image={item.heroImage || item.cardImage}
     meta={[
-      { label: metaLabels?.duration ?? '', value: item.duration ?? '', key: 'duration' },
-      { label: metaLabels?.price ?? '', value: item.price ?? '', key: 'price' },
+      { label: metaLabels.duration, value: item.duration, key: 'duration' },
+      { label: metaLabels.price, value: item.price, key: 'price' },
     ].filter((m) => m.value)}
     dataFields={{
       eyebrow: 'item.packages.duration',

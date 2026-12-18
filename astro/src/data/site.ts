@@ -24,22 +24,43 @@ function withSlug(items: CollectionItem[]): ItemWithSlug[] {
   }));
 }
 
+const collectionsById = new Map(siteData.collections.map((collection) => [collection.id, collection]));
+
+function getCollectionItems(id: string): CollectionItem[] {
+  const items = collectionsById.get(id)?.items;
+  if (!items) throw new Error(`Missing collection ${id}`);
+  return items;
+}
+
 export function getDestinations(): ItemWithSlug[] {
-  return withSlug(siteData.collections.find((c) => c.id === 'destinations')?.items ?? []);
+  return withSlug(getCollectionItems('destinations'));
 }
 
 export function getPackages(): ItemWithSlug[] {
-  return withSlug(siteData.collections.find((c) => c.id === 'packages')?.items ?? []);
+  return withSlug(getCollectionItems('packages'));
 }
 
-/** 唯一的 section 查找入口；缺 section 是非法 SiteData，直接报错而不是静默降级 */
-export function getSection(
+/** 一次性索引：查表确定性强，不依赖遍历顺序，也不丢 section 的文档顺序 */
+const sectionsByPage = new Map<string, Map<Section['type'], Section[]>>();
+
+for (const page of siteData.pages) {
+  const byType = new Map<Section['type'], Section[]>();
+  for (const section of page.sections) {
+    const list = byType.get(section.type) ?? [];
+    list.push(section);
+    byType.set(section.type, list);
+  }
+  sectionsByPage.set(page.id, byType);
+}
+
+/** 唯一的 section props 入口；缺 section 是非法 SiteData，直接报错而不是静默降级 */
+export function getSectionProps<TItem = CollectionItem>(
   pageId: string,
   sectionType: Section['type'],
   occurrence = 0,
-): Section {
-  const section = siteData.pages.find((p) => p.id === pageId)
-    ?.sections.filter((s) => s.type === sectionType)[occurrence];
+  items?: TItem[],
+): SectionProps<TItem> {
+  const section = sectionsByPage.get(pageId)?.get(sectionType)?.[occurrence];
   if (!section) throw new Error(`Missing section ${pageId}.${sectionType}[${occurrence}]`);
-  return section;
+  return { pageId, section, items };
 }

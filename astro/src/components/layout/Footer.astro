@@ -7,9 +7,12 @@ const footer = siteData.chrome.footer;
 const navColumns = footer?.navColumns ?? [];
 const socialMedia = footer?.socialMedia ?? [];
 
-const copyrightText = (siteData.chrome.copyright?.text ?? '')
-  .replace(/\{year\}/g, String(new Date().getFullYear()))
-  .replace(/\{brandName\}/g, globals.brandName);
+const copyrightSource = siteData.chrome.copyright?.text;
+const copyrightText = copyrightSource
+  ? copyrightSource
+      .replace(/\{year\}/g, String(new Date().getFullYear()))
+      .replace(/\{brandName\}/g, globals.brandName)
+  : undefined;
 
 const socialIcons: Record<string, string> = {
   facebook: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>',
@@ -78,12 +81,11 @@ const socialIcons: Record<string, string> = {
           )}
         </div>
       ))}
-
     </div>
 
     <!-- Bottom Bar -->
     <div class="border-t border-white/10 pt-6 flex flex-col sm:flex-row justify-between items-center gap-3">
-      <p class="text-white/30 text-xs"><span {...fieldAttrs('frame.copyright.text')}>{copyrightText}</span></p>
+      {copyrightText && <p class="text-white/30 text-xs"><span {...fieldAttrs('frame.copyright.text')}>{copyrightText}</span></p>}
       <p class="text-white/30 text-xs">
         {socialMedia.map((link, i) => (
           <span>

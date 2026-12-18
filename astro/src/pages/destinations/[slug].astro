@@ -1,7 +1,7 @@
 ---
 import Layout from "../../components/layout/Layout.astro";
 import Detail from "../../components/sections/Detail.astro";
-import { siteData, getDestinations, getSection } from "../../data/site.ts";
+import { siteData, getDestinations, getSectionProps } from "../../data/site.ts";
 
 export function getStaticPaths() {
   return getDestinations().map((entry) => ({
@@ -11,21 +11,22 @@ export function getStaticPaths() {
 }
 
 const { item } = Astro.props as { item: Record<string, any> };
-const section = getSection('destination-detail', 'detail');
-const highlightsTitle = 'highlightsTitle' in section ? section.highlightsTitle : undefined;
-const metaLabels = 'metaLabels' in section ? section.metaLabels : undefined;
+const section = getSectionProps('destination-detail', 'detail').section;
+if (section.type !== 'detail') throw new Error('destination-detail section must be detail');
+
+const { metaLabels, highlightsTitle } = section;
 ---
 
 <Layout title={`${item.name} — ${siteData.globals.brandName}`}>
   <Detail
-    eyebrow={item.location ?? ''}
+    eyebrow={item.location}
     title={item.name}
-    subtitle={item.tagline ?? ''}
-    body={item.description ?? ''}
-    highlights={item.highlights ?? []}
+    subtitle={item.tagline}
+    body={item.description}
+    highlights={item.highlights}
     highlightsTitle={highlightsTitle}
-    image={item.heroImage || item.cardImage || ''}
-    meta={item.bestSeason ? [{ label: metaLabels?.bestSeason ?? '', value: item.bestSeason, key: 'bestSeason' }] : []}
+    image={item.heroImage || item.cardImage}
+    meta={item.bestSeason ? [{ label: metaLabels.bestSeason, value: item.bestSeason, key: 'bestSeason' }] : undefined}
     dataFields={{
       eyebrow: 'item.destinations.location',
       title: 'item.destinations.name',

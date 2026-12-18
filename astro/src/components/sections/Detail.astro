@@ -16,14 +16,14 @@ type Props = {
 const {
   fieldPrefix = '',
   dataFields,
-  eyebrow = '',
-  title = '',
-  subtitle = '',
-  body = '',
-  image = '',
-  highlights = [],
-  highlightsTitle = '',
-  meta = [],
+  eyebrow,
+  title,
+  subtitle,
+  body,
+  image,
+  highlights,
+  highlightsTitle,
+  meta,
 } = Astro.props as Props;
 const f = (prop: string) => fieldAttrs(dataFields?.[prop] ?? `${fieldPrefix}.${prop}`);
 ---
@@ -31,10 +31,10 @@ const f = (prop: string) => fieldAttrs(dataFields?.[prop] ?? `${fieldPrefix}.${p
 <article class="py-12 lg:py-16 bg-white">
   <div class="section-pad max-w-3xl mx-auto">
     {eyebrow && <p class="text-brand-gold text-xs tracking-widest uppercase mb-3" {...f('eyebrow')}>{eyebrow}</p>}
-    <h1 class="font-serif text-3xl lg:text-4xl text-brand-dark leading-tight mb-3" {...f('title')}>{title}</h1>
+    {title && <h1 class="font-serif text-3xl lg:text-4xl text-brand-dark leading-tight mb-3" {...f('title')}>{title}</h1>}
     {subtitle && <p class="text-brand-gray/70 text-lg leading-relaxed mb-6" {...f('subtitle')}>{subtitle}</p>}
 
-    {meta.length > 0 && (
+    {meta && meta.length > 0 && (
       <dl class="flex flex-wrap gap-x-8 gap-y-3 mb-8 pt-5 border-t border-brand-lightGray text-sm">
         {meta.map((m) => (
           <div>
@@ -49,7 +49,7 @@ const f = (prop: string) => fieldAttrs(dataFields?.[prop] ?? `${fieldPrefix}.${p
 
     {body && <div class="text-brand-gray/80 leading-relaxed whitespace-pre-line" {...f('body')}>{body}</div>}
 
-    {highlights.length > 0 && (
+    {highlights && highlights.length > 0 && (
       <section class="mt-10 pt-8 border-t border-brand-lightGray">
         {highlightsTitle && <h2 class="font-serif text-xl text-brand-dark mb-4">{highlightsTitle}</h2>}
         <ul class="space-y-2 text-brand-gray/80 text-sm">

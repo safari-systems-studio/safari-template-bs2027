@@ -4,15 +4,17 @@ import { sectionFieldAttrs } from "../../data/bridge.ts";
 import Button from "../shared/Button.astro";
 
 const { pageId, section } = Astro.props as SectionProps;
-const eyebrow = section.eyebrow ?? '';
-const title = section.title ?? '';
-const stats = 'stats' in section ? section.stats ?? [] : [];
-const cta = section.links?.[0];
+if (section.type !== 'testimonialStats') {
+  throw new Error(`AboutTestimonial expects testimonialStats, got ${section.type}`);
+}
+
+const { eyebrow, title, stats, links } = section;
+const cta = links?.[0];
 ---
 
 <section class="py-16 lg:py-24 bg-white">
   <div class="section-pad text-center">
-    {eyebrow && <p class="text-brand-gold text-sm tracking-widest uppercase mb-3" {...sectionFieldAttrs(pageId, section, 'eyebrow')}>{eyebrow}</p>}
+    <p class="text-brand-gold text-sm tracking-widest uppercase mb-3" {...sectionFieldAttrs(pageId, section, 'eyebrow')}>{eyebrow}</p>
     <h2 class="font-serif text-3xl lg:text-4xl text-brand-dark mb-6 text-center" {...sectionFieldAttrs(pageId, section, 'title')}>
       {title}
     </h2>

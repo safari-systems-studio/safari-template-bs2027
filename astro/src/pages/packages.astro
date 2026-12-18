@@ -3,21 +3,15 @@ import Layout from "../components/layout/Layout.astro";
 import Hero from "../components/sections/Hero.astro";
 import Packages from "../components/sections/Packages.astro";
 import CTASection from "../components/sections/CTASection.astro";
-import { getPackages, sectionFieldId } from "../data/site.ts";
-import { getFieldAttrs } from "../data/bridge.ts";
+import { getPackages, getSection } from "../data/site.ts";
 
-const field = (id: string) => getFieldAttrs(id);
+const heroSection = getSection('packages-index', 'hero');
+const gridSection = getSection('packages-index', 'cardGrid');
+const ctaSection = getSection('packages-index', 'cta');
 ---
 
 <Layout title="Safari Packages — Balbina Safari">
-  <Hero
-    fieldPrefix={sectionFieldId('packages-index', 'hero')}
-    eyebrow="Our Packages"
-    title="Safari Packages"
-    body="Each itinerary is a starting point — we tailor every detail to your dates, budget, and interests."
-  />
-  <div {...field(sectionFieldId('packages-index', 'cardGrid'))}>
-    <Packages packages={getPackages()} />
-  </div>
-  <div {...field(sectionFieldId('packages-index', 'cta'))}><CTASection /></div>
+  <Hero pageId="packages-index" section={heroSection} />
+  <Packages pageId="packages-index" section={gridSection} items={getPackages()} />
+  <CTASection pageId="packages-index" section={ctaSection} />
 </Layout>

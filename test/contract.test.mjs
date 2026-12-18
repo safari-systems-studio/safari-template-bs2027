@@ -11,7 +11,7 @@ const sampleSite = JSON.parse(readFileSync(path.join(root, 'astro/src/data/site.
 
 describe('template contract (Astro)', () => {
   it('manifest declares versioned contract with SiteData input', () => {
-    assert.equal(manifest.contract.contractVersion, '1.0');
+    assert.equal(manifest.contract.contractVersion, '1.1');
     assert.equal(manifest.contract.protocolVersion, 'edit-bridge@1');
     assert.equal(manifest.contract.input, 'SiteData@1');
     assert.equal(manifest.contract.output.fieldAttribute, 'data-field');

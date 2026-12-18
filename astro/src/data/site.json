@@ -1,5 +1,5 @@
 {
-  "contractVersion": "1.0",
+  "contractVersion": "1.1",
   "globals": {
     "brandName": "Balbina Safari",
     "brandShort": "BS",
@@ -65,7 +65,8 @@
       "cta": {
         "label": "Plan Your Safari",
         "href": "/contact"
-      }
+      },
+      "menuLabel": "Toggle menu"
     },
     "footer": {
       "description": "Balbina Safari is a Tanzanian-owned tour operator based in Arusha, the safari capital of East Africa.",
@@ -111,6 +112,10 @@
               "href": "/destinations/tarangire"
             }
           ]
+        },
+        {
+          "title": "Contact",
+          "links": []
         }
       ],
       "socialMedia": [
@@ -212,7 +217,12 @@
               "href": "/contact"
             }
           ],
-          "id": "sec_f26c53fff8"
+          "id": "sec_f26c53fff8",
+          "rating": {
+            "value": "4.9 / 5",
+            "label": "Trusted by travellers worldwide",
+            "stars": 5
+          }
         },
         {
           "type": "valueProps",
@@ -254,7 +264,14 @@
             "limit": 4,
             "featuredOnly": true
           },
-          "id": "sec_26000a7a57"
+          "id": "sec_26000a7a57",
+          "links": [
+            {
+              "label": "View All Destinations",
+              "href": "/destinations"
+            }
+          ],
+          "emptyState": "No destinations found."
         },
         {
           "type": "cardGrid",
@@ -266,7 +283,15 @@
             "limit": 4,
             "featuredOnly": true
           },
-          "id": "sec_7d7c1b8a33"
+          "id": "sec_7d7c1b8a33",
+          "links": [
+            {
+              "label": "View All Packages",
+              "href": "/packages"
+            }
+          ],
+          "emptyState": "No packages found.",
+          "ctaLabel": "View Details"
         },
         {
           "type": "testimonialStats",
@@ -290,7 +315,13 @@
               "label": "Core Destinations"
             }
           ],
-          "id": "sec_fc70989c15"
+          "id": "sec_fc70989c15",
+          "links": [
+            {
+              "label": "Learn More About Us",
+              "href": "/about"
+            }
+          ]
         },
         {
           "type": "cta",
@@ -323,7 +354,17 @@
           "eyebrow": "Our Story",
           "backgroundImage": "/images/photos/about-team.jpg",
           "body": "Balbina Safari is a Tanzanian-owned tour operator based in Arusha, the safari capital of East Africa. Founded in 2019, we specialise in tailor-made, mid-to-luxury safari experiences across Tanzania's Northern Circuit and beyond. As a local ground operator, we handle every detail — from airport pickup to the last sundowner — with deep regional knowledge, trusted guides, and genuine warmth. Whether you are planning your first safari, a family adventure, a romantic honeymoon, or a photographic expedition, we design each package around you.\n",
-          "id": "sec_c9ee6fd495"
+          "id": "sec_c9ee6fd495",
+          "links": [
+            {
+              "label": "Explore Packages",
+              "href": "/packages"
+            },
+            {
+              "label": "Plan Your Safari",
+              "href": "/contact"
+            }
+          ]
         },
         {
           "type": "richText",
@@ -382,7 +423,13 @@
               "label": "Core Destinations"
             }
           ],
-          "id": "sec_3ed6a35876"
+          "id": "sec_3ed6a35876",
+          "links": [
+            {
+              "label": "Learn More About Us",
+              "href": "/about"
+            }
+          ]
         },
         {
           "type": "cta",
@@ -408,7 +455,17 @@
           "eyebrow": "Get in Touch",
           "backgroundImage": "/images/photos/contact-bg.jpg",
           "body": "Call or WhatsApp us at +255 653 486 509",
-          "id": "sec_45cfa990d1"
+          "id": "sec_45cfa990d1",
+          "links": [
+            {
+              "label": "Explore Packages",
+              "href": "/packages"
+            },
+            {
+              "label": "Plan Your Safari",
+              "href": "/contact"
+            }
+          ]
         },
         {
           "type": "richText",
@@ -441,7 +498,17 @@
           "eyebrow": "Where We Go",
           "title": "Destinations",
           "body": "Tanzania's Northern Circuit",
-          "id": "sec_181788f752"
+          "id": "sec_181788f752",
+          "links": [
+            {
+              "label": "Explore Packages",
+              "href": "/packages"
+            },
+            {
+              "label": "Plan Your Safari",
+              "href": "/contact"
+            }
+          ]
         },
         {
           "type": "cardGrid",
@@ -449,7 +516,14 @@
           "source": {
             "collectionId": "destinations"
           },
-          "id": "sec_bca39f0bd0"
+          "id": "sec_bca39f0bd0",
+          "links": [
+            {
+              "label": "View All Destinations",
+              "href": "/destinations"
+            }
+          ],
+          "emptyState": "No destinations found."
         },
         {
           "type": "cta",
@@ -474,7 +548,17 @@
           "eyebrow": "Experiences",
           "title": "Safari Packages",
           "body": "Tailor-made packages across Tanzania",
-          "id": "sec_f6cf1a0763"
+          "id": "sec_f6cf1a0763",
+          "links": [
+            {
+              "label": "Explore Packages",
+              "href": "/packages"
+            },
+            {
+              "label": "Plan Your Safari",
+              "href": "/contact"
+            }
+          ]
         },
         {
           "type": "cardGrid",
@@ -482,7 +566,15 @@
           "source": {
             "collectionId": "packages"
           },
-          "id": "sec_ba9701ecca"
+          "id": "sec_ba9701ecca",
+          "links": [
+            {
+              "label": "View All Packages",
+              "href": "/packages"
+            }
+          ],
+          "emptyState": "No packages found.",
+          "ctaLabel": "View Details"
         },
         {
           "type": "cta",
@@ -507,7 +599,17 @@
           "eyebrow": "Destination",
           "image": "/images/photos/serengeti-hero.jpg",
           "backgroundImage": "/images/photos/serengeti-hero.jpg",
-          "id": "sec_ee6b9b97a6"
+          "id": "sec_ee6b9b97a6",
+          "links": [
+            {
+              "label": "Explore Packages",
+              "href": "/packages"
+            },
+            {
+              "label": "Plan Your Safari",
+              "href": "/contact"
+            }
+          ]
         },
         {
           "type": "detail",
@@ -516,7 +618,13 @@
             "itemId": "dest-lake-manyara"
           },
           "fallback": "Destination not found",
-          "id": "sec_948c9d6bf0"
+          "id": "sec_948c9d6bf0",
+          "highlightsTitle": "Highlights",
+          "metaLabels": {
+            "duration": "Duration",
+            "price": "Price",
+            "bestSeason": "Best season"
+          }
         },
         {
           "type": "cta",
@@ -540,7 +648,17 @@
           "type": "hero",
           "eyebrow": "Safari Package",
           "backgroundImage": "/images/photos/journey-northern-circuit.jpg",
-          "id": "sec_5286ee8cc2"
+          "id": "sec_5286ee8cc2",
+          "links": [
+            {
+              "label": "Explore Packages",
+              "href": "/packages"
+            },
+            {
+              "label": "Plan Your Safari",
+              "href": "/contact"
+            }
+          ]
         },
         {
           "type": "detail",
@@ -549,7 +667,13 @@
             "itemId": "package-family-discovery"
           },
           "fallback": "Package not found",
-          "id": "sec_f92808df19"
+          "id": "sec_f92808df19",
+          "highlightsTitle": "Highlights",
+          "metaLabels": {
+            "duration": "Duration",
+            "price": "Price",
+            "bestSeason": "Best season"
+          }
         },
         {
           "type": "cta",

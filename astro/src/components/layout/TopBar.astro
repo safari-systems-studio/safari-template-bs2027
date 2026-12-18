@@ -1,27 +1,37 @@
 ---
-import { getCompany, frameText } from "../../data/site.ts";
+import { siteData } from "../../data/site.ts";
 import { fieldAttrs } from "../../data/bridge.ts";
 
-const company = getCompany();
-const about = frameText('topBar.links.1.label', 'About');
-const contact = frameText('topBar.links.2.label', 'Contact');
-const message = frameText('topBar.message', 'Talk to us on WhatsApp');
+const globals = siteData.globals;
+const topBar = siteData.chrome.topBar;
+const message = topBar?.message ?? '';
+const links = topBar?.links ?? [];
+const whatsapp = globals.whatsapp ?? '';
+const registeredIn = globals.registeredIn ?? '';
 ---
 
 <div class="bg-brand-dark border-b border-white/10">
   <div class="section-pad flex items-center justify-between gap-6 py-2 text-xs text-white/50">
     <span {...fieldAttrs('frame.topBar.message')}>{message}</span>
     <div class="flex items-center gap-6">
-      <a href={`https://wa.me/${company?.whatsapp?.replace(/\s|\+/g, "") || ""}`}
-         target="_blank" rel="noopener noreferrer"
-         class="hover:text-brand-gold transition-colors">
-        <span {...fieldAttrs('globals.whatsapp')}>{company?.whatsapp || "+255 653 486 509"}</span>
-      </a>
-      <span class="text-white/20">|</span>
-      <span {...fieldAttrs('globals.registeredIn')}>{company?.registeredIn || "Arusha, Tanzania"}</span>
-      <span class="text-white/20">|</span>
-      <a href="/about" class="hover:text-brand-gold transition-colors"><span {...fieldAttrs('frame.topBar.links.1.label')}>{about}</span></a>
-      <a href="/contact" class="hover:text-brand-gold transition-colors"><span {...fieldAttrs('frame.topBar.links.2.label')}>{contact}</span></a>
+      {whatsapp && (
+        <a href={`https://wa.me/${whatsapp.replace(/\s|\+/g, "")}`}
+           target="_blank" rel="noopener noreferrer"
+           class="hover:text-brand-gold transition-colors">
+          <span {...fieldAttrs('globals.whatsapp')}>{whatsapp}</span>
+        </a>
+      )}
+      {registeredIn && <span class="text-white/20">|</span>}
+      {registeredIn && <span {...fieldAttrs('globals.registeredIn')}>{registeredIn}</span>}
+      {links.length > 0 && <span class="text-white/20">|</span>}
+      {links.map((link, i) => (
+        <a href={link.href}
+           target={link.external ? '_blank' : undefined}
+           rel={link.external ? 'noopener noreferrer' : undefined}
+           class="hover:text-brand-gold transition-colors">
+          <span {...fieldAttrs(`frame.topBar.links.${i}.label`)}>{link.label}</span>
+        </a>
+      ))}
     </div>
   </div>
 </div>

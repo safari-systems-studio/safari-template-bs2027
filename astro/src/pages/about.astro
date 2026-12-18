@@ -5,10 +5,8 @@ import RichText from "../components/sections/RichText.astro";
 import ValueProps from "../components/sections/ValueProps.astro";
 import AboutTestimonial from "../components/sections/AboutTestimonial.astro";
 import CTASection from "../components/sections/CTASection.astro";
-import { getFieldAttrs } from "../data/bridge.ts";
-import { getSection, sectionText } from "../data/site.ts";
+import { getSection } from "../data/site.ts";
 
-const field = (id: string) => getFieldAttrs(id);
 const heroSection = getSection('about', 'hero');
 const richTextSection = getSection('about', 'richText');
 const valuePropsSection = getSection('about', 'valueProps');
@@ -17,19 +15,9 @@ const ctaSection = getSection('about', 'cta');
 ---
 
 <Layout title="About — Balbina Safari">
-  <Hero
-    section={heroSection}
-    fieldPrefix={`about.${heroSection.id}`}
-    eyebrow={sectionText(heroSection.id, 'eyebrow', 'Balbina Safari')}
-    title={sectionText(heroSection.id, 'title', 'About Balbina Safari')}
-    body={sectionText(heroSection.id, 'body', 'Balbina Safari is a Tanzanian-owned tour operator based in Arusha.')}
-  />
-  <RichText
-    fieldPrefix={`about.${richTextSection.id}`}
-    title={sectionText(richTextSection.id, 'title', 'Who We Are')}
-    body={sectionText(richTextSection.id, 'body', 'As a local ground operator, we handle every detail with deep regional knowledge and genuine warmth.')}
-  />
-  <ValueProps section={valuePropsSection} sectionId={valuePropsSection.id} fieldPrefix={`about.${valuePropsSection.id}`} />
-  <AboutTestimonial section={statsSection} sectionId={statsSection.id} fieldPrefix={`about.${statsSection.id}`} />
-  <CTASection section={ctaSection} sectionId={ctaSection.id} fieldPrefix={`about.${ctaSection.id}`} />
+  <Hero pageId="about" section={heroSection} />
+  <RichText pageId="about" section={richTextSection} />
+  <ValueProps pageId="about" section={valuePropsSection} />
+  <AboutTestimonial pageId="about" section={statsSection} />
+  <CTASection pageId="about" section={ctaSection} />
 </Layout>

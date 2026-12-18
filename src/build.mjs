@@ -42,8 +42,8 @@ function collectFiles(dir, base = dir) {
  * 构建期把入参临时写入 site.json 供 Astro 编译；结束后还原，运行数据不被构建污染。
  */
 export function build(site, out) {
-  if (!site || site.contractVersion !== '1.0') {
-    throw new Error('template build expects SiteData@1 (contractVersion "1.0")');
+  if (!site || site.contractVersion !== '1.1') {
+    throw new Error('template build expects SiteData@1 (contractVersion "1.1")');
   }
   mkdirSync(out, { recursive: true });
   const prev = existsSync(sitePath) ? readFileSync(sitePath, 'utf8') : null;

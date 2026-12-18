@@ -1,7 +1,7 @@
 ---
+import type { SectionProps } from "../../data/site.ts";
+import { sectionFieldAttrs } from "../../data/bridge.ts";
 import SectionHeader from "../shared/SectionHeader.astro";
-import { sectionText } from "../../data/site.ts";
-import { fieldAttrs } from "../../data/bridge.ts";
 
 interface Destination {
   data: {
@@ -14,22 +14,23 @@ interface Destination {
   };
 }
 
-const { destinations = [], sectionId = '', fieldPrefix = '' } = Astro.props as {
-  destinations: Destination[]; sectionId?: string; fieldPrefix?: string;
-};
+const { pageId, section, items = [] } = Astro.props as SectionProps;
+const destinations = items as unknown as Destination[];
+const link = section.links?.[0];
+const emptyState = section.emptyState;
 ---
 
 <section class="py-16 lg:py-24 bg-brand-bg">
   <div class="section-pad">
     <SectionHeader
-      label={sectionText(sectionId, 'eyebrow', 'Where We Go')}
-      title={sectionText(sectionId, 'title', 'Our Destinations')}
-      description={sectionText(sectionId, 'subtitle', "Four iconic parks on Tanzania's legendary Northern Circuit")}
-      eyebrowAttrs={fieldAttrs(`${fieldPrefix}.eyebrow`)}
-      titleAttrs={fieldAttrs(`${fieldPrefix}.title`)}
-      descriptionAttrs={fieldAttrs(`${fieldPrefix}.subtitle`)}
-      linkHref="/destinations"
-      linkLabel="View All Destinations"
+      label={section.eyebrow ?? ''}
+      title={section.title ?? ''}
+      description={section.subtitle ?? ''}
+      eyebrowAttrs={sectionFieldAttrs(pageId, section, 'eyebrow')}
+      titleAttrs={sectionFieldAttrs(pageId, section, 'title')}
+      descriptionAttrs={sectionFieldAttrs(pageId, section, 'subtitle')}
+      linkHref={link?.href}
+      linkLabel={link?.label}
     />
 
     <div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-4 mt-10">
@@ -46,24 +47,18 @@ const { destinations = [], sectionId = '', fieldPrefix = '' } = Astro.props as {
             />
             <div class="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent"></div>
             <div class="absolute bottom-0 left-0 right-0 p-4">
-              <p class="text-brand-gold/80 text-xs tracking-widest uppercase mb-1">
-                {dest.data.location}
-              </p>
-              <h3 class="font-serif text-lg lg:text-xl text-white leading-tight">
-                {dest.data.name}
-              </h3>
-              <p class="text-white/70 text-sm mt-1 font-serif italic">
-                {dest.data.tagline}
-              </p>
+              <p class="text-brand-gold/80 text-xs tracking-widest uppercase mb-1">{dest.data.location}</p>
+              <h3 class="font-serif text-lg lg:text-xl text-white leading-tight">{dest.data.name}</h3>
+              <p class="text-white/70 text-sm mt-1 font-serif italic">{dest.data.tagline}</p>
             </div>
           </div>
         </a>
       ))}
     </div>
 
-    {destinations.length === 0 && (
+    {destinations.length === 0 && emptyState && (
       <div class="text-center py-12">
-        <p class="text-brand-gray/60">No destinations found.</p>
+        <p class="text-brand-gray/60">{emptyState}</p>
       </div>
     )}
   </div>

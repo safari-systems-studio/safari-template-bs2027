@@ -4,7 +4,7 @@
   "version": "0.2.0",
   "renderer": "astro",
   "contract": {
-    "contractVersion": "1.0",
+    "contractVersion": "1.1",
     "protocolVersion": "edit-bridge@1",
     "input": "SiteData@1",
     "output": {

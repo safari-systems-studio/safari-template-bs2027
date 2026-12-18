@@ -1,40 +1,12 @@
 ---
-import type { ValuePropsSection } from '@safari-systems-studio/template-engine';
+import type { SectionProps } from "../../data/site.ts";
+import { sectionFieldAttrs } from "../../data/bridge.ts";
 import SectionHeader from "../shared/SectionHeader.astro";
-import { sectionText } from "../../data/site.ts";
-import { fieldAttrs } from "../../data/bridge.ts";
 
-interface Props {
-  section?: ValuePropsSection;
-  sectionId?: string;
-  fieldPrefix?: string;
-}
-
-const { sectionId = '', fieldPrefix = '', section } = Astro.props as Props;
-const eyebrow = sectionText(sectionId, 'eyebrow', 'Why Travel With Us');
-const title = sectionText(sectionId, 'title', 'The Balbina Difference');
-
-// Keep the legacy copy as fallback for pages that do not pass a section object.
-type ValueCard = { image?: string; title?: string; body?: string };
-const cards: ValueCard[] = section?.cards?.length
-  ? section.cards.map((c) => ({ image: c.image, title: c.title, body: c.body }))
-  : [
-      {
-        image: 'compass',
-        title: 'Local Knowledge, Global Standards',
-        body: 'We know the parks, the seasons, and the hidden corners no guidebook covers — and we run our operations to international safety standards.',
-      },
-      {
-        image: 'map',
-        title: 'Tailor-Made, Not Off-the-Shelf',
-        body: 'No two Balbina safaris are the same. We listen first, then design a package that matches your pace, interests, and budget.',
-      },
-      {
-        image: 'heart',
-        title: 'Responsible Travel',
-        body: 'We partner with community-run camps, employ local guides, and follow strict wildlife viewing ethics — because tourism should give back.',
-      },
-    ];
+const { pageId, section } = Astro.props as SectionProps;
+const eyebrow = section.eyebrow ?? '';
+const title = section.title ?? '';
+const cards = section.cards ?? [];
 
 const icons: Record<string, string> = {
   compass: '<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="text-brand-dark" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M16.24 7.76l-2.12 6.36-2.12 2.12-2.12-6.36L7.76 7.76l6.36 2.12 2.12-2.12z"/></svg>',
@@ -48,15 +20,15 @@ const icons: Record<string, string> = {
     <SectionHeader
       label={eyebrow}
       title={title}
-      eyebrowAttrs={fieldAttrs(`${fieldPrefix}.eyebrow`)}
-      titleAttrs={fieldAttrs(`${fieldPrefix}.title`)}
+      eyebrowAttrs={sectionFieldAttrs(pageId, section, 'eyebrow')}
+      titleAttrs={sectionFieldAttrs(pageId, section, 'title')}
     />
     <div class="grid gap-8 md:grid-cols-3 mt-12">
       {cards.map((card) => (
         <div class="text-center px-4">
-          <div class="w-16 h-16 mx-auto mb-5 rounded-full bg-brand-bg flex items-center justify-center" set:html={icons[card.image] ?? icons.compass} />
-          <h3 class="font-serif text-xl text-brand-dark mb-3">{card.title}</h3>
-          <p class="text-brand-gray/80 text-sm leading-relaxed">{card.body}</p>
+          <div class="w-16 h-16 mx-auto mb-5 rounded-full bg-brand-bg flex items-center justify-center" set:html={icons[card.image ?? ''] ?? icons.compass} />
+          {card.title && <h3 class="font-serif text-xl text-brand-dark mb-3">{card.title}</h3>}
+          {card.body && <p class="text-brand-gray/80 text-sm leading-relaxed">{card.body}</p>}
         </div>
       ))}
     </div>

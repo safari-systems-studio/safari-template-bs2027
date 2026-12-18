@@ -1,46 +1,36 @@
 ---
-import type { TestimonialStatsSection } from '@safari-systems-studio/template-engine';
-import { sectionText } from "../../data/site.ts";
-import { fieldAttrs } from "../../data/bridge.ts";
+import type { SectionProps } from "../../data/site.ts";
+import { sectionFieldAttrs } from "../../data/bridge.ts";
 import Button from "../shared/Button.astro";
 
-interface Props {
-  section?: TestimonialStatsSection;
-  sectionId?: string;
-  fieldPrefix?: string;
-}
-
-const { sectionId = '', fieldPrefix = '', section } = Astro.props as Props;
-const stats = section?.stats ?? [];
+const { pageId, section } = Astro.props as SectionProps;
+const eyebrow = section.eyebrow ?? '';
+const title = section.title ?? '';
+const stats = 'stats' in section ? section.stats ?? [] : [];
+const cta = section.links?.[0];
 ---
 
 <section class="py-16 lg:py-24 bg-white">
   <div class="section-pad text-center">
-    <p class="text-brand-gold text-sm tracking-widest uppercase mb-3" {...fieldAttrs(`${fieldPrefix}.eyebrow`)}>
-      {sectionText(sectionId, 'eyebrow', 'Why Travel With Us')}
-    </p>
-    <h2 class="font-serif text-3xl lg:text-4xl text-brand-dark mb-6 text-center" {...fieldAttrs(`${fieldPrefix}.title`)}>
-      {sectionText(sectionId, 'title', 'Trusted by Travellers Worldwide')}
+    {eyebrow && <p class="text-brand-gold text-sm tracking-widest uppercase mb-3" {...sectionFieldAttrs(pageId, section, 'eyebrow')}>{eyebrow}</p>}
+    <h2 class="font-serif text-3xl lg:text-4xl text-brand-dark mb-6 text-center" {...sectionFieldAttrs(pageId, section, 'title')}>
+      {title}
     </h2>
 
     <!-- Stats -->
     <div class="grid grid-cols-2 md:grid-cols-4 gap-8 max-w-3xl mx-auto mt-10">
       {stats.map((s) => (
         <div>
-          <p class="font-serif text-4xl lg:text-5xl text-brand-gold mb-2">
-            {s.value}
-          </p>
-          <p class="text-brand-gray/60 text-sm tracking-wider uppercase">
-            {s.label}
-          </p>
+          <p class="font-serif text-4xl lg:text-5xl text-brand-gold mb-2">{s.value}</p>
+          <p class="text-brand-gray/60 text-sm tracking-wider uppercase">{s.label}</p>
         </div>
       ))}
     </div>
 
-    <div class="mt-12">
-      <Button href="/about" variant="secondary" size="md">
-        Learn More About Us
-      </Button>
-    </div>
+    {cta && (
+      <div class="mt-12">
+        <Button href={cta.href} variant="secondary" size="md">{cta.label}</Button>
+      </div>
+    )}
   </div>
 </section>

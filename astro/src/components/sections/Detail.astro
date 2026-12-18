@@ -10,6 +10,7 @@ type Props = {
   body?: string;
   image?: string;
   highlights?: string[];
+  highlightsTitle?: string;
   meta?: { label: string; value: string; key?: string }[];
 };
 const {
@@ -21,6 +22,7 @@ const {
   body = '',
   image = '',
   highlights = [],
+  highlightsTitle = '',
   meta = [],
 } = Astro.props as Props;
 const f = (prop: string) => fieldAttrs(dataFields?.[prop] ?? `${fieldPrefix}.${prop}`);
@@ -49,7 +51,7 @@ const f = (prop: string) => fieldAttrs(dataFields?.[prop] ?? `${fieldPrefix}.${p
 
     {highlights.length > 0 && (
       <section class="mt-10 pt-8 border-t border-brand-lightGray">
-        <h2 class="font-serif text-xl text-brand-dark mb-4">Highlights</h2>
+        {highlightsTitle && <h2 class="font-serif text-xl text-brand-dark mb-4">{highlightsTitle}</h2>}
         <ul class="space-y-2 text-brand-gray/80 text-sm">
           {highlights.map((h) => <li class="flex gap-2"><span class="text-brand-gold">✦</span>{h}</li>)}
         </ul>

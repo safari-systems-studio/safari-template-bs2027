@@ -1,35 +1,27 @@
 ---
-import type { CTASection as CTASectionData } from '@safari-systems-studio/template-engine';
+import type { SectionProps } from "../../data/site.ts";
+import { sectionFieldAttrs } from "../../data/bridge.ts";
 import ButtonGroup from "../shared/ButtonGroup.astro";
-import { sectionText } from "../../data/site.ts";
-import { fieldAttrs } from "../../data/bridge.ts";
 
-interface Props {
-  section?: CTASectionData;
-  sectionId?: string;
-  fieldPrefix?: string;
-}
-
-const { sectionId = '', fieldPrefix = '', section } = Astro.props as Props;
-const backgroundImage = section?.backgroundImage ?? "/images/photos/serengeti-hero.jpg";
-const links = section?.links?.length ? section.links : [
-  { label: "Start Planning", href: "/contact" },
-  { label: "Browse Packages", href: "/packages" },
-];
+const { pageId, section } = Astro.props as SectionProps;
+const backgroundImage = section.backgroundImage;
+const title = section.title ?? '';
+const body = section.body ?? '';
+const links = section.links ?? [];
+const style = backgroundImage ? `background-image: url('${backgroundImage}');` : undefined;
 ---
 
-<section
-  class="relative py-20 lg:py-28 bg-cover bg-center lg:bg-fixed"
-  style={`background-image: url('${backgroundImage}');`}
->
+<section class="relative py-20 lg:py-28 bg-cover bg-center lg:bg-fixed" style={style}>
   <div class="absolute inset-0 bg-black/60"></div>
   <div class="section-pad relative z-10 text-center">
-    <h2 class="font-serif text-3xl lg:text-5xl text-white mb-6 max-w-3xl mx-auto text-center" {...fieldAttrs(`${fieldPrefix}.title`)}>
-      {sectionText(sectionId, 'title', 'Ready to Experience the Safari You Have Been Dreaming Of?')}
+    <h2 class="font-serif text-3xl lg:text-5xl text-white mb-6 max-w-3xl mx-auto text-center" {...sectionFieldAttrs(pageId, section, 'title')}>
+      {title}
     </h2>
-    <p class="text-white/70 text-lg mb-8 max-w-xl mx-auto" {...fieldAttrs(`${fieldPrefix}.body`)}>
-      {sectionText(sectionId, 'body', 'Every great safari begins with a conversation.')}
-    </p>
+    {body && (
+      <p class="text-white/70 text-lg mb-8 max-w-xl mx-auto" {...sectionFieldAttrs(pageId, section, 'body')}>
+        {body}
+      </p>
+    )}
     <ButtonGroup links={links} size="lg" align="center" tone="light" />
   </div>
 </section>

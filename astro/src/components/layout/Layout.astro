@@ -1,19 +1,18 @@
 ---
-import { getCompany } from "../../data/site.ts";
+import { siteData } from "../../data/site.ts";
 import TopBar from "./TopBar.astro";
 import Header from "./Header.astro";
 import Footer from "./Footer.astro";
 import EditorBridge from "../shared/EditorBridge.astro";
 import "../../styles/global.css";
 
-const company = getCompany();
-
-const siteUrl = `https://${company?.domain || "balbinasafari.com"}`;
+const globals = siteData.globals;
+const siteUrl = globals.domain;
 
 const {
-  title = `${company?.brandName || "Balbina Safari"} — ${company?.tagline || "The Safari of Your Dreams"}`,
-  description = company?.description?.split("\n")[0]?.trim() || "Tanzania's premier tailor-made safari operator. Private packages across Serengeti, Ngorongoro, Tarangire and Lake Manyara.",
-  image = "/images/photos/hero.jpg",
+  title = `${globals.brandName} — ${globals.tagline}`,
+  description = globals.description,
+  image = globals.defaultImage ?? '/',
   url = siteUrl,
 } = Astro.props;
 
@@ -23,7 +22,7 @@ const absoluteUrl = new URL(url, siteUrl).href;
 ---
 
 <!doctype html>
-<html lang="en">
+<html lang={globals.locale}>
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -36,7 +35,7 @@ const absoluteUrl = new URL(url, siteUrl).href;
     <meta property="og:image" content={absoluteImage} />
     <meta property="og:url" content={absoluteUrl} />
     <meta property="og:type" content="website" />
-    <meta property="og:site_name" content={company?.brandName || "Balbina Safari"} />
+    <meta property="og:site_name" content={globals.brandName} />
 
     <!-- Twitter -->
     <meta name="twitter:card" content="summary_large_image" />
@@ -50,20 +49,15 @@ const absoluteUrl = new URL(url, siteUrl).href;
     <script type="application/ld+json" set:html={JSON.stringify({
       "@context": "https://schema.org",
       "@type": "TravelAgency",
-      "name": company?.brandName || "Balbina Safari",
+      "name": globals.brandName,
       "description": description,
       "url": absoluteUrl,
-      "telephone": company?.phone,
+      "telephone": globals.telephone,
       "address": {
         "@type": "PostalAddress",
-        "addressLocality": company?.registeredIn || "Arusha",
-        "addressCountry": "TZ",
+        "addressLocality": globals.registeredIn,
       },
-      "sameAs": [
-        company?.socialMedia?.facebook,
-        company?.socialMedia?.instagram,
-        company?.socialMedia?.youtube,
-      ].filter(Boolean),
+      "sameAs": globals.sameAs ?? [],
     })} />
 
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />

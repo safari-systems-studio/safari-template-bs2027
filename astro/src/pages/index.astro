@@ -6,7 +6,7 @@ import Destinations from "../components/sections/Destinations.astro";
 import Packages from "../components/sections/Packages.astro";
 import AboutTestimonial from "../components/sections/AboutTestimonial.astro";
 import CTASection from "../components/sections/CTASection.astro";
-import { getDestinations, getPackages, getSection, value } from "../data/site.ts";
+import { getDestinations, getPackages, getSection } from "../data/site.ts";
 
 const heroSection = getSection('home', 'hero');
 const valuePropsSection = getSection('home', 'valueProps');
@@ -23,11 +23,11 @@ const featuredPackages = getPackages()
   .sort((a, b) => (a.data.order ?? 10) - (b.data.order ?? 10));
 ---
 
-<Layout title={value('title', 'Balbina Safari — The Safari You Have Been Dreaming Of')}>
-  <Hero section={heroSection} fieldPrefix={`home.${heroSection.id}`} />
-  <ValueProps section={valuePropsSection} sectionId={valuePropsSection.id} fieldPrefix={`home.${valuePropsSection.id}`} />
-  <Destinations destinations={featuredDestinations} sectionId={destinationSection.id} fieldPrefix={`home.${destinationSection.id}`} />
-  <Packages packages={featuredPackages} sectionId={packageSection.id} fieldPrefix={`home.${packageSection.id}`} />
-  <AboutTestimonial section={statsSection} sectionId={statsSection.id} fieldPrefix={`home.${statsSection.id}`} />
-  <CTASection section={ctaSection} sectionId={ctaSection.id} fieldPrefix={`home.${ctaSection.id}`} />
+<Layout>
+  <Hero pageId="home" section={heroSection} />
+  <ValueProps pageId="home" section={valuePropsSection} />
+  <Destinations pageId="home" section={destinationSection} items={featuredDestinations} />
+  <Packages pageId="home" section={packageSection} items={featuredPackages} />
+  <AboutTestimonial pageId="home" section={statsSection} />
+  <CTASection pageId="home" section={ctaSection} />
 </Layout>

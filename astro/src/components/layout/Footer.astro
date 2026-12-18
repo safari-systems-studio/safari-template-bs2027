@@ -1,19 +1,21 @@
 ---
-import { getCompany, getDestinations, frameValue, navLabel, frameText } from "../../data/site.ts";
+import { siteData } from "../../data/site.ts";
 import { fieldAttrs } from "../../data/bridge.ts";
-import Button from "../shared/Button.astro";
 
-const company = getCompany();
-const brandName = company?.brandName || "Balbina Safari";
-const footerDescription = frameValue('footerDescription', company?.description ?? '');
-const copyright = frameValue('copyright', `© ${new Date().getFullYear()} ${brandName}. All rights reserved.`);
+const globals = siteData.globals;
+const footer = siteData.chrome.footer;
+const navColumns = footer?.navColumns ?? [];
+const socialMedia = footer?.socialMedia ?? [];
 
-// 目的地链接：从 destinations collection 动态生成
-const allDests = getDestinations();
-const destList = allDests.map((d) => ({
-  slug: d.id,
-  name: d.data.name,
-}));
+const copyrightText = (siteData.chrome.copyright?.text ?? '')
+  .replace(/\{year\}/g, String(new Date().getFullYear()))
+  .replace(/\{brandName\}/g, globals.brandName);
+
+const socialIcons: Record<string, string> = {
+  facebook: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>',
+  instagram: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1"/></svg>',
+  youtube: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22.54 6.42a2.78 2.78 0 0 0-1.94-1.97C18.88 4 12 4 12 4s-6.88 0-8.6.45a2.78 2.78 0 0 0-1.94 1.97A29.94 29.94 0 0 0 1 12a29.94 29.94 0 0 0 .46 5.58 2.78 2.78 0 0 0 1.94 1.97C5.12 20 12 20 12 20s6.88 0 8.6-.45a2.78 2.78 0 0 0 1.94-1.97A29.94 29.94 0 0 0 23 12a29.94 29.94 0 0 0-.46-5.58z"/><polygon points="9.6 15.6 9.6 8.4 15.8 12 9.6 15.6"/></svg>',
+};
 ---
 
 <footer class="bg-brand-dark text-white pt-16 pb-8">
@@ -22,105 +24,78 @@ const destList = allDests.map((d) => ({
       <!-- Brand -->
       <div class="sm:col-span-2 lg:col-span-1">
         <a {...fieldAttrs('globals.brandName')} href="/" class="font-serif text-2xl text-white hover:text-brand-gold transition-colors">
-          {brandName}
+          {globals.brandName}
         </a>
-        <p {...fieldAttrs('frame.footer.description')} class="text-white/50 text-sm mt-3 leading-relaxed max-w-xs">
-          {footerDescription}
-        </p>
-        <!-- Social Icons -->
+        {footer?.description && (
+          <p {...fieldAttrs('frame.footer.description')} class="text-white/50 text-sm mt-3 leading-relaxed max-w-xs">
+            {footer.description}
+          </p>
+        )}
         <div class="flex gap-4 mt-5">
-          {company?.socialMedia?.facebook && (
-            <a href={company.socialMedia.facebook} target="_blank" rel="noopener noreferrer"
-               class="w-9 h-9 rounded-full bg-white/10 flex items-center justify-center hover:bg-brand-gold transition-colors">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>
+          {socialMedia.map((link, i) => (
+            <a href={link.href}
+               target={link.external ? '_blank' : undefined}
+               rel={link.external ? 'noopener noreferrer' : undefined}
+               class="w-9 h-9 rounded-full bg-white/10 flex items-center justify-center hover:bg-brand-gold transition-colors"
+               aria-label={link.label}>
+              <span {...fieldAttrs(`frame.footer.socialMedia.${i}.label`)} set:html={socialIcons[link.label.toLowerCase()] ?? link.label} />
             </a>
-          )}
-          {company?.socialMedia?.instagram && (
-            <a href={company.socialMedia.instagram} target="_blank" rel="noopener noreferrer"
-               class="w-9 h-9 rounded-full bg-white/10 flex items-center justify-center hover:bg-brand-gold transition-colors">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1"/></svg>
-            </a>
-          )}
-          {company?.socialMedia?.youtube && (
-            <a href={company.socialMedia.youtube} target="_blank" rel="noopener noreferrer"
-               class="w-9 h-9 rounded-full bg-white/10 flex items-center justify-center hover:bg-brand-gold transition-colors">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22.54 6.42a2.78 2.78 0 0 0-1.94-1.97C18.88 4 12 4 12 4s-6.88 0-8.6.45a2.78 2.78 0 0 0-1.94 1.97A29.94 29.94 0 0 0 1 12a29.94 29.94 0 0 0 .46 5.58 2.78 2.78 0 0 0 1.94 1.97C5.12 20 12 20 12 20s6.88 0 8.6-.45a2.78 2.78 0 0 0 1.94-1.97A29.94 29.94 0 0 0 23 12a29.94 29.94 0 0 0-.46-5.58z"/><polygon points="9.6 15.6 9.6 8.4 15.8 12 9.6 15.6"/></svg>
-            </a>
-          )}
+          ))}
         </div>
       </div>
 
-      <!-- Quick Links -->
-      <div>
-        <h4 class="font-serif text-lg text-white mb-4"><span {...fieldAttrs('frame.footer.navColumns.0.title')}>{frameText('footer.navColumns.0.title', 'Explore')}</span></h4>
-        <ul class="space-y-2.5">
-          <li><a href="/destinations" class="text-white/50 hover:text-brand-gold transition-colors text-sm"><span {...fieldAttrs('nav.0.label')}>{navLabel(0, 'Destinations')}</span></a></li>
-          <li><a href="/packages" class="text-white/50 hover:text-brand-gold transition-colors text-sm"><span {...fieldAttrs('nav.1.label')}>{navLabel(1, 'Packages')}</span></a></li>
-          <li><a href="/about" class="text-white/50 hover:text-brand-gold transition-colors text-sm"><span {...fieldAttrs('nav.2.label')}>{navLabel(2, 'About')}</span></a></li>
-          <li><a href="/contact" class="text-white/50 hover:text-brand-gold transition-colors text-sm"><span {...fieldAttrs('nav.3.label')}>{navLabel(3, 'Contact')}</span></a></li>
-        </ul>
-      </div>
+      {navColumns.map((column, i) => (
+        <div>
+          {column.title && (
+            <h4 class="font-serif text-lg text-white mb-4">
+              <span {...fieldAttrs(`frame.footer.navColumns.${i}.title`)}>{column.title}</span>
+            </h4>
+          )}
+          {column.links.length > 0 ? (
+            <ul class="space-y-2.5">
+              {column.links.map((link, j) => (
+                <li>
+                  <a href={link.href} class="text-white/50 hover:text-brand-gold transition-colors text-sm">
+                    <span {...fieldAttrs(`frame.footer.navColumns.${i}.links.${j}.label`)}>{link.label}</span>
+                  </a>
+                </li>
+              ))}
+            </ul>
+          ) : (
+            <ul class="space-y-2.5 text-sm text-white/50">
+              {globals.whatsapp && (
+                <li>
+                  <a href={`https://wa.me/${globals.whatsapp.replace(/\s|\+/g, "")}`}
+                     target="_blank" rel="noopener noreferrer" class="hover:text-brand-gold transition-colors">
+                    {globals.whatsapp}
+                  </a>
+                </li>
+              )}
+              {globals.email && <li><a href={`mailto:${globals.email}`} class="hover:text-brand-gold transition-colors break-all">{globals.email}</a></li>}
+              {globals.wechat && <li>{globals.wechat}</li>}
+              {globals.registeredIn && <li>{globals.registeredIn}</li>}
+            </ul>
+          )}
+        </div>
+      ))}
 
-      <!-- Destinations -->
-      <div>
-        <h4 class="font-serif text-lg text-white mb-4"><span {...fieldAttrs('frame.footer.navColumns.1.title')}>{frameText('footer.navColumns.1.title', 'Destinations')}</span></h4>
-        <ul class="space-y-2.5">
-          {destList.map((d) => (
-            <li>
-              <a href={`/destinations/${d.slug}`} class="text-white/50 hover:text-brand-gold transition-colors text-sm">
-                {d.name}
-              </a>
-            </li>
-          ))}
-        </ul>
-      </div>
-
-      <!-- Contact -->
-      <div>
-        <h4 class="font-serif text-lg text-white mb-4">Contact</h4>
-        <ul class="space-y-2.5 text-sm text-white/50">
-          {company?.whatsapp && (
-            <li class="flex items-start gap-2">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="shrink-0 mt-0.5" aria-hidden="true"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6 19.79 19.79 0 01-3.07-8.67A2 2 0 014.11 2h3a2 2 0 012 1.72c.127.96.362 1.903.7 2.81a2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.338 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>
-              <a href={`https://wa.me/${company.whatsapp.replace(/\s|\+/g, "")}`}
-                 target="_blank" rel="noopener noreferrer"
-                 class="hover:text-brand-gold transition-colors">
-                {company.whatsapp}
-              </a>
-            </li>
-          )}
-          {company?.email && (
-            <li class="flex items-start gap-2">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="shrink-0 mt-0.5" aria-hidden="true"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
-              <a href={`mailto:${company.email}`}
-                 class="hover:text-brand-gold transition-colors break-all">
-                {company.email}
-              </a>
-            </li>
-          )}
-          {company?.wechat && (
-            <li class="flex items-start gap-2">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="shrink-0 mt-0.5" aria-hidden="true"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/><line x1="8" y1="9" x2="16" y2="9"/><line x1="8" y1="13" x2="14" y2="13"/></svg>
-              <span>WeChat: {company.wechat}</span>
-            </li>
-          )}
-          <li class="flex items-start gap-2">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="shrink-0 mt-0.5" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 014 10 15.3 15.3 0 01-4 10 15.3 15.3 0 01-4-10 15.3 15.3 0 014-10z"/></svg>
-            <span>{company?.registeredIn || "Arusha, Tanzania"}</span>
-          </li>
-        </ul>
-      </div>
     </div>
 
     <!-- Bottom Bar -->
     <div class="border-t border-white/10 pt-6 flex flex-col sm:flex-row justify-between items-center gap-3">
-      <p class="text-white/30 text-xs"><span {...fieldAttrs('frame.copyright.text')}>{copyright}</span></p>
+      <p class="text-white/30 text-xs"><span {...fieldAttrs('frame.copyright.text')}>{copyrightText}</span></p>
       <p class="text-white/30 text-xs">
-        <a href={company?.socialMedia?.facebook || "#"} class="hover:text-brand-gold transition-colors"><span {...fieldAttrs('frame.footer.socialMedia.0.label')}>{frameText('footer.socialMedia.0.label', 'Facebook')}</span></a>
-        <span class="mx-2">·</span>
-        <a href={company?.socialMedia?.instagram || "#"} class="hover:text-brand-gold transition-colors"><span {...fieldAttrs('frame.footer.socialMedia.1.label')}>{frameText('footer.socialMedia.1.label', 'Instagram')}</span></a>
-        <span class="mx-2">·</span>
-        <a href={company?.socialMedia?.youtube || "#"} class="hover:text-brand-gold transition-colors"><span {...fieldAttrs('frame.footer.socialMedia.2.label')}>{frameText('footer.socialMedia.2.label', 'YouTube')}</span></a>
+        {socialMedia.map((link, i) => (
+          <span>
+            {i > 0 && <span class="mx-2">·</span>}
+            <a href={link.href}
+               target={link.external ? '_blank' : undefined}
+               rel={link.external ? 'noopener noreferrer' : undefined}
+               class="hover:text-brand-gold transition-colors">
+              <span {...fieldAttrs(`frame.footer.socialMedia.${i}.label`)}>{link.label}</span>
+            </a>
+          </span>
+        ))}
       </p>
     </div>
   </div>

@@ -1,30 +1,16 @@
 ---
-import type { HeroSection } from '@safari-systems-studio/template-engine';
-import { getCompany } from "../../data/site.ts";
-import { fieldAttrs } from "../../data/bridge.ts";
+import type { SectionProps } from "../../data/site.ts";
+import { sectionFieldAttrs } from "../../data/bridge.ts";
 import ButtonGroup from "../shared/ButtonGroup.astro";
 
-interface Props {
-  section?: HeroSection;
-  fieldPrefix?: string;
-  eyebrow?: string;
-  title?: string;
-  body?: string;
-  dataFields?: Record<string, string>;
-}
-
-const { fieldPrefix = '', eyebrow, title, body, dataFields, section } = Astro.props as Props;
-const f = (prop: string) => fieldAttrs(dataFields?.[prop] ?? `${fieldPrefix}.${prop}`);
-const company = getCompany();
-const brandName = eyebrow ?? section?.eyebrow ?? company?.brandName ?? "Balbina Safari";
-const tagline = title ?? section?.title ?? company?.tagline ?? "The Safari of Your Dreams";
-const bodyText = body ?? section?.body ?? "From the endless Serengeti plains to the ancient Ngorongoro Crater. Private guides, hand-picked lodges, and packages designed around you — by a Tanzanian team that knows the bush like home.";
-const poster = section?.poster ?? "/images/photos/hero.jpg";
-const video = section?.video ?? "/images/photos/hero.mp4";
-const links = section?.links?.length ? section.links : [
-  { label: "Explore Packages", href: "/packages" },
-  { label: "Plan Your Safari", href: "/contact" },
-];
+const { pageId, section } = Astro.props as SectionProps;
+const eyebrow = section.eyebrow ?? '';
+const title = section.title ?? '';
+const body = section.body ?? '';
+const poster = 'poster' in section ? section.poster ?? '' : '';
+const video = 'video' in section ? section.video ?? '' : '';
+const links = section.links ?? [];
+const rating = 'rating' in section ? section.rating : undefined;
 ---
 
 <section class="bg-brand-bg">
@@ -46,28 +32,23 @@ const links = section?.links?.length ? section.links : [
 
       <!-- Right: Text -->
       <div class="max-w-xl">
-        <p class="text-brand-gold text-sm tracking-widest uppercase mb-3" {...f('eyebrow')}>
-          {brandName}
-        </p>
-        <h1 class="font-serif text-4xl lg:text-5xl xl:text-6xl text-brand-dark leading-tight mb-6" {...f('title')}>
-          {tagline}
+        {eyebrow && <p class="text-brand-gold text-sm tracking-widest uppercase mb-3" {...sectionFieldAttrs(pageId, section, 'eyebrow')}>{eyebrow}</p>}
+        <h1 class="font-serif text-4xl lg:text-5xl xl:text-6xl text-brand-dark leading-tight mb-6" {...sectionFieldAttrs(pageId, section, 'title')}>
+          {title}
         </h1>
-        <p class="text-brand-gray/80 text-lg leading-relaxed mb-8" {...f('body')}>
-          {bodyText}
-        </p>
+        {body && <p class="text-brand-gray/80 text-lg leading-relaxed mb-8" {...sectionFieldAttrs(pageId, section, 'body')}>{body}</p>}
         <ButtonGroup links={links} size="lg" align="start" />
       </div>
     </div>
 
-    <!-- Rating bar at bottom -->
-    <div class="mt-12 pt-8 border-t border-brand-lightGray flex flex-col items-center gap-2">
-      <div class="flex items-center gap-2">
-        <span class="text-brand-gold text-sm">&#9733;&#9733;&#9733;&#9733;&#9733;</span>
-        <span class="text-brand-dark/70 text-xs">4.9 / 5</span>
+    {rating && (
+      <div class="mt-12 pt-8 border-t border-brand-lightGray flex flex-col items-center gap-2">
+        <div class="flex items-center gap-2">
+          {rating.stars && <span class="text-brand-gold text-sm">{'★'.repeat(rating.stars)}</span>}
+          <span class="text-brand-dark/70 text-xs">{rating.value}</span>
+        </div>
+        <div class="text-brand-dark/50 text-xs">{rating.label}</div>
       </div>
-      <div class="text-brand-dark/50 text-xs">
-        Trusted by travellers worldwide
-      </div>
-    </div>
+    )}
   </div>
 </section>

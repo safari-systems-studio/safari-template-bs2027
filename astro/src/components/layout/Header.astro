@@ -1,17 +1,13 @@
 ---
-import { getCompany, frameValue, navLabel } from "../../data/site.ts";
+import { siteData } from "../../data/site.ts";
 import { fieldAttrs } from "../../data/bridge.ts";
 import Button from "../shared/Button.astro";
 
-const company = getCompany();
-const brandName = company?.brandName || "Balbina Safari";
-const ctaLabel = frameValue('headerCta', 'Plan My Safari');
-const nav = [
-  { href: '/destinations', label: navLabel(0, 'Destinations') },
-  { href: '/packages', label: navLabel(1, 'Packages') },
-  { href: '/about', label: navLabel(2, 'About') },
-  { href: '/contact', label: navLabel(3, 'Contact') },
-];
+const globals = siteData.globals;
+const header = siteData.chrome.header;
+const brandName = globals.brandName;
+const nav = header.nav;
+const cta = header.cta;
 ---
 
 <header class="bg-brand-dark">
@@ -30,14 +26,16 @@ const nav = [
           <span {...fieldAttrs(`nav.${i}.label`)}>{item.label}</span>
         </a>
       ))}
-      <Button href="/contact" variant="gold" size="sm"><span {...fieldAttrs('frame.header.cta.label')}>{ctaLabel}</span></Button>
+      {cta && (
+        <Button href={cta.href} variant="gold" size="sm"><span {...fieldAttrs('frame.header.cta.label')}>{cta.label}</span></Button>
+      )}
     </nav>
 
     <!-- Mobile Hamburger -->
     <button
       id="mobile-toggle"
       class="lg:hidden flex flex-col gap-1.5 p-2"
-      aria-label="Toggle menu"
+      aria-label={header.menuLabel}
     >
       <span class="block w-6 h-0.5 bg-white transition-transform duration-300"></span>
       <span class="block w-6 h-0.5 bg-white transition-opacity duration-300"></span>
@@ -56,7 +54,9 @@ const nav = [
           <span {...fieldAttrs(`nav.${i}.label`)}>{item.label}</span>
         </a>
       ))}
-      <Button href="/contact" variant="gold" size="md" class="mt-2"><span {...fieldAttrs('frame.header.cta.label')}>{ctaLabel}</span></Button>
+      {cta && (
+        <Button href={cta.href} variant="gold" size="md" class="mt-2"><span {...fieldAttrs('frame.header.cta.label')}>{cta.label}</span></Button>
+      )}
     </nav>
   </div>
 </header>

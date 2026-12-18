@@ -2,17 +2,13 @@
 import Layout from "../components/layout/Layout.astro";
 import RichText from "../components/sections/RichText.astro";
 import CTASection from "../components/sections/CTASection.astro";
-import { sectionFieldId } from "../data/site.ts";
-import { getFieldAttrs } from "../data/bridge.ts";
+import { getSection } from "../data/site.ts";
 
-const field = (id: string) => getFieldAttrs(id);
+const richTextSection = getSection('not-found', 'richText');
+const ctaSection = getSection('not-found', 'cta');
 ---
 
 <Layout title="Page not found — Balbina Safari">
-  <RichText
-    fieldPrefix={sectionFieldId('not-found', 'richText')}
-    title="Page not found"
-    body="The page you are looking for has moved or does not exist. Try one of our safari packages, or get in touch and we will point you in the right direction."
-  />
-  <div {...field(sectionFieldId('not-found', 'cta'))}><CTASection /></div>
+  <RichText pageId="not-found" section={richTextSection} />
+  <CTASection pageId="not-found" section={ctaSection} />
 </Layout>

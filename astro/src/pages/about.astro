@@ -6,10 +6,11 @@ import ValueProps from "../components/sections/ValueProps.astro";
 import AboutTestimonial from "../components/sections/AboutTestimonial.astro";
 import CTASection from "../components/sections/CTASection.astro";
 import { getFieldAttrs } from "../data/bridge.ts";
-import { getSection, sectionFieldId, sectionRawId, sectionText } from "../data/site.ts";
+import { getSection, sectionText } from "../data/site.ts";
 
 const field = (id: string) => getFieldAttrs(id);
 const heroSection = getSection('about', 'hero');
+const richTextSection = getSection('about', 'richText');
 const valuePropsSection = getSection('about', 'valueProps');
 const statsSection = getSection('about', 'testimonialStats');
 const ctaSection = getSection('about', 'cta');
@@ -18,17 +19,17 @@ const ctaSection = getSection('about', 'cta');
 <Layout title="About — Balbina Safari">
   <Hero
     section={heroSection}
-    fieldPrefix={sectionFieldId('about', 'hero')}
-    eyebrow={sectionText(sectionRawId('about', 'hero'), 'eyebrow', 'Balbina Safari')}
-    title={sectionText(sectionRawId('about', 'hero'), 'title', 'About Balbina Safari')}
-    body={sectionText(sectionRawId('about', 'hero'), 'body', 'Balbina Safari is a Tanzanian-owned tour operator based in Arusha.')}
+    fieldPrefix={`about.${heroSection.id}`}
+    eyebrow={sectionText(heroSection.id, 'eyebrow', 'Balbina Safari')}
+    title={sectionText(heroSection.id, 'title', 'About Balbina Safari')}
+    body={sectionText(heroSection.id, 'body', 'Balbina Safari is a Tanzanian-owned tour operator based in Arusha.')}
   />
   <RichText
-    fieldPrefix={sectionFieldId('about', 'richText')}
-    title={sectionText(sectionRawId('about', 'richText'), 'title', 'Who We Are')}
-    body={sectionText(sectionRawId('about', 'richText'), 'body', 'As a local ground operator, we handle every detail with deep regional knowledge and genuine warmth.')}
+    fieldPrefix={`about.${richTextSection.id}`}
+    title={sectionText(richTextSection.id, 'title', 'Who We Are')}
+    body={sectionText(richTextSection.id, 'body', 'As a local ground operator, we handle every detail with deep regional knowledge and genuine warmth.')}
   />
-  <ValueProps section={valuePropsSection} sectionId={sectionRawId('about', 'valueProps')} fieldPrefix={sectionFieldId('about', 'valueProps')} />
-  <AboutTestimonial section={statsSection} sectionId={sectionRawId('about', 'testimonialStats')} fieldPrefix={sectionFieldId('about', 'testimonialStats')} />
-  <CTASection section={ctaSection} sectionId={sectionRawId('about', 'cta')} fieldPrefix={sectionFieldId('about', 'cta')} />
+  <ValueProps section={valuePropsSection} sectionId={valuePropsSection.id} fieldPrefix={`about.${valuePropsSection.id}`} />
+  <AboutTestimonial section={statsSection} sectionId={statsSection.id} fieldPrefix={`about.${statsSection.id}`} />
+  <CTASection section={ctaSection} sectionId={ctaSection.id} fieldPrefix={`about.${ctaSection.id}`} />
 </Layout>

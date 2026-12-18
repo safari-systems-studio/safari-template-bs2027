@@ -1,9 +1,16 @@
 ---
+import type { TestimonialStatsSection } from '@safari-systems-studio/template-engine';
 import { sectionText } from "../../data/site.ts";
 import { fieldAttrs } from "../../data/bridge.ts";
 import Button from "../shared/Button.astro";
 
-const { sectionId = '', fieldPrefix = '', section } = Astro.props as any;
+interface Props {
+  section?: TestimonialStatsSection;
+  sectionId?: string;
+  fieldPrefix?: string;
+}
+
+const { sectionId = '', fieldPrefix = '', section } = Astro.props as Props;
 const stats = section?.stats ?? [];
 ---
 
@@ -18,7 +25,7 @@ const stats = section?.stats ?? [];
 
     <!-- Stats -->
     <div class="grid grid-cols-2 md:grid-cols-4 gap-8 max-w-3xl mx-auto mt-10">
-      {stats.map((s: any) => (
+      {stats.map((s) => (
         <div>
           <p class="font-serif text-4xl lg:text-5xl text-brand-gold mb-2">
             {s.value}

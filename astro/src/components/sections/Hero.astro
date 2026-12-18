@@ -1,9 +1,19 @@
 ---
+import type { HeroSection } from '@safari-systems-studio/template-engine';
 import { getCompany } from "../../data/site.ts";
 import { fieldAttrs } from "../../data/bridge.ts";
 import ButtonGroup from "../shared/ButtonGroup.astro";
 
-const { fieldPrefix = '', eyebrow, title, body, dataFields, section } = Astro.props as any;
+interface Props {
+  section?: HeroSection;
+  fieldPrefix?: string;
+  eyebrow?: string;
+  title?: string;
+  body?: string;
+  dataFields?: Record<string, string>;
+}
+
+const { fieldPrefix = '', eyebrow, title, body, dataFields, section } = Astro.props as Props;
 const f = (prop: string) => fieldAttrs(dataFields?.[prop] ?? `${fieldPrefix}.${prop}`);
 const company = getCompany();
 const brandName = eyebrow ?? section?.eyebrow ?? company?.brandName ?? "Balbina Safari";

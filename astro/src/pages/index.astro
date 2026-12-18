@@ -6,7 +6,7 @@ import Destinations from "../components/sections/Destinations.astro";
 import Packages from "../components/sections/Packages.astro";
 import AboutTestimonial from "../components/sections/AboutTestimonial.astro";
 import CTASection from "../components/sections/CTASection.astro";
-import { getDestinations, getPackages, getSection, sectionFieldId, value } from "../data/site.ts";
+import { getDestinations, getPackages, getSection, value } from "../data/site.ts";
 
 const heroSection = getSection('home', 'hero');
 const valuePropsSection = getSection('home', 'valueProps');
@@ -24,10 +24,10 @@ const featuredPackages = getPackages()
 ---
 
 <Layout title={value('title', 'Balbina Safari — The Safari You Have Been Dreaming Of')}>
-  <Hero section={heroSection} fieldPrefix={sectionFieldId('home', 'hero')} />
-  <ValueProps section={valuePropsSection} sectionId={valuePropsSection.id} fieldPrefix={sectionFieldId('home', 'valueProps')} />
-  <Destinations destinations={featuredDestinations} sectionId={destinationSection.id} fieldPrefix={sectionFieldId('home', 'cardGrid', 0)} />
-  <Packages packages={featuredPackages} sectionId={packageSection.id} fieldPrefix={sectionFieldId('home', 'cardGrid', 1)} />
-  <AboutTestimonial section={statsSection} sectionId={statsSection.id} fieldPrefix={sectionFieldId('home', 'testimonialStats')} />
-  <CTASection section={ctaSection} sectionId={ctaSection.id} fieldPrefix={sectionFieldId('home', 'cta')} />
+  <Hero section={heroSection} fieldPrefix={`home.${heroSection.id}`} />
+  <ValueProps section={valuePropsSection} sectionId={valuePropsSection.id} fieldPrefix={`home.${valuePropsSection.id}`} />
+  <Destinations destinations={featuredDestinations} sectionId={destinationSection.id} fieldPrefix={`home.${destinationSection.id}`} />
+  <Packages packages={featuredPackages} sectionId={packageSection.id} fieldPrefix={`home.${packageSection.id}`} />
+  <AboutTestimonial section={statsSection} sectionId={statsSection.id} fieldPrefix={`home.${statsSection.id}`} />
+  <CTASection section={ctaSection} sectionId={ctaSection.id} fieldPrefix={`home.${ctaSection.id}`} />
 </Layout>

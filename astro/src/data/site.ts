@@ -1,5 +1,5 @@
 import siteJson from './site.json';
-import type { SiteData } from '@safari-systems-studio/template-engine';
+import type { Section, SiteData } from '@safari-systems-studio/template-engine';
 
 /** 唯一真源：SiteData。workspace 编辑后经 /__site 写回本文件，Astro HMR 重建。 */
 export const site = siteJson as SiteData;
@@ -49,31 +49,34 @@ export function navLabel(index: number, fallback: string): string {
 }
 
 /** section 文本直接从 SiteData.pages[].sections[] 读（不再有 values.sections 副本） */
-export function sectionText(sectionId: string, prop: string, fallback = ''): string {
+type TextProp = 'eyebrow' | 'title' | 'subtitle' | 'body';
+
+export function sectionText(sectionId: string, prop: TextProp, fallback = ''): string {
   for (const page of site.pages) {
-    const sec = (page.sections as any[]).find((s) => s.id === sectionId);
-    if (sec && sec[prop] !== undefined) return String(sec[prop]);
+    const sec = page.sections.find((s) => s.id === sectionId);
+    const text = sec?.[prop];
+    if (text !== undefined) return text;
   }
   return fallback;
 }
 
-/** 按页面 + 类型 + 出现序号定位 section；同类型多区块必须显式传 occurrence */
-function findSection(pageId: string, sectionType: string, occurrence = 0): any {
-  return site.pages.find((p) => p.id === pageId)
-    ?.sections.filter((s: any) => s.type === sectionType)[occurrence];
+/** 唯一的 section 查找入口；返回具体 Section 类型，同类型多区块显式传 occurrence */
+export function getSection<T extends Section['type']>(
+  pageId: string,
+  type: T,
+  occurrence = 0,
+): Extract<Section, { type: T }> | undefined {
+  const page = site.pages.find((p) => p.id === pageId);
+  return page?.sections.filter(
+    (s): s is Extract<Section, { type: T }> => s.type === type,
+  )[occurrence];
 }
 
-/** 返回原始 section 对象，供组件读取 links/cards/stats 等非文本字段 */
-export function getSection(pageId: string, sectionType: string, occurrence = 0): any {
-  return findSection(pageId, sectionType, occurrence);
+export function sectionFieldId(pageId: string, sectionType: Section['type'], occurrence = 0): string {
+  const sec = getSection(pageId, sectionType, occurrence);
+  return sec ? `${pageId}.${sec.id}` : '';
 }
 
-export function sectionFieldId(pageId: string, sectionType: string, occurrence = 0): string {
-  const sec = findSection(pageId, sectionType, occurrence);
-  return sec?.id ? `${pageId}.${sec.id}` : '';
-}
-
-export function sectionRawId(pageId: string, sectionType: string, occurrence = 0): string {
-  const sec = findSection(pageId, sectionType, occurrence);
-  return String(sec?.id ?? '');
+export function sectionRawId(pageId: string, sectionType: Section['type'], occurrence = 0): string {
+  return getSection(pageId, sectionType, occurrence)?.id ?? '';
 }

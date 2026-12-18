@@ -1,9 +1,16 @@
 ---
+import type { CTASection as CTASectionData } from '@safari-systems-studio/template-engine';
 import ButtonGroup from "../shared/ButtonGroup.astro";
 import { sectionText } from "../../data/site.ts";
 import { fieldAttrs } from "../../data/bridge.ts";
 
-const { sectionId = '', fieldPrefix = '', section } = Astro.props as any;
+interface Props {
+  section?: CTASectionData;
+  sectionId?: string;
+  fieldPrefix?: string;
+}
+
+const { sectionId = '', fieldPrefix = '', section } = Astro.props as Props;
 const backgroundImage = section?.backgroundImage ?? "/images/photos/serengeti-hero.jpg";
 const links = section?.links?.length ? section.links : [
   { label: "Start Planning", href: "/contact" },

@@ -1,14 +1,19 @@
 ---
-import Button from "../shared/Button.astro";
+import ButtonGroup from "../shared/ButtonGroup.astro";
 import { sectionText } from "../../data/site.ts";
 import { fieldAttrs } from "../../data/bridge.ts";
 
-const { sectionId = '', fieldPrefix = '' } = Astro.props as { sectionId?: string; fieldPrefix?: string };
+const { sectionId = '', fieldPrefix = '', section } = Astro.props as any;
+const backgroundImage = section?.backgroundImage ?? "/images/photos/serengeti-hero.jpg";
+const links = section?.links?.length ? section.links : [
+  { label: "Start Planning", href: "/contact" },
+  { label: "Browse Packages", href: "/packages" },
+];
 ---
 
 <section
   class="relative py-20 lg:py-28 bg-cover bg-center lg:bg-fixed"
-  style="background-image: url('/images/photos/serengeti-hero.jpg');"
+  style={`background-image: url('${backgroundImage}');`}
 >
   <div class="absolute inset-0 bg-black/60"></div>
   <div class="section-pad relative z-10 text-center">
@@ -18,14 +23,6 @@ const { sectionId = '', fieldPrefix = '' } = Astro.props as { sectionId?: string
     <p class="text-white/70 text-lg mb-8 max-w-xl mx-auto" {...fieldAttrs(`${fieldPrefix}.body`)}>
       {sectionText(sectionId, 'body', 'Every great safari begins with a conversation.')}
     </p>
-    <div class="flex flex-wrap gap-4 justify-center">
-      <Button href="/contact" variant="primary" size="lg">
-        Start Planning
-      </Button>
-      <Button href="/packages" variant="secondary" size="lg"
-        class="bg-transparent border-white/30 text-white hover:bg-white/10">
-        Browse Packages
-      </Button>
-    </div>
+    <ButtonGroup links={links} size="lg" align="center" tone="light" />
   </div>
 </section>

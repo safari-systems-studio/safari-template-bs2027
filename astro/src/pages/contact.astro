@@ -1,28 +1,20 @@
 ---
 import Layout from "../components/layout/Layout.astro";
-import TopBar from "../components/sections/TopBar.astro";
-import Header from "../components/sections/Header.astro";
 import Hero from "../components/sections/Hero.astro";
 import RichText from "../components/sections/RichText.astro";
-import Footer from "../components/sections/Footer.astro";
 import { sectionFieldId, sectionRawId, sectionText } from "../data/site.ts";
 ---
 
 <Layout title="Contact — Balbina Safari">
-  <TopBar />
-  <Header />
-  <main>
-    <Hero
-      fieldPrefix={sectionFieldId('contact', 'hero')}
-      eyebrow={sectionText(sectionRawId('contact', 'hero'), 'eyebrow', 'Balbina Safari')}
-      title={sectionText(sectionRawId('contact', 'hero'), 'title', 'Plan Your Safari')}
-      body={sectionText(sectionRawId('contact', 'hero'), 'body', 'Call or WhatsApp us at +255 653 486 509.')}
-    />
-    <RichText
-      fieldPrefix={sectionFieldId('contact', 'richText')}
-      title={sectionText(sectionRawId('contact', 'richText'), 'title', 'Contact Details')}
-      body={sectionText(sectionRawId('contact', 'richText'), 'body', '+255 653 486 509\ninfo@balbinasafari.com\nArusha, Tanzania')}
-    />
-  </main>
-  <Footer />
+  <Hero
+    fieldPrefix={sectionFieldId('contact', 'hero')}
+    eyebrow={sectionText(sectionRawId('contact', 'hero'), 'eyebrow', 'Balbina Safari')}
+    title={sectionText(sectionRawId('contact', 'hero'), 'title', 'Plan Your Safari')}
+    body={sectionText(sectionRawId('contact', 'hero'), 'body', 'Call or WhatsApp us at +255 653 486 509.')}
+  />
+  <RichText
+    fieldPrefix={sectionFieldId('contact', 'richText')}
+    title={sectionText(sectionRawId('contact', 'richText'), 'title', 'Contact Details')}
+    body={sectionText(sectionRawId('contact', 'richText'), 'body', '+255 653 486 509\ninfo@balbinasafari.com\nArusha, Tanzania')}
+  />
 </Layout>

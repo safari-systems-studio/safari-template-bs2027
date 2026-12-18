@@ -1,10 +1,10 @@
 ---
-import { getCompany, sectionText } from "../../data/site.ts";
+import { sectionText } from "../../data/site.ts";
 import { fieldAttrs } from "../../data/bridge.ts";
 import Button from "../shared/Button.astro";
 
-const company = getCompany();
-const { sectionId = '', fieldPrefix = '' } = Astro.props as { sectionId?: string; fieldPrefix?: string };
+const { sectionId = '', fieldPrefix = '', section } = Astro.props as any;
+const stats = section?.stats ?? [];
 ---
 
 <section class="py-16 lg:py-24 bg-white">
@@ -18,7 +18,7 @@ const { sectionId = '', fieldPrefix = '' } = Astro.props as { sectionId?: string
 
     <!-- Stats -->
     <div class="grid grid-cols-2 md:grid-cols-4 gap-8 max-w-3xl mx-auto mt-10">
-      {company?.stats && company.stats.map((s: any) => (
+      {stats.map((s: any) => (
         <div>
           <p class="font-serif text-4xl lg:text-5xl text-brand-gold mb-2">
             {s.value}

@@ -1,7 +1,7 @@
 ---
-import SectionHeader from "./SectionHeader.astro";
-import Button from "../shared/Button.astro";
+import SectionHeader from "../shared/SectionHeader.astro";
 import { sectionText } from "../../data/site.ts";
+import { fieldAttrs } from "../../data/bridge.ts";
 
 interface Destination {
   data: {
@@ -25,8 +25,10 @@ const { destinations = [], sectionId = '', fieldPrefix = '' } = Astro.props as {
       label={sectionText(sectionId, 'eyebrow', 'Where We Go')}
       title={sectionText(sectionId, 'title', 'Our Destinations')}
       description={sectionText(sectionId, 'subtitle', "Four iconic parks on Tanzania's legendary Northern Circuit")}
-      fieldPrefix={fieldPrefix}
-      href="/destinations"
+      eyebrowAttrs={fieldAttrs(`${fieldPrefix}.eyebrow`)}
+      titleAttrs={fieldAttrs(`${fieldPrefix}.title`)}
+      descriptionAttrs={fieldAttrs(`${fieldPrefix}.subtitle`)}
+      linkHref="/destinations"
       linkLabel="View All Destinations"
     />
 
@@ -34,13 +36,13 @@ const { destinations = [], sectionId = '', fieldPrefix = '' } = Astro.props as {
       {destinations.map((dest) => (
         <a
           href={`/destinations/${dest.data.slug}`}
-          class="group block bg-white rounded-sm overflow-hidden shadow-sm hover:shadow-lg transition-all duration-300"
+          class="group block bg-white rounded-card overflow-hidden shadow-card hover:shadow-card-hover transition-all duration-card"
         >
-          <div class="relative overflow-hidden aspect-[3/4]">
+          <div class="relative overflow-hidden aspect-[4/3]">
             <img
               src={dest.data.cardImage}
               alt={dest.data.imageAlt}
-              class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
+              class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-card"
             />
             <div class="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent"></div>
             <div class="absolute bottom-0 left-0 right-0 p-4">

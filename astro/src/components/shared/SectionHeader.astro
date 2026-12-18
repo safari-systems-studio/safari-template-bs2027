@@ -1,13 +1,13 @@
 ---
-import { fieldAttrs } from "../../data/bridge.ts";
-// SectionHeader.astro — 通用板块标题
-// 装饰线 + 标签 + 装饰线 + h2 + 可选描述 + 可选「All →」链接
+// Shared presentational section heading.
+// Field bindings are injected by callers so this component stays SiteData-agnostic.
 interface Props {
   label: string;
-  title: string;         // 支持 HTML（如 <br>）
+  title: string;         // supports HTML (e.g. <br>)
   description?: string;
-  fieldPrefix?: string;
-  variant?: 'default' | 'dark';
+  eyebrowAttrs?: Record<string, string>;
+  titleAttrs?: Record<string, string>;
+  descriptionAttrs?: Record<string, string>;
   linkHref?: string;
   linkLabel?: string;
 }
@@ -16,27 +16,25 @@ const {
   label,
   title,
   description,
-  fieldPrefix = '',
-  variant = 'default',
+  eyebrowAttrs = {},
+  titleAttrs = {},
+  descriptionAttrs = {},
   linkHref,
   linkLabel,
 } = Astro.props;
-
-const h2Color = variant === 'dark' ? 'text-white' : 'text-brand-dark';
-const descColor = variant === 'dark' ? 'text-white/50' : 'text-brand-gray';
 ---
 
 <div class="text-center">
   <div class="flex items-center justify-center gap-3 mb-3">
     <span class="block w-8 h-0.5 bg-brand-gold" aria-hidden="true"></span>
-    <span class="text-base tracking-[0.25em] uppercase text-brand-gold font-bold" {...fieldAttrs(`${fieldPrefix}.eyebrow`)}>{label}</span>
+    <span class="text-base tracking-[0.25em] uppercase text-brand-gold font-bold" {...eyebrowAttrs}>{label}</span>
     <span class="block w-8 h-0.5 bg-brand-gold" aria-hidden="true"></span>
   </div>
-  <h2 class={`font-serif text-3xl md:text-4xl xl:text-5xl ${h2Color} mt-2`}>
-    <span {...fieldAttrs(`${fieldPrefix}.title`)}><Fragment set:html={title} /></span>
+  <h2 class="font-serif text-3xl md:text-4xl xl:text-5xl text-brand-dark mt-2">
+    <span {...titleAttrs}><Fragment set:html={title} /></span>
   </h2>
   {description && (
-    <p class={`${descColor} mt-4 max-w-xl mx-auto text-base leading-relaxed`} {...fieldAttrs(`${fieldPrefix}.subtitle`)}>
+    <p class="text-brand-gray mt-4 max-w-xl mx-auto text-base leading-relaxed" {...descriptionAttrs}>
       {description}
     </p>
   )}

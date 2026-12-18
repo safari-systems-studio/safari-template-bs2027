@@ -1,5 +1,8 @@
 ---
 import { getCompany } from "../../data/site.ts";
+import TopBar from "./TopBar.astro";
+import Header from "./Header.astro";
+import Footer from "./Footer.astro";
 import EditorBridge from "../shared/EditorBridge.astro";
 import "../../styles/global.css";
 
@@ -68,7 +71,12 @@ const absoluteUrl = new URL(url, siteUrl).href;
     <!-- 字体通过 @fontsource 自托管 (global.css),不再请求 Google Fonts -->
   </head>
   <body class="font-sans text-brand-dark bg-white antialiased">
-    <slot />
+    <TopBar />
+    <Header />
+    <main>
+      <slot />
+    </main>
+    <Footer />
     <EditorBridge />
   </body>
 </html>

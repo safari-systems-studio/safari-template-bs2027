@@ -1,7 +1,7 @@
 ---
-import SectionHeader from "./SectionHeader.astro";
-import Button from "../shared/Button.astro";
+import SectionHeader from "../shared/SectionHeader.astro";
 import { sectionText } from "../../data/site.ts";
+import { fieldAttrs } from "../../data/bridge.ts";
 
 interface Package {
   data: {
@@ -28,8 +28,10 @@ const { packages = [], sectionId = '', fieldPrefix = '' } = Astro.props as {
       label={sectionText(sectionId, 'eyebrow', 'Our Packages')}
       title={sectionText(sectionId, 'title', 'Safari Itineraries')}
       description={sectionText(sectionId, 'subtitle', 'Each itinerary is a starting point')}
-      fieldPrefix={fieldPrefix}
-      href="/packages"
+      eyebrowAttrs={fieldAttrs(`${fieldPrefix}.eyebrow`)}
+      titleAttrs={fieldAttrs(`${fieldPrefix}.title`)}
+      descriptionAttrs={fieldAttrs(`${fieldPrefix}.subtitle`)}
+      linkHref="/packages"
       linkLabel="View All Packages"
     />
 
@@ -37,21 +39,21 @@ const { packages = [], sectionId = '', fieldPrefix = '' } = Astro.props as {
       {packages.map((j) => (
         <a
           href={`/packages/${j.data.slug}`}
-          class="group block bg-white rounded-sm overflow-hidden shadow-sm hover:shadow-lg transition-all duration-300"
+          class="group block bg-white rounded-card overflow-hidden shadow-card hover:shadow-card-hover transition-all duration-card"
         >
           <div class="relative overflow-hidden aspect-[4/3]">
             <img
               src={j.data.cardImage}
               alt={j.data.imageAlt}
-              class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
+              class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-card"
             />
             <div class="absolute top-3 left-3">
-              <span class="bg-brand-gold text-white text-xs font-semibold px-2.5 py-1 rounded-sm">
+              <span class="bg-brand-gold text-white text-xs font-semibold px-2.5 py-1 rounded-card">
                 {j.data.duration}
               </span>
             </div>
             <div class="absolute bottom-3 right-3">
-              <span class="bg-black/60 text-white text-xs px-2.5 py-1 rounded-sm">
+              <span class="bg-black/60 text-white text-xs px-2.5 py-1 rounded-card">
                 {j.data.price}
               </span>
             </div>

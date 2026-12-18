@@ -1,11 +1,8 @@
 ---
 import Layout from "../components/layout/Layout.astro";
-import TopBar from "../components/sections/TopBar.astro";
-import Header from "../components/sections/Header.astro";
 import Hero from "../components/sections/Hero.astro";
 import Destinations from "../components/sections/Destinations.astro";
 import CTASection from "../components/sections/CTASection.astro";
-import Footer from "../components/sections/Footer.astro";
 import { getDestinations, sectionFieldId } from "../data/site.ts";
 import { getFieldAttrs } from "../data/bridge.ts";
 
@@ -13,19 +10,14 @@ const field = (id: string) => getFieldAttrs(id);
 ---
 
 <Layout title="Destinations — Balbina Safari">
-  <TopBar />
-  <Header />
-  <main>
-    <Hero
-      fieldPrefix={sectionFieldId('destinations-index', 'hero')}
-      eyebrow="Where We Go"
-      title="Destinations"
-      body="Tanzania's Northern Circuit — iconic parks, extraordinary wildlife, and packages shaped around you."
-    />
-    <div {...field(sectionFieldId('destinations-index', 'cardGrid'))}>
-      <Destinations destinations={getDestinations()} />
-    </div>
-    <div {...field(sectionFieldId('destinations-index', 'cta'))}><CTASection /></div>
-  </main>
-  <Footer />
+  <Hero
+    fieldPrefix={sectionFieldId('destinations-index', 'hero')}
+    eyebrow="Where We Go"
+    title="Destinations"
+    body="Tanzania's Northern Circuit — iconic parks, extraordinary wildlife, and packages shaped around you."
+  />
+  <div {...field(sectionFieldId('destinations-index', 'cardGrid'))}>
+    <Destinations destinations={getDestinations()} />
+  </div>
+  <div {...field(sectionFieldId('destinations-index', 'cta'))}><CTASection /></div>
 </Layout>

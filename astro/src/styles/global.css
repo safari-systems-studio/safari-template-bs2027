@@ -22,14 +22,11 @@
   }
 
   body {
-    font-family: Lato, system-ui, sans-serif;
-    color: #1A2F22;
-    background: #fff;
+    @apply font-sans text-brand-dark bg-white;
   }
 
   ::selection {
-    background: rgba(193, 155, 108, 0.3);
-    color: #1A2F22;
+    @apply bg-brand-gold/30 text-brand-dark;
   }
 }
 

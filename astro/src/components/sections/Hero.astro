@@ -1,30 +1,36 @@
 ---
 import { getCompany } from "../../data/site.ts";
 import { fieldAttrs } from "../../data/bridge.ts";
-import Button from "../shared/Button.astro";
+import ButtonGroup from "../shared/ButtonGroup.astro";
 
-const { fieldPrefix = '', eyebrow, title, body, dataFields } = Astro.props;
+const { fieldPrefix = '', eyebrow, title, body, dataFields, section } = Astro.props as any;
 const f = (prop: string) => fieldAttrs(dataFields?.[prop] ?? `${fieldPrefix}.${prop}`);
 const company = getCompany();
-const brandName = eyebrow ?? company?.brandName ?? "Balbina Safari";
-const tagline = title ?? company?.tagline ?? "The Safari of Your Dreams";
-const bodyText = body ?? "From the endless Serengeti plains to the ancient Ngorongoro Crater. Private guides, hand-picked lodges, and packages designed around you — by a Tanzanian team that knows the bush like home.";
+const brandName = eyebrow ?? section?.eyebrow ?? company?.brandName ?? "Balbina Safari";
+const tagline = title ?? section?.title ?? company?.tagline ?? "The Safari of Your Dreams";
+const bodyText = body ?? section?.body ?? "From the endless Serengeti plains to the ancient Ngorongoro Crater. Private guides, hand-picked lodges, and packages designed around you — by a Tanzanian team that knows the bush like home.";
+const poster = section?.poster ?? "/images/photos/hero.jpg";
+const video = section?.video ?? "/images/photos/hero.mp4";
+const links = section?.links?.length ? section.links : [
+  { label: "Explore Packages", href: "/packages" },
+  { label: "Plan Your Safari", href: "/contact" },
+];
 ---
 
 <section class="bg-brand-bg">
   <div class="section-pad py-20 lg:py-28">
     <div class="grid lg:grid-cols-[5fr_4fr] gap-12 items-center">
       <!-- Left: Video -->
-      <div class="overflow-hidden rounded-sm">
+      <div class="overflow-hidden rounded-card">
         <video
-          src="/images/photos/hero.mp4"
-          poster="/images/photos/hero.jpg"
+          src={video}
+          poster={poster}
           autoplay
           loop
           muted
           playsinline
           preload="metadata"
-          class="w-full h-auto hover:scale-105 transition-transform duration-700"
+          class="w-full h-auto hover:scale-105 transition-transform duration-card"
         ></video>
       </div>
 
@@ -39,14 +45,7 @@ const bodyText = body ?? "From the endless Serengeti plains to the ancient Ngoro
         <p class="text-brand-gray/80 text-lg leading-relaxed mb-8" {...f('body')}>
           {bodyText}
         </p>
-        <div class="flex flex-wrap gap-4">
-          <span {...f('cta1Label')}><Button href="/packages" variant="primary" size="lg">
-            Explore Packages
-          </Button></span>
-          <span {...f('cta2Label')}><Button href="/contact" variant="secondary" size="lg">
-            Plan Your Safari
-          </Button></span>
-        </div>
+        <ButtonGroup links={links} size="lg" align="start" />
       </div>
     </div>
 

@@ -1,0 +1,42 @@
+---
+import Button from "./Button.astro";
+
+interface Props {
+  links: { label: string; href?: string }[];
+  size?: "sm" | "md" | "lg";
+  align?: "start" | "center" | "end";
+  tone?: "default" | "light";
+  class?: string;
+}
+
+const {
+  links = [],
+  size = "lg",
+  align = "start",
+  tone = "default",
+  class: extraClass = "",
+} = Astro.props as Props;
+
+const alignClass = {
+  start: "justify-start",
+  center: "justify-center",
+  end: "justify-end",
+}[align];
+
+const secondaryClass = tone === "light"
+  ? "bg-transparent border-white/30 text-white hover:bg-white/10"
+  : "";
+---
+
+<div class:list={["flex flex-wrap gap-4", alignClass, extraClass]}>
+  {links.map((link, i) => (
+    <Button
+      href={link.href}
+      variant={i === 0 ? "primary" : "secondary"}
+      size={size}
+      class={i > 0 ? secondaryClass : ""}
+    >
+      {link.label}
+    </Button>
+  ))}
+</div>

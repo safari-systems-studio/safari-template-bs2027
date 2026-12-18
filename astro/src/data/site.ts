@@ -57,18 +57,23 @@ export function sectionText(sectionId: string, prop: string, fallback = ''): str
   return fallback;
 }
 
-/** 按页面+类型定位 section 的稳定 id */
-function findSection(pageId: string, sectionType: string): any {
+/** 按页面 + 类型 + 出现序号定位 section；同类型多区块必须显式传 occurrence */
+function findSection(pageId: string, sectionType: string, occurrence = 0): any {
   return site.pages.find((p) => p.id === pageId)
-    ?.sections.find((s: any) => s.type === sectionType);
+    ?.sections.filter((s: any) => s.type === sectionType)[occurrence];
 }
 
-export function sectionFieldId(pageId: string, sectionType: string): string {
-  const sec = findSection(pageId, sectionType);
+/** 返回原始 section 对象，供组件读取 links/cards/stats 等非文本字段 */
+export function getSection(pageId: string, sectionType: string, occurrence = 0): any {
+  return findSection(pageId, sectionType, occurrence);
+}
+
+export function sectionFieldId(pageId: string, sectionType: string, occurrence = 0): string {
+  const sec = findSection(pageId, sectionType, occurrence);
   return sec?.id ? `${pageId}.${sec.id}` : '';
 }
 
-export function sectionRawId(pageId: string, sectionType: string): string {
-  const sec = findSection(pageId, sectionType);
+export function sectionRawId(pageId: string, sectionType: string, occurrence = 0): string {
+  const sec = findSection(pageId, sectionType, occurrence);
   return String(sec?.id ?? '');
 }

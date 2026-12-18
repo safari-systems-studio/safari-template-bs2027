@@ -1,9 +1,6 @@
 ---
 import Layout from "../../components/layout/Layout.astro";
-import TopBar from "../../components/sections/TopBar.astro";
-import Header from "../../components/sections/Header.astro";
 import Detail from "../../components/sections/Detail.astro";
-import Footer from "../../components/sections/Footer.astro";
 import { getDestinations } from "../../data/site.ts";
 
 export function getStaticPaths() {
@@ -17,24 +14,19 @@ const { item } = Astro.props as { item: Record<string, any> };
 ---
 
 <Layout title={`${item.name} — Balbina Safari`}>
-  <TopBar />
-  <Header />
-  <main>
-    <Detail
-      eyebrow={item.location ?? 'Tanzania'}
-      title={item.name}
-      subtitle={item.tagline ?? ''}
-      body={item.description ?? ''}
-      highlights={item.highlights ?? []}
-      image={item.heroImage || item.cardImage || ''}
-      meta={item.bestSeason ? [{ label: 'Best season', value: item.bestSeason, key: 'bestSeason' }] : []}
-      dataFields={{
-        eyebrow: 'item.destinations.location',
-        title: 'item.destinations.name',
-        subtitle: 'item.destinations.tagline',
-        body: 'item.destinations.description',
-      }}
-    />
-  </main>
-  <Footer />
+  <Detail
+    eyebrow={item.location ?? 'Tanzania'}
+    title={item.name}
+    subtitle={item.tagline ?? ''}
+    body={item.description ?? ''}
+    highlights={item.highlights ?? []}
+    image={item.heroImage || item.cardImage || ''}
+    meta={item.bestSeason ? [{ label: 'Best season', value: item.bestSeason, key: 'bestSeason' }] : []}
+    dataFields={{
+      eyebrow: 'item.destinations.location',
+      title: 'item.destinations.name',
+      subtitle: 'item.destinations.tagline',
+      body: 'item.destinations.description',
+    }}
+  />
 </Layout>

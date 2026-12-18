@@ -37,7 +37,16 @@ describe('template contract (Astro)', () => {
       assert.doesNotMatch(page, /data-field=/, `${route} leaks editor attribute`);
       assert.doesNotMatch(page, /source: 'sf-template'/, `${route} leaks editor bridge`);
     }
-    assert.match(readFileSync(path.join(out, 'index.html'), 'utf8'), /Contract Test Tours/);
+    const home = readFileSync(path.join(out, 'index.html'), 'utf8');
+    assert.match(home, /Contract Test Tours/);
+
+    const homeSections = sampleSite.pages.find((p) => p.id === 'home').sections;
+    const valueBody = homeSections.find((s) => s.type === 'valueProps').cards[0].body;
+    const stats = homeSections.find((s) => s.type === 'testimonialStats').stats;
+    assert.ok(home.includes(valueBody), 'valueProps cards should render from SiteData');
+    assert.ok(home.includes(stats[0].value), 'stats should render from SiteData');
+    assert.ok(home.includes('View All Destinations'), 'destinations section link should render');
+    assert.ok(home.includes('View All Packages'), 'packages section link should render');
 
     // 构建不得污染模板运行数据
     const after = JSON.parse(readFileSync(path.join(root, 'astro/src/data/site.json'), 'utf8'));

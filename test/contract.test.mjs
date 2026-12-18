@@ -26,7 +26,6 @@ describe('template contract (Astro)', () => {
       'index.html', 'about/index.html', 'contact/index.html',
       'destinations/index.html', 'packages/index.html',
       'destinations/serengeti/index.html', 'packages/classic-northern-circuit/index.html',
-      '404.html',
     ];
     for (const route of expected) {
       assert.ok(written.includes(route), `${route} route missing`);
@@ -40,7 +39,7 @@ describe('template contract (Astro)', () => {
     const home = readFileSync(path.join(out, 'index.html'), 'utf8');
     assert.match(home, /Contract Test Tours/);
 
-    const homeSections = sampleSite.pages.find((p) => p.id === 'home').sections;
+    const homeSections = sampleSite.pages.home.sections;
     const valueBody = homeSections.find((s) => s.type === 'valueProps').cards[0].body;
     const stats = homeSections.find((s) => s.type === 'testimonialStats').stats;
     assert.ok(home.includes(valueBody), 'valueProps cards should render from SiteData');

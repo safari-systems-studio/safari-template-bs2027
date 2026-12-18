@@ -1,0 +1,87 @@
+---
+import type { Section } from '@safari-systems-studio/template-engine';
+import Layout from "../components/layout/Layout.astro";
+import Hero from "../components/sections/Hero.astro";
+import RatingStats from "../components/sections/RatingStats.astro";
+import ValueProps from "../components/sections/ValueProps.astro";
+import DestinationGrid from "../components/sections/DestinationGrid.astro";
+import PackageGrid from "../components/sections/PackageGrid.astro";
+import BlogGrid from "../components/sections/BlogGrid.astro";
+import AboutTestimonial from "../components/sections/AboutTestimonial.astro";
+import CTASection from "../components/sections/CTASection.astro";
+import RichText from "../components/sections/RichText.astro";
+import PackageDetail from "../components/sections/PackageDetail.astro";
+import DestinationDetail from "../components/sections/DestinationDetail.astro";
+import BlogDetail from "../components/sections/BlogDetail.astro";
+import type { DetailItem } from "../data/site.ts";
+import { getCollectionItems, getPage, getSectionProps, siteData } from "../data/site.ts";
+
+interface Props {
+  pageId: string;
+  item?: DetailItem;
+}
+
+export function getStaticPaths() {
+  const paths: { params: { page?: string }; props: Props }[] = [];
+  const detailTypes = new Set(['packageDetail', 'destinationDetail', 'blogDetail']);
+
+  for (const [pageId, page] of Object.entries(siteData.pages)) {
+    const detail = page.sections.find((s) => detailTypes.has(s.type));
+    if (detail && 'ref' in detail) {
+      const base = page.path.replace(/^\//, '').split('/')[0];
+      for (const item of getCollectionItems(detail.ref.collectionId)) {
+        paths.push({
+          params: { page: `${base}/${item.slug}` },
+          props: { pageId, item: item.data as DetailItem },
+        });
+      }
+      continue;
+    }
+
+    paths.push({
+      params: { page: page.path === '/' ? undefined : page.path.replace(/^\//, '') },
+      props: { pageId },
+    });
+  }
+
+  return paths;
+}
+
+const sectionComponents = {
+  heroMedia: Hero,
+  heroText: Hero,
+  ratingStats: RatingStats,
+  valueProps: ValueProps,
+  destinationGrid: DestinationGrid,
+  packageGrid: PackageGrid,
+  blogGrid: BlogGrid,
+  testimonialStats: AboutTestimonial,
+  cta: CTASection,
+  richText: RichText,
+  packageDetail: PackageDetail,
+  destinationDetail: DestinationDetail,
+  blogDetail: BlogDetail,
+} satisfies Record<Section['type'], unknown>;
+
+const { pageId, item } = Astro.props as Props;
+const { layoutProps, sections } = getPage(pageId);
+const title = item
+  ? `${item.name ?? item.title} — ${siteData.globals.brandName}`
+  : layoutProps.title;
+
+const occurrences: Record<string, number> = {};
+
+function nextOccurrence(section: Section): number {
+  const occurrence = occurrences[section.type] ?? 0;
+  occurrences[section.type] = occurrence + 1;
+  return occurrence;
+}
+---
+
+<Layout {...layoutProps} title={title}>
+  {sections.map((section) => {
+    const Component = sectionComponents[section.type];
+    if (!Component) return null;
+    return <Component {...getSectionProps(pageId, section.type, nextOccurrence(section), item)} />;
+  })}
+</Layout>

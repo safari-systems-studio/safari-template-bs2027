@@ -1,27 +1,17 @@
 ---
 import type { SectionProps } from "../../data/site.ts";
+import { getDestinations } from "../../data/site.ts";
 import { sectionFieldAttrs } from "../../data/bridge.ts";
 import SectionHeader from "../shared/SectionHeader.astro";
 
-interface Destination {
-  data: {
-    name: string;
-    slug: string;
-    tagline: string;
-    cardImage: string;
-    imageAlt: string;
-    location: string;
-  };
+const { pageId, section } = Astro.props as SectionProps;
+if (section.type !== 'destinationGrid') {
+  throw new Error(`DestinationGrid expects destinationGrid, got ${section.type}`);
 }
 
-const { pageId, section, items = [] } = Astro.props as SectionProps;
-if (section.type !== 'cardGrid') {
-  throw new Error(`Destinations expects cardGrid, got ${section.type}`);
-}
-
-const destinations = items as unknown as Destination[];
+const destinations = getDestinations();
 const { eyebrow, title, subtitle, links, emptyState } = section;
-const link = links?.[0];
+const link = links[0];
 ---
 
 <section class="py-16 lg:py-24 bg-brand-bg">
@@ -60,7 +50,7 @@ const link = links?.[0];
       ))}
     </div>
 
-    {destinations.length === 0 && emptyState && (
+    {destinations.length === 0 && (
       <div class="text-center py-12">
         <p class="text-brand-gray/60">{emptyState}</p>
       </div>

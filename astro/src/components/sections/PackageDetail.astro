@@ -1,0 +1,123 @@
+---
+import type { SectionProps } from "../../data/site.ts";
+import { fieldAttrs } from "../../data/bridge.ts";
+
+const { pageId, section, item } = Astro.props as SectionProps;
+if (section.type !== 'packageDetail') {
+  throw new Error(`PackageDetail expects packageDetail, got ${section.type}`);
+}
+
+const f = (prop: string) => fieldAttrs(`item.packages.${prop}`);
+const {
+  highlightsTitle,
+  itineraryTitle,
+  includesTitle,
+  excludesTitle,
+  accommodationTitle,
+  suitableForTitle,
+  destinationsTitle,
+  durationLabel,
+  priceLabel,
+} = section;
+
+const eyebrow = item?.duration;
+const title = item?.title;
+const subtitle = item?.tagline;
+const body = item?.overview;
+const image = item?.heroImage || item?.cardImage;
+---
+
+<article class="py-12 lg:py-16 bg-white">
+  <div class="section-pad max-w-3xl mx-auto">
+    {eyebrow && <p class="text-brand-gold text-xs tracking-widest uppercase mb-3" {...f('duration')}>{eyebrow}</p>}
+    {title && <h1 class="font-serif text-3xl lg:text-4xl text-brand-dark leading-tight mb-3" {...f('title')}>{title}</h1>}
+    {subtitle && <p class="text-brand-gray/70 text-lg leading-relaxed mb-6" {...f('tagline')}>{subtitle}</p>}
+
+    {(item?.duration || item?.price) && (
+      <dl class="flex flex-wrap gap-x-8 gap-y-3 mb-8 pt-5 border-t border-brand-lightGray text-sm">
+        {item?.duration && (
+          <div>
+            <dt class="text-brand-gray/50 text-xs uppercase tracking-wide">{durationLabel}</dt>
+            <dd class="text-brand-dark mt-0.5" {...f('duration')}>{item.duration}</dd>
+          </div>
+        )}
+        {item?.price && (
+          <div>
+            <dt class="text-brand-gray/50 text-xs uppercase tracking-wide">{priceLabel}</dt>
+            <dd class="text-brand-dark mt-0.5" {...f('price')}>{item.price}</dd>
+          </div>
+        )}
+      </dl>
+    )}
+
+    {image && <img src={image} alt={item?.imageAlt || title} class="w-full rounded-sm max-h-[340px] object-cover object-center mb-8" />}
+
+    {body && <div class="text-brand-gray/80 leading-relaxed whitespace-pre-line" {...f('overview')}>{body}</div>}
+
+    {item?.itinerary && item.itinerary.length > 0 && (
+      <section class="mt-10 pt-8 border-t border-brand-lightGray">
+        <h2 class="font-serif text-xl text-brand-dark mb-4">{itineraryTitle}</h2>
+        <ol class="space-y-4 text-sm text-brand-gray/80">
+          {item.itinerary.map((day) => (
+            <li>
+              <p class="font-semibold text-brand-dark">{day.day}{day.title ? ` · ${day.title}` : ''}</p>
+              {day.description && <p class="mt-1 leading-relaxed">{day.description}</p>}
+            </li>
+          ))}
+        </ol>
+      </section>
+    )}
+
+    {item?.highlights && item.highlights.length > 0 && (
+      <section class="mt-10 pt-8 border-t border-brand-lightGray">
+        <h2 class="font-serif text-xl text-brand-dark mb-4">{highlightsTitle}</h2>
+        <ul class="space-y-2 text-brand-gray/80 text-sm">
+          {item.highlights.map((h) => <li class="flex gap-2"><span class="text-brand-gold">✦</span>{h}</li>)}
+        </ul>
+      </section>
+    )}
+
+    {item?.includes && item.includes.length > 0 && (
+      <section class="mt-10 pt-8 border-t border-brand-lightGray">
+        <h2 class="font-serif text-xl text-brand-dark mb-4">{includesTitle}</h2>
+        <ul class="space-y-2 text-brand-gray/80 text-sm">
+          {item.includes.map((v) => <li class="flex gap-2"><span class="text-brand-gold">✓</span>{v}</li>)}
+        </ul>
+      </section>
+    )}
+
+    {item?.excludes && item.excludes.length > 0 && (
+      <section class="mt-10 pt-8 border-t border-brand-lightGray">
+        <h2 class="font-serif text-xl text-brand-dark mb-4">{excludesTitle}</h2>
+        <ul class="space-y-2 text-brand-gray/80 text-sm">
+          {item.excludes.map((v) => <li class="flex gap-2"><span class="text-brand-gold">—</span>{v}</li>)}
+        </ul>
+      </section>
+    )}
+
+    {item?.accommodation && (
+      <section class="mt-10 pt-8 border-t border-brand-lightGray">
+        <h2 class="font-serif text-xl text-brand-dark mb-4">{accommodationTitle}</h2>
+        <p class="text-brand-gray/80 text-sm leading-relaxed">{item.accommodation}</p>
+      </section>
+    )}
+
+    {item?.suitableFor && item.suitableFor.length > 0 && (
+      <section class="mt-10 pt-8 border-t border-brand-lightGray">
+        <h2 class="font-serif text-xl text-brand-dark mb-4">{suitableForTitle}</h2>
+        <ul class="space-y-2 text-brand-gray/80 text-sm">
+          {item.suitableFor.map((v) => <li>{v}</li>)}
+        </ul>
+      </section>
+    )}
+
+    {item?.destinations && item.destinations.length > 0 && (
+      <section class="mt-10 pt-8 border-t border-brand-lightGray">
+        <h2 class="font-serif text-xl text-brand-dark mb-4">{destinationsTitle}</h2>
+        <ul class="space-y-2 text-brand-gray/80 text-sm">
+          {item.destinations.map((v) => <li>{v}</li>)}
+        </ul>
+      </section>
+    )}
+  </div>
+</article>

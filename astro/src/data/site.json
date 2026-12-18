@@ -192,9 +192,8 @@
       }
     }
   },
-  "pages": [
-    {
-      "id": "home",
+  "pages": {
+    "home": {
       "path": "/",
       "title": "Balbina Safari — The Safari of Your Dreams",
       "description": "Balbina Safari is a Tanzanian-owned tour operator based in Arusha, the safari capital of East Africa. Founded in 2019, we specialise in tailor-made, mid-to-luxury safari experiences across Tanzania's Northern Circuit and beyond. As a local ground operator, we handle every detail — from airport pickup to the last sundowner — with deep regional knowledge, trusted guides, and genuine warmth. Whether you are planning your first safari, a family adventure, a romantic honeymoon, or a photographic expedition, we design each package around you.",
@@ -256,16 +255,10 @@
           "id": "sec_5191c8a074"
         },
         {
-          "type": "cardGrid",
+          "type": "destinationGrid",
           "eyebrow": "Where We Go",
           "title": "Our Destinations",
           "subtitle": "Four iconic parks on Tanzania's legendary Northern Circuit",
-          "cardVariant": "destination",
-          "source": {
-            "collectionId": "destinations",
-            "limit": 4,
-            "featuredOnly": true
-          },
           "id": "sec_26000a7a57",
           "links": [
             {
@@ -276,15 +269,9 @@
           "emptyState": "No destinations found."
         },
         {
-          "type": "cardGrid",
+          "type": "packageGrid",
           "eyebrow": "Our Packages",
           "title": "Signature Packages",
-          "cardVariant": "package",
-          "source": {
-            "collectionId": "packages",
-            "limit": 4,
-            "featuredOnly": true
-          },
           "id": "sec_7d7c1b8a33",
           "links": [
             {
@@ -346,8 +333,7 @@
         }
       ]
     },
-    {
-      "id": "about",
+    "about": {
       "path": "/about",
       "title": "About Balbina Safari",
       "sections": [
@@ -448,8 +434,7 @@
         }
       ]
     },
-    {
-      "id": "contact",
+    "contact": {
       "path": "/contact",
       "title": "Contact Balbina Safari",
       "sections": [
@@ -492,8 +477,7 @@
         }
       ]
     },
-    {
-      "id": "destinations-index",
+    "destinations-index": {
       "path": "/destinations",
       "title": "Our Destinations",
       "sections": [
@@ -515,11 +499,7 @@
           ]
         },
         {
-          "type": "cardGrid",
-          "cardVariant": "destination",
-          "source": {
-            "collectionId": "destinations"
-          },
+          "type": "destinationGrid",
           "id": "sec_bca39f0bd0",
           "links": [
             {
@@ -545,8 +525,7 @@
         }
       ]
     },
-    {
-      "id": "packages-index",
+    "packages-index": {
       "path": "/packages",
       "title": "Safari Packages",
       "sections": [
@@ -568,11 +547,7 @@
           ]
         },
         {
-          "type": "cardGrid",
-          "cardVariant": "package",
-          "source": {
-            "collectionId": "packages"
-          },
+          "type": "packageGrid",
           "id": "sec_ba9701ecca",
           "links": [
             {
@@ -599,13 +574,12 @@
         }
       ]
     },
-    {
-      "id": "destination-detail",
+    "destination-detail": {
       "path": "/destinations/[slug]",
       "title": "Destination Detail",
       "sections": [
         {
-          "type": "detail",
+          "type": "destinationDetail",
           "ref": {
             "collectionId": "destinations",
             "itemId": "dest-lake-manyara"
@@ -613,11 +587,7 @@
           "fallback": "Destination not found",
           "id": "sec_948c9d6bf0",
           "highlightsTitle": "Highlights",
-          "metaLabels": {
-            "duration": "Duration",
-            "price": "Price",
-            "bestSeason": "Best season"
-          }
+          "bestSeasonLabel": "Best season"
         },
         {
           "type": "cta",
@@ -632,13 +602,12 @@
         }
       ]
     },
-    {
-      "id": "package-detail",
+    "package-detail": {
       "path": "/packages/[slug]",
       "title": "Package Detail",
       "sections": [
         {
-          "type": "detail",
+          "type": "packageDetail",
           "ref": {
             "collectionId": "packages",
             "itemId": "package-family-discovery"
@@ -646,11 +615,14 @@
           "fallback": "Package not found",
           "id": "sec_f92808df19",
           "highlightsTitle": "Highlights",
-          "metaLabels": {
-            "duration": "Duration",
-            "price": "Price",
-            "bestSeason": "Best season"
-          }
+          "itineraryTitle": "Itinerary",
+          "includesTitle": "What’s Included",
+          "excludesTitle": "What’s Not Included",
+          "accommodationTitle": "Accommodation",
+          "suitableForTitle": "Who It’s For",
+          "destinationsTitle": "Destinations Visited",
+          "durationLabel": "Duration",
+          "priceLabel": "Price"
         },
         {
           "type": "cta",
@@ -664,33 +636,8 @@
           "id": "sec_4dac7cfdc0"
         }
       ]
-    },
-    {
-      "id": "not-found",
-      "path": "/404",
-      "title": "Page Not Found",
-      "sections": [
-        {
-          "type": "richText",
-          "eyebrow": "404",
-          "title": "Page not found",
-          "body": "The page you are looking for does not exist.",
-          "id": "sec_7c1566942e"
-        },
-        {
-          "type": "cta",
-          "title": "Back to home",
-          "links": [
-            {
-              "label": "Home",
-              "href": "/"
-            }
-          ],
-          "id": "sec_790e4bd86e"
-        }
-      ]
     }
-  ],
+  },
   "collections": [
     {
       "id": "destinations",

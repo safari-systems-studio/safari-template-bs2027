@@ -1,11 +1,9 @@
 ---
+import type { RichTextSection } from '@safari-systems-studio/template-engine';
 import type { SectionProps } from "../../data/site.ts";
 import { sectionFieldAttrs } from "../../data/bridge.ts";
 
-const { pageId, section } = Astro.props as SectionProps;
-if (section.type !== 'richText') {
-  throw new Error(`RichText expects richText, got ${section.type}`);
-}
+const { pageId, section } = Astro.props as SectionProps<RichTextSection>;
 
 const { title, body } = section;
 const eyebrow = section.eyebrow;

@@ -1,12 +1,10 @@
 ---
+import type { TestimonialStatsSection } from '@safari-systems-studio/template-engine';
 import type { SectionProps } from "../../data/site.ts";
 import { sectionFieldAttrs } from "../../data/bridge.ts";
 import Button from "../shared/Button.astro";
 
-const { pageId, section } = Astro.props as SectionProps;
-if (section.type !== 'testimonialStats') {
-  throw new Error(`AboutTestimonial expects testimonialStats, got ${section.type}`);
-}
+const { pageId, section } = Astro.props as SectionProps<TestimonialStatsSection>;
 
 const { eyebrow, title, stats, links } = section;
 const cta = links?.[0];

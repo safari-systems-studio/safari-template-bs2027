@@ -6,7 +6,7 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
 const here = path.dirname(fileURLToPath(import.meta.url));
 const root = path.resolve(here, '..');
 const astroDir = path.join(root, 'astro');
-const sitePath = path.join(astroDir, 'src/data/site.json');
+const renderPath = path.join(astroDir, 'src/data/render-data.json');
 
 function arg(argv, name) {
   const i = argv.indexOf(name);
@@ -38,36 +38,43 @@ function collectFiles(dir, base = dir) {
 }
 
 /**
- * 模板唯一入参：SiteData@1。
- * 构建期把入参临时写入 site.json 供 Astro 编译；结束后还原，运行数据不被构建污染。
+ * 模板唯一入参：RenderData@1（SiteData + collections）。
+ * 构建期把入参临时写入 render-data.json 供 Astro 编译；结束后还原，运行数据不被构建污染。
  */
-export function build(site, out) {
-  if (!site || site.contractVersion !== '1.3') {
-    throw new Error('template build expects SiteData@1 (contractVersion "1.3")');
+export function build(renderData, out) {
+  if (!renderData || renderData.contractVersion !== '1.5' || !renderData.site || !Array.isArray(renderData.collections)) {
+    throw new Error('template build expects RenderData@1 (contractVersion "1.5")');
   }
   mkdirSync(out, { recursive: true });
-  const prev = existsSync(sitePath) ? readFileSync(sitePath, 'utf8') : null;
-  writeFileSync(sitePath, JSON.stringify(site, null, 2));
+  const prev = existsSync(renderPath) ? readFileSync(renderPath, 'utf8') : null;
+  writeFileSync(renderPath, JSON.stringify(renderData, null, 2));
   try {
     const dist = runAstro({ PREVIEW: 'false' });
-    for (const rel of collectFiles(dist)) {
+    const pages = collectFiles(dist).filter((f) => f.endsWith('.html'));
+    for (const rel of pages) {
       const target = path.join(out, rel);
       mkdirSync(path.dirname(target), { recursive: true });
       cpSync(path.join(dist, rel), target);
     }
-    return collectFiles(dist).filter((f) => f.endsWith('.html'));
+    return pages;
   } finally {
-    if (prev !== null) writeFileSync(sitePath, prev);
-    else rmSync(sitePath, { force: true });
+    if (prev !== null) writeFileSync(renderPath, prev);
+    else rmSync(renderPath, { force: true });
   }
 }
 
+export function defaultRenderFile() {
+  return renderPath;
+}
+
 if (process.argv[1] && pathToFileURL(process.argv[1]).href === import.meta.url) {
-  const siteArg = arg(process.argv, '--site');
+  const renderArg = arg(process.argv, '--render');
   const outArg = arg(process.argv, '--out') ?? path.resolve('dist');
-  const site = siteArg
-    ? JSON.parse(readFileSync(siteArg, 'utf8'))
-    : JSON.parse(readFileSync(sitePath, 'utf8'));
-  const written = build(site, outArg);
+  if (arg(process.argv, '--site')) {
+    throw new Error('--site is no longer a template build input; use --render with RenderData');
+  }
+  const renderFile = renderArg ?? renderPath;
+  const renderData = JSON.parse(readFileSync(renderFile, 'utf8'));
+  const written = build(renderData, outArg);
   console.log(JSON.stringify({ ok: true, pages: written }));
 }

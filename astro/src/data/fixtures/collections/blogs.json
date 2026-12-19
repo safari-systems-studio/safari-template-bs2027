@@ -1,0 +1,64 @@
+[
+  {
+    "id": "blog-northern-circuit-guide",
+    "slug": "northern-circuit-guide",
+    "data": {
+      "code": "northern-circuit-guide",
+      "name": [
+        "Northern Circuit Guide"
+      ],
+      "type": 0,
+      "status": 1,
+      "note": "",
+      "updatedAt": "",
+      "tenantId": "shared",
+      "title": [
+        "The Northern Circuit, Explained"
+      ],
+      "excerpt": [
+        "A practical guide to Tanzania's classic safari route."
+      ],
+      "content": "The Northern Circuit links Tarangire, Lake Manyara, Ngorongoro and the Serengeti into one exceptional journey. This fixture post exists so the template's blog components can be developed without Supabase.\n",
+      "author": "Balbina Safari",
+      "publishedAt": "2026-01-15",
+      "tags": [
+        "safari",
+        "northern-circuit"
+      ],
+      "coverImage": "/images/photos/hero.jpg",
+      "featured": true,
+      "order": 1
+    }
+  },
+  {
+    "id": "blog-serengeti-migration",
+    "slug": "serengeti-migration",
+    "data": {
+      "code": "serengeti-migration",
+      "name": [
+        "Serengeti Migration Notes"
+      ],
+      "type": 0,
+      "status": 1,
+      "note": "",
+      "updatedAt": "",
+      "tenantId": "shared",
+      "title": [
+        "Following the Great Migration"
+      ],
+      "excerpt": [
+        "When and where to witness the river crossings."
+      ],
+      "content": "The Mara River crossings usually peak between July and October, but the migration moves continuously across the Serengeti ecosystem. This fixture post is development-only data.\n",
+      "author": "Balbina Safari",
+      "publishedAt": "2026-02-02",
+      "tags": [
+        "serengeti",
+        "migration"
+      ],
+      "coverImage": "/images/photos/serengeti-card.jpg",
+      "featured": false,
+      "order": 2
+    }
+  }
+]

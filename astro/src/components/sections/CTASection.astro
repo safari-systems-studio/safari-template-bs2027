@@ -1,12 +1,10 @@
 ---
+import type { CTASection as CTASectionType } from '@safari-systems-studio/template-engine';
 import type { SectionProps } from "../../data/site.ts";
 import { sectionFieldAttrs } from "../../data/bridge.ts";
 import ButtonGroup from "../shared/ButtonGroup.astro";
 
-const { pageId, section } = Astro.props as SectionProps;
-if (section.type !== 'cta') {
-  throw new Error(`CTASection expects cta, got ${section.type}`);
-}
+const { pageId, section } = Astro.props as SectionProps<CTASectionType>;
 
 const { title, body, links, backgroundImage } = section;
 const style = backgroundImage ? `background-image: url('${backgroundImage}');` : undefined;

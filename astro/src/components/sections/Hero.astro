@@ -1,12 +1,10 @@
 ---
+import type { HeroMediaSection, HeroTextSection } from '@safari-systems-studio/template-engine';
 import type { SectionProps } from "../../data/site.ts";
 import { sectionFieldAttrs } from "../../data/bridge.ts";
 import ButtonGroup from "../shared/ButtonGroup.astro";
 
-const { pageId, section } = Astro.props as SectionProps;
-if (section.type !== 'heroMedia' && section.type !== 'heroText') {
-  throw new Error(`Hero expects heroMedia or heroText, got ${section.type}`);
-}
+const { pageId, section } = Astro.props as SectionProps<HeroMediaSection | HeroTextSection>;
 
 const { eyebrow, title, body, links } = section;
 const media = section.type === 'heroMedia'

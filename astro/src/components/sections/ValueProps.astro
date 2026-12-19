@@ -1,12 +1,10 @@
 ---
+import type { ValuePropsSection } from '@safari-systems-studio/template-engine';
 import type { SectionProps } from "../../data/site.ts";
 import { sectionFieldAttrs } from "../../data/bridge.ts";
 import SectionHeader from "../shared/SectionHeader.astro";
 
-const { pageId, section } = Astro.props as SectionProps;
-if (section.type !== 'valueProps') {
-  throw new Error(`ValueProps expects valueProps, got ${section.type}`);
-}
+const { pageId, section } = Astro.props as SectionProps<ValuePropsSection>;
 
 const { eyebrow, title, cards } = section;
 

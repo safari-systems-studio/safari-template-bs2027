@@ -1,4 +1,5 @@
 ---
+import { isDetailSection } from '@safari-systems-studio/template-engine';
 import type { DetailItem, Page, Section } from '@safari-systems-studio/template-engine';
 import Layout from "../components/layout/Layout.astro";
 import Hero from "../components/sections/Hero.astro";
@@ -13,7 +14,7 @@ import RichText from "../components/sections/RichText.astro";
 import PackageDetail from "../components/sections/PackageDetail.astro";
 import DestinationDetail from "../components/sections/DestinationDetail.astro";
 import BlogDetail from "../components/sections/BlogDetail.astro";
-import { displayText, siteData } from "../data/site.ts";
+import { collections, displayText, siteData } from "../data/site.ts";
 
 interface Props {
   pageId: string;
@@ -23,12 +24,11 @@ interface Props {
 
 export function getStaticPaths() {
   const paths: { params: { page?: string }; props: Props }[] = [];
-  const detailTypes = new Set(['packageDetail', 'destinationDetail', 'blogDetail']);
 
   for (const [pageId, page] of Object.entries(siteData.pages)) {
-    const detail = page.sections.find((s) => detailTypes.has(s.type));
-    if (detail && 'ref' in detail) {
-      const collection = siteData.collections.find((c) => c.id === detail.ref.collectionId);
+    const detail = page.sections.find(isDetailSection);
+    if (detail) {
+      const collection = collections.find((c) => c.id === detail.ref.collectionId);
       if (!collection) continue;
 
       const base = page.path.replace(/^\//, '').split('/')[0];

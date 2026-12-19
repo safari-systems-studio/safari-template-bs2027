@@ -1,13 +1,10 @@
 ---
-import type { DestinationItem } from '@safari-systems-studio/template-engine';
+import type { DestinationDetailSection, DestinationItem } from '@safari-systems-studio/template-engine';
 import type { SectionProps } from "../../data/site.ts";
 import { displayList, displayText } from "../../data/site.ts";
 import { fieldAttrs } from "../../data/bridge.ts";
 
-const { pageId, section, item } = Astro.props as SectionProps;
-if (section.type !== 'destinationDetail') {
-  throw new Error(`DestinationDetail expects destinationDetail, got ${section.type}`);
-}
+const { pageId, section, item } = Astro.props as SectionProps<DestinationDetailSection>;
 
 const detail = item as DestinationItem | undefined;
 const f = (prop: string) => fieldAttrs(`item.destinations.${prop}`);

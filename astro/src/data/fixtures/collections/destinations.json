@@ -1,0 +1,206 @@
+[
+  {
+    "id": "dest-lake-manyara",
+    "slug": "lake-manyara",
+    "data": {
+      "code": "lake-manyara",
+      "name": [
+        "Lake Manyara National Park"
+      ],
+      "type": 0,
+      "status": 1,
+      "note": "",
+      "updatedAt": "",
+      "tenantId": "shared",
+      "lat": 0,
+      "lng": 0,
+      "description": "Lake Manyara National Park may be compact at 330 square kilometres — but what it lacks in size, it makes up for in sheer diversity. Stretching along the base of the Great Rift Valley escarpment, the park is a ribbon of emerald green: groundwater forest, acacia woodland, open grasslands, and the shimmering alkaline lake itself. Ernest Hemingway famously called it \"the loveliest I had seen in Africa.\" Lake Manyara is famous for its tree-climbing lions — a rare behavior that still puzzles scientists — and its vast flocks of flamingos that turn the shoreline pink. The park is also a paradise for primates: troops of baboons and blue monkeys move through the forest canopy. Balbina Safari includes Lake Manyara as a perfect entry or finale to the northern circuit, offering a completely different ecosystem in just one day.\n",
+      "contactCode": "",
+      "priceTiers": [],
+      "tagline": [
+        "Emerald park beneath the Rift Valley wall"
+      ],
+      "location": [
+        "Arusha & Manyara Regions, Tanzania"
+      ],
+      "highlights": [
+        [
+          "Tree-climbing lions — a rare and famous behaviour"
+        ],
+        [
+          "Thousands of flamingos on the soda lake (seasonal)"
+        ],
+        [
+          "Dense primate populations — baboons, blue monkeys"
+        ],
+        [
+          "Dramatic Rift Valley escarpment backdrop"
+        ],
+        [
+          "Compact park — ideal for a day trip with rich sightings"
+        ]
+      ],
+      "bestSeason": [
+        "June to October (dry), November–May for birding and lush scenery"
+      ],
+      "heroImage": "/images/photos/lake-manyara-hero.jpg",
+      "cardImage": "/images/photos/lake-manyara-card.jpg",
+      "imageAlt": "Flamingos wading in the alkaline waters of Lake Manyara",
+      "featured": true,
+      "order": 4
+    }
+  },
+  {
+    "id": "dest-ngorongoro",
+    "slug": "ngorongoro",
+    "data": {
+      "code": "ngorongoro",
+      "name": [
+        "Ngorongoro Crater"
+      ],
+      "type": 0,
+      "status": 1,
+      "note": "",
+      "updatedAt": "",
+      "tenantId": "shared",
+      "lat": 0,
+      "lng": 0,
+      "description": "The Ngorongoro Crater is a geological marvel — the world's largest intact, inactive volcanic caldera, formed two to three million years ago when a giant volcano collapsed in on itself. Today, its 260-square-kilometre floor is a natural amphitheater of wildlife, often called the \"Garden of Eden of Africa.\" Descending the 600-metre walls into the crater is like entering a lost world: dense populations of lion, elephant, buffalo, and the rare black rhinoceros thrive on the nutrient-rich grasslands. Ngorongoro is one of the few places where seeing all members of the Big Five in a single day is not just possible, but likely. Balbina Safari's guides know the crater's rhythm intimately — where the lions hunt at dawn, which hippo pools are most active, and where to pause for a picnic with a view that defies description.\n",
+      "contactCode": "",
+      "priceTiers": [],
+      "tagline": [
+        "The world's largest intact volcanic caldera"
+      ],
+      "location": [
+        "Arusha Region, Tanzania"
+      ],
+      "highlights": [
+        [
+          "One of the best places in Africa to see black rhino"
+        ],
+        [
+          "Dense predator populations — lion, hyena, jackal"
+        ],
+        [
+          "Lake Magadi attracting flamingos and water birds"
+        ],
+        [
+          "Maasai villages coexisting with wildlife on the crater rim"
+        ],
+        [
+          "Stunning panoramic views from the crater rim lodges"
+        ]
+      ],
+      "bestSeason": [
+        "Year-round (dry season June–October for easiest game viewing)"
+      ],
+      "heroImage": "/images/photos/ngorongoro-hero.jpg",
+      "cardImage": "/images/photos/ngorongoro-card.jpg",
+      "imageAlt": "View from the rim overlooking the vast Ngorongoro Crater floor",
+      "featured": true,
+      "order": 2
+    }
+  },
+  {
+    "id": "dest-serengeti",
+    "slug": "serengeti",
+    "data": {
+      "code": "serengeti",
+      "name": [
+        "Serengeti National Park"
+      ],
+      "type": 0,
+      "status": 1,
+      "note": "",
+      "updatedAt": "",
+      "tenantId": "shared",
+      "lat": 0,
+      "lng": 0,
+      "description": "Serengeti National Park is Tanzania's oldest and most iconic national park, a UNESCO World Heritage Site spanning nearly 15,000 square kilometres. The name comes from the Maasai word \"siringet,\" meaning endless plains — and once you stand on its golden savannah, you understand why. This is where the Great Migration unfolds, with over two million wildebeest, zebra, and gazelle thundering across the Mara River in one of nature's most dramatic spectacles. From the vast southern plains to the wooded northern hills, the Serengeti offers year-round wildlife viewing of extraordinary density: lion prides, solitary leopards, cheetah sprints, elephant herds, and over 500 bird species. A Balbina Safari here means private concessions, expert guides who read the bush like a book, and a front-row seat to Africa's greatest wildlife theater.\n",
+      "contactCode": "",
+      "priceTiers": [],
+      "tagline": [
+        "Endless plains, timeless rhythms"
+      ],
+      "location": [
+        "Northern Tanzania"
+      ],
+      "highlights": [
+        [
+          "The Great Migration (river crossings July–October)"
+        ],
+        [
+          "Big Five in abundance — lion, leopard, elephant, buffalo, rhino"
+        ],
+        [
+          "Golden savannah as far as the eye can see"
+        ],
+        [
+          "Over 500 bird species"
+        ],
+        [
+          "Private concessions for exclusive game drives"
+        ]
+      ],
+      "bestSeason": [
+        "June to October (dry season, migration river crossings)"
+      ],
+      "heroImage": "/images/photos/serengeti-hero.jpg",
+      "cardImage": "/images/photos/serengeti-card.jpg",
+      "imageAlt": "Vast Serengeti plains with acacia trees at golden hour",
+      "featured": true,
+      "order": 1
+    }
+  },
+  {
+    "id": "dest-tarangire",
+    "slug": "tarangire",
+    "data": {
+      "code": "tarangire",
+      "name": [
+        "Tarangire National Park"
+      ],
+      "type": 0,
+      "status": 1,
+      "note": "",
+      "updatedAt": "",
+      "tenantId": "shared",
+      "lat": 0,
+      "lng": 0,
+      "description": "Tarangire National Park is Tanzania's hidden gem — often overlooked but deeply rewarding for those who venture here. Named after the life-giving Tarangire River that snakes through the park, this landscape is defined by its ancient baobab trees and some of Africa's largest elephant herds. During the dry season (June–October), the river becomes the only permanent water source for miles, drawing an extraordinary concentration of wildlife — thousands of elephants, zebra, wildebeest, and the predators that follow them. Tarangire is also famous for a behavior rarely seen elsewhere: its lions and pythons climbing into the branches of sausage trees and acacias. With Balbina Safari, you explore the quieter corners — the Silale Swamp where buffalo graze, the baobab-dotted ridges where leopards rest, and the river bends where elephant families gather at sunset.\n",
+      "contactCode": "",
+      "priceTiers": [],
+      "tagline": [
+        "Home of giants — where elephants rule the land"
+      ],
+      "location": [
+        "Manyara Region, Tanzania"
+      ],
+      "highlights": [
+        [
+          "Africa's largest elephant concentration (3,000+ in dry season)"
+        ],
+        [
+          "Iconic baobab trees — some over 1,000 years old"
+        ],
+        [
+          "Tree-climbing lions and pythons"
+        ],
+        [
+          "Exceptional birding — over 550 species recorded"
+        ],
+        [
+          "Quiet, uncrowded game drives with authentic bush feel"
+        ]
+      ],
+      "bestSeason": [
+        "June to October (dry season, best wildlife concentration)"
+      ],
+      "heroImage": "/images/photos/tarangire-hero.jpg",
+      "cardImage": "/images/photos/tarangire-card.jpg",
+      "imageAlt": "Majestic baobab trees and elephants in Tarangire National Park",
+      "featured": true,
+      "order": 3
+    }
+  }
+]

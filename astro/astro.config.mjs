@@ -2,16 +2,49 @@ import { defineConfig } from "astro/config";
 import tailwind from "@astrojs/tailwind";
 import { fileURLToPath } from "node:url";
 import { readFileSync, writeFileSync } from "node:fs";
+import path from "node:path";
+import { readCollectionFixtures } from "../scripts/read-collections.mjs";
 
 const preview = process.env.PREVIEW === "true";
 const tailwindConfig = fileURLToPath(new URL("./tailwind.config.mjs", import.meta.url));
+const dataDir = fileURLToPath(new URL("./src/data/", import.meta.url));
+const fragmentDir = path.join(dataDir, "site");
+const fixtureDir = path.join(dataDir, "fixtures/collections");
+const siteFile = path.join(dataDir, "site.json");
+const renderFile = path.join(dataDir, "render-data.json");
+const contractVersion = "1.5";
 
-/** 编辑写回通道：workspace 编辑后 POST 新 SiteData，Astro HMR 自动重建预览 */
-function payloadBridge() {
-  const payloadFile = fileURLToPath(new URL("./src/data/site.json", import.meta.url));
-  const read = () => JSON.parse(readFileSync(payloadFile, "utf8"));
+const readJson = (file) => JSON.parse(readFileSync(file, "utf8"));
+const writeJson = (file, value) => writeFileSync(file, `${JSON.stringify(value, null, 2)}\n`);
+const fragmentNames = ["globals", "layout", "tokens", "pages"];
+
+function readSite() {
   return {
-    name: "sf-payload-bridge",
+    contractVersion,
+    globals: readJson(path.join(fragmentDir, "globals.json")),
+    layout: readJson(path.join(fragmentDir, "layout.json")),
+    tokens: readJson(path.join(fragmentDir, "tokens.json")),
+    pages: readJson(path.join(fragmentDir, "pages.json")),
+  };
+}
+
+function writeSite(site) {
+  if (site.contractVersion !== contractVersion) throw new Error(`expected SiteData ${contractVersion}`);
+  for (const name of fragmentNames) {
+    writeJson(path.join(fragmentDir, `${name}.json`), site[name]);
+  }
+  writeJson(siteFile, site);
+  writeJson(renderFile, {
+    contractVersion,
+    site,
+    collections: readCollectionFixtures(fixtureDir),
+  });
+}
+
+/** 编辑写回通道：workspace POST SiteData；模板自身合并开发 fixtures 后触发 HMR */
+function siteBridge() {
+  return {
+    name: "sf-site-bridge",
     configureServer(server) {
       server.middlewares.use("/__site", (req, res) => {
         res.setHeader("Access-Control-Allow-Origin", "*");
@@ -20,7 +53,7 @@ function payloadBridge() {
         if (req.method === "OPTIONS") { res.statusCode = 204; res.end(); return; }
         if (req.method === "GET") {
           res.setHeader("Content-Type", "application/json");
-          res.end(JSON.stringify(read()));
+          res.end(JSON.stringify(readSite()));
           return;
         }
         if (req.method === "POST") {
@@ -28,8 +61,7 @@ function payloadBridge() {
           req.on("data", (c) => { body += c; });
           req.on("end", () => {
             try {
-              const payload = JSON.parse(body);
-              writeFileSync(payloadFile, JSON.stringify(payload, null, 2));
+              writeSite(JSON.parse(body));
               res.setHeader("Content-Type", "application/json");
               res.end(JSON.stringify({ ok: true }));
             } catch (e) {
@@ -50,11 +82,9 @@ export default defineConfig({
   site: "https://balbinasafari.com",
   integrations: [tailwind({ config: { path: tailwindConfig } })],
   output: "static",
-  build: {
-    inlineStylesheets: "auto",
-  },
+  build: { inlineStylesheets: "auto" },
   vite: {
-    plugins: [payloadBridge()],
+    plugins: [siteBridge()],
     define: {
       "import.meta.env.PREVIEW": JSON.stringify(preview ? "true" : "false"),
     },

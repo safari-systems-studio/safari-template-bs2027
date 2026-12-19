@@ -1,11 +1,9 @@
 ---
+import type { RatingStatsSection } from '@safari-systems-studio/template-engine';
 import type { SectionProps } from "../../data/site.ts";
 import { sectionFieldAttrs } from "../../data/bridge.ts";
 
-const { pageId, section } = Astro.props as SectionProps;
-if (section.type !== 'ratingStats') {
-  throw new Error(`RatingStats expects ratingStats, got ${section.type}`);
-}
+const { pageId, section } = Astro.props as SectionProps<RatingStatsSection>;
 
 const { value, label, stars } = section;
 ---

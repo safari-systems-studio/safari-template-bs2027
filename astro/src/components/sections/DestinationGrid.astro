@@ -1,13 +1,11 @@
 ---
+import type { DestinationGridSection } from '@safari-systems-studio/template-engine';
 import type { SectionProps } from "../../data/site.ts";
 import { displayText, getDestinations } from "../../data/site.ts";
 import { sectionFieldAttrs } from "../../data/bridge.ts";
 import SectionHeader from "../shared/SectionHeader.astro";
 
-const { pageId, section } = Astro.props as SectionProps;
-if (section.type !== 'destinationGrid') {
-  throw new Error(`DestinationGrid expects destinationGrid, got ${section.type}`);
-}
+const { pageId, section } = Astro.props as SectionProps<DestinationGridSection>;
 
 const destinations = getDestinations();
 const { eyebrow, title, subtitle, links, emptyState } = section;

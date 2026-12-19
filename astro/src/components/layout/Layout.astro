@@ -14,6 +14,7 @@ const {
   description = globals.description,
   image = globals.defaultImage ?? '/',
   url = siteUrl,
+  editable = true,
 } = Astro.props;
 
 // 社交平台要求 og:image / og:url 为绝对 URL,否则分享卡片不显示
@@ -65,12 +66,12 @@ const absoluteUrl = new URL(url, siteUrl).href;
     <!-- 字体通过 @fontsource 自托管 (global.css),不再请求 Google Fonts -->
   </head>
   <body class="font-sans text-brand-dark bg-white antialiased">
-    <TopBar />
-    <Header />
+    <TopBar editable={editable} />
+    <Header editable={editable} />
     <main>
       <slot />
     </main>
-    <Footer />
-    <EditorBridge />
+    <Footer editable={editable} />
+    {editable && <EditorBridge />}
   </body>
 </html>

@@ -3,8 +3,13 @@ import { siteData } from "../../data/site.ts";
 import { fieldAttrs } from "../../data/bridge.ts";
 import Button from "../shared/Button.astro";
 
+interface Props { editable?: boolean }
+
+const { editable = true } = Astro.props as Props;
+const attrs = (id: string) => editable ? fieldAttrs(id) : {};
+
 const globals = siteData.globals;
-const header = siteData.chrome.header;
+const header = siteData.layout.header;
 const brandName = globals.brandName;
 const nav = header.nav;
 const cta = header.cta;
@@ -14,7 +19,7 @@ const cta = header.cta;
   <div class="section-pad flex items-center justify-between py-4">
     <!-- Logo -->
     <a href="/" class="flex items-center gap-3 group">
-      <span {...fieldAttrs('globals.brandName')} class="font-serif text-2xl lg:text-3xl text-white group-hover:text-brand-gold transition-colors">
+      <span {...attrs('globals.brandName')} class="font-serif text-2xl lg:text-3xl text-white group-hover:text-brand-gold transition-colors">
         {brandName}
       </span>
     </a>
@@ -23,11 +28,11 @@ const cta = header.cta;
     <nav class="hidden lg:flex items-center gap-8">
       {nav.map((item, i) => (
         <a href={item.href} class="text-white/70 hover:text-brand-gold transition-colors text-sm tracking-wide uppercase">
-          <span {...fieldAttrs(`nav.${i}.label`)}>{item.label}</span>
+          <span {...attrs(`nav.${i}.label`)}>{item.label}</span>
         </a>
       ))}
       {cta && (
-        <Button href={cta.href} variant="gold" size="sm"><span {...fieldAttrs('frame.header.cta.label')}>{cta.label}</span></Button>
+        <Button href={cta.href} variant="gold" size="sm"><span {...attrs('layout.header.cta.label')}>{cta.label}</span></Button>
       )}
     </nav>
 
@@ -51,11 +56,11 @@ const cta = header.cta;
     <nav class="section-pad py-6 flex flex-col gap-4">
       {nav.map((item, i) => (
         <a href={item.href} class="text-white/80 hover:text-brand-gold transition-colors text-lg">
-          <span {...fieldAttrs(`nav.${i}.label`)}>{item.label}</span>
+          <span {...attrs(`nav.${i}.label`)}>{item.label}</span>
         </a>
       ))}
       {cta && (
-        <Button href={cta.href} variant="gold" size="md" class="mt-2"><span {...fieldAttrs('frame.header.cta.label')}>{cta.label}</span></Button>
+        <Button href={cta.href} variant="gold" size="md" class="mt-2"><span {...attrs('layout.header.cta.label')}>{cta.label}</span></Button>
       )}
     </nav>
   </div>

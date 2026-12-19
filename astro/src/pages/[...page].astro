@@ -1,5 +1,5 @@
 ---
-import type { Section } from '@safari-systems-studio/template-engine';
+import type { DetailItem, Page, Section } from '@safari-systems-studio/template-engine';
 import Layout from "../components/layout/Layout.astro";
 import Hero from "../components/sections/Hero.astro";
 import RatingStats from "../components/sections/RatingStats.astro";
@@ -13,11 +13,11 @@ import RichText from "../components/sections/RichText.astro";
 import PackageDetail from "../components/sections/PackageDetail.astro";
 import DestinationDetail from "../components/sections/DestinationDetail.astro";
 import BlogDetail from "../components/sections/BlogDetail.astro";
-import type { DetailItem } from "../data/site.ts";
-import { getCollectionItems, getPage, getSectionProps, siteData } from "../data/site.ts";
+import { displayText, siteData } from "../data/site.ts";
 
 interface Props {
   pageId: string;
+  page: Page;
   item?: DetailItem;
 }
 
@@ -28,11 +28,14 @@ export function getStaticPaths() {
   for (const [pageId, page] of Object.entries(siteData.pages)) {
     const detail = page.sections.find((s) => detailTypes.has(s.type));
     if (detail && 'ref' in detail) {
+      const collection = siteData.collections.find((c) => c.id === detail.ref.collectionId);
+      if (!collection) continue;
+
       const base = page.path.replace(/^\//, '').split('/')[0];
-      for (const item of getCollectionItems(detail.ref.collectionId)) {
+      for (const item of collection.items) {
         paths.push({
           params: { page: `${base}/${item.slug}` },
-          props: { pageId, item: item.data as DetailItem },
+          props: { pageId, page, item },
         });
       }
       continue;
@@ -40,7 +43,7 @@ export function getStaticPaths() {
 
     paths.push({
       params: { page: page.path === '/' ? undefined : page.path.replace(/^\//, '') },
-      props: { pageId },
+      props: { pageId, page },
     });
   }
 
@@ -63,25 +66,16 @@ const sectionComponents = {
   blogDetail: BlogDetail,
 } satisfies Record<Section['type'], unknown>;
 
-const { pageId, item } = Astro.props as Props;
-const { layoutProps, sections } = getPage(pageId);
-const title = item
-  ? `${item.name ?? item.title} — ${siteData.globals.brandName}`
-  : layoutProps.title;
-
-const occurrences: Record<string, number> = {};
-
-function nextOccurrence(section: Section): number {
-  const occurrence = occurrences[section.type] ?? 0;
-  occurrences[section.type] = occurrence + 1;
-  return occurrence;
-}
+const { pageId, page, item } = Astro.props as Props;
+const { title, description, image, sections } = page;
+const resolvedTitle = item
+  ? `${displayText(item.data.name)} — ${siteData.globals.brandName}`
+  : title;
 ---
 
-<Layout {...layoutProps} title={title}>
+<Layout title={resolvedTitle} description={description} image={image}>
   {sections.map((section) => {
     const Component = sectionComponents[section.type];
-    if (!Component) return null;
-    return <Component {...getSectionProps(pageId, section.type, nextOccurrence(section), item)} />;
+    return <Component pageId={pageId} section={section} item={item} />;
   })}
 </Layout>

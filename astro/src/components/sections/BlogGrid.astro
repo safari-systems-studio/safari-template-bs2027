@@ -1,22 +1,15 @@
 ---
 import type { SectionProps } from "../../data/site.ts";
-import { getCollectionItems } from "../../data/site.ts";
+import { displayText, getBlogPosts } from "../../data/site.ts";
 import { sectionFieldAttrs } from "../../data/bridge.ts";
 import SectionHeader from "../shared/SectionHeader.astro";
-
-interface BlogCard {
-  slug?: string;
-  title?: string;
-  excerpt?: string;
-  coverImage?: string;
-}
 
 const { pageId, section } = Astro.props as SectionProps;
 if (section.type !== 'blogGrid') {
   throw new Error(`BlogGrid expects blogGrid, got ${section.type}`);
 }
 
-const posts = getCollectionItems('blog') as unknown as BlogCard[];
+const posts = getBlogPosts();
 const { eyebrow, title, subtitle, links, emptyState } = section;
 const link = links[0];
 ---
@@ -37,10 +30,10 @@ const link = links[0];
     <div class="grid gap-6 md:grid-cols-3 mt-10">
       {posts.map((post) => (
         <a href={`/blog/${post.slug}`} class="group block bg-white rounded-card overflow-hidden shadow-card hover:shadow-card-hover transition-all duration-card">
-          {post.coverImage && <img src={post.coverImage} alt={post.title} class="aspect-[4/3] w-full object-cover group-hover:scale-105 transition-transform duration-card" />}
+          <img src={post.data.coverImage} alt={displayText(post.data.title)} class="aspect-[4/3] w-full object-cover group-hover:scale-105 transition-transform duration-card" />
           <div class="p-4">
-            <h3 class="font-serif text-lg text-brand-dark mb-2">{post.title}</h3>
-            {post.excerpt && <p class="text-brand-gray/60 text-sm leading-relaxed">{post.excerpt}</p>}
+            <h3 class="font-serif text-lg text-brand-dark mb-2">{displayText(post.data.title)}</h3>
+            <p class="text-brand-gray/60 text-sm leading-relaxed">{displayText(post.data.excerpt)}</p>
           </div>
         </a>
       ))}

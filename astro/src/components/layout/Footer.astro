@@ -2,12 +2,17 @@
 import { siteData } from "../../data/site.ts";
 import { fieldAttrs } from "../../data/bridge.ts";
 
+interface Props { editable?: boolean }
+
+const { editable = true } = Astro.props as Props;
+const attrs = (id: string) => editable ? fieldAttrs(id) : {};
+
 const globals = siteData.globals;
-const footer = siteData.chrome.footer;
+const footer = siteData.layout.footer;
 const navColumns = footer?.navColumns ?? [];
 const socialMedia = footer?.socialMedia ?? [];
 
-const copyrightSource = siteData.chrome.copyright?.text;
+const copyrightSource = siteData.layout.copyright?.text;
 const copyrightText = copyrightSource
   ? copyrightSource
       .replace(/\{year\}/g, String(new Date().getFullYear()))
@@ -26,11 +31,11 @@ const socialIcons: Record<string, string> = {
     <div class="grid gap-10 sm:grid-cols-2 lg:grid-cols-4 mb-12">
       <!-- Brand -->
       <div class="sm:col-span-2 lg:col-span-1">
-        <a {...fieldAttrs('globals.brandName')} href="/" class="font-serif text-2xl text-white hover:text-brand-gold transition-colors">
+        <a {...attrs('globals.brandName')} href="/" class="font-serif text-2xl text-white hover:text-brand-gold transition-colors">
           {globals.brandName}
         </a>
         {footer?.description && (
-          <p {...fieldAttrs('frame.footer.description')} class="text-white/50 text-sm mt-3 leading-relaxed max-w-xs">
+          <p {...attrs('layout.footer.description')} class="text-white/50 text-sm mt-3 leading-relaxed max-w-xs">
             {footer.description}
           </p>
         )}
@@ -41,7 +46,7 @@ const socialIcons: Record<string, string> = {
                rel={link.external ? 'noopener noreferrer' : undefined}
                class="w-9 h-9 rounded-full bg-white/10 flex items-center justify-center hover:bg-brand-gold transition-colors"
                aria-label={link.label}>
-              <span {...fieldAttrs(`frame.footer.socialMedia.${i}.label`)} set:html={socialIcons[link.label.toLowerCase()] ?? link.label} />
+              <span {...attrs(`layout.footer.socialMedia.${i}.label`)} set:html={socialIcons[link.label.toLowerCase()] ?? link.label} />
             </a>
           ))}
         </div>
@@ -51,7 +56,7 @@ const socialIcons: Record<string, string> = {
         <div>
           {column.title && (
             <h4 class="font-serif text-lg text-white mb-4">
-              <span {...fieldAttrs(`frame.footer.navColumns.${i}.title`)}>{column.title}</span>
+              <span {...attrs(`layout.footer.navColumns.${i}.title`)}>{column.title}</span>
             </h4>
           )}
           {column.links.length > 0 ? (
@@ -59,7 +64,7 @@ const socialIcons: Record<string, string> = {
               {column.links.map((link, j) => (
                 <li>
                   <a href={link.href} class="text-white/50 hover:text-brand-gold transition-colors text-sm">
-                    <span {...fieldAttrs(`frame.footer.navColumns.${i}.links.${j}.label`)}>{link.label}</span>
+                    <span {...attrs(`layout.footer.navColumns.${i}.links.${j}.label`)}>{link.label}</span>
                   </a>
                 </li>
               ))}
@@ -85,7 +90,7 @@ const socialIcons: Record<string, string> = {
 
     <!-- Bottom Bar -->
     <div class="border-t border-white/10 pt-6 flex flex-col sm:flex-row justify-between items-center gap-3">
-      {copyrightText && <p class="text-white/30 text-xs"><span {...fieldAttrs('frame.copyright.text')}>{copyrightText}</span></p>}
+      {copyrightText && <p class="text-white/30 text-xs"><span {...attrs('layout.copyright.text')}>{copyrightText}</span></p>}
       <p class="text-white/30 text-xs">
         {socialMedia.map((link, i) => (
           <span>
@@ -94,7 +99,7 @@ const socialIcons: Record<string, string> = {
                target={link.external ? '_blank' : undefined}
                rel={link.external ? 'noopener noreferrer' : undefined}
                class="hover:text-brand-gold transition-colors">
-              <span {...fieldAttrs(`frame.footer.socialMedia.${i}.label`)}>{link.label}</span>
+              <span {...attrs(`layout.footer.socialMedia.${i}.label`)}>{link.label}</span>
             </a>
           </span>
         ))}

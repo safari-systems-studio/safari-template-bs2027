@@ -11,7 +11,7 @@ const sampleSite = JSON.parse(readFileSync(path.join(root, 'astro/src/data/site.
 
 describe('template contract (Astro)', () => {
   it('manifest declares versioned contract with SiteData input', () => {
-    assert.equal(manifest.contract.contractVersion, '1.1');
+    assert.equal(manifest.contract.contractVersion, '1.3');
     assert.equal(manifest.contract.protocolVersion, 'edit-bridge@1');
     assert.equal(manifest.contract.input, 'SiteData@1');
     assert.equal(manifest.contract.output.fieldAttribute, 'data-field');
@@ -26,6 +26,7 @@ describe('template contract (Astro)', () => {
       'index.html', 'about/index.html', 'contact/index.html',
       'destinations/index.html', 'packages/index.html',
       'destinations/serengeti/index.html', 'packages/classic-northern-circuit/index.html',
+      '404.html',
     ];
     for (const route of expected) {
       assert.ok(written.includes(route), `${route} route missing`);

@@ -1,5 +1,7 @@
 ---
+import type { BlogItem } from '@safari-systems-studio/template-engine';
 import type { SectionProps } from "../../data/site.ts";
+import { displayText } from "../../data/site.ts";
 import { fieldAttrs } from "../../data/bridge.ts";
 
 const { pageId, section, item } = Astro.props as SectionProps;
@@ -7,46 +9,47 @@ if (section.type !== 'blogDetail') {
   throw new Error(`BlogDetail expects blogDetail, got ${section.type}`);
 }
 
+const detail = item as BlogItem | undefined;
 const f = (prop: string) => fieldAttrs(`item.blog.${prop}`);
 const { authorLabel, publishedAtLabel, tagsLabel } = section;
-const eyebrow = item?.category;
-const title = item?.title;
-const subtitle = item?.excerpt;
-const body = item?.content || item?.description;
-const image = item?.heroImage || item?.cardImage;
+const eyebrow = detail && displayText(detail.data.name);
+const title = detail && displayText(detail.data.title);
+const subtitle = detail && displayText(detail.data.excerpt);
+const body = detail?.data.content;
+const image = detail?.data.coverImage;
 ---
 
 <article class="py-12 lg:py-16 bg-white">
   <div class="section-pad max-w-3xl mx-auto">
-    {eyebrow && <p class="text-brand-gold text-xs tracking-widest uppercase mb-3" {...f('category')}>{eyebrow}</p>}
+    {eyebrow && <p class="text-brand-gold text-xs tracking-widest uppercase mb-3" {...f('name')}>{eyebrow}</p>}
     {title && <h1 class="font-serif text-3xl lg:text-4xl text-brand-dark leading-tight mb-3" {...f('title')}>{title}</h1>}
     {subtitle && <p class="text-brand-gray/70 text-lg leading-relaxed mb-6" {...f('excerpt')}>{subtitle}</p>}
 
-    {(item?.author || item?.publishedAt || (item?.tags && item.tags.length > 0)) && (
+    {(detail?.data.author || detail?.data.publishedAt || detail?.data.tags.length) && (
       <dl class="flex flex-wrap gap-x-8 gap-y-3 mb-8 pt-5 border-t border-brand-lightGray text-sm">
-        {item?.author && (
+        {detail?.data.author && (
           <div>
             <dt class="text-brand-gray/50 text-xs uppercase tracking-wide">{authorLabel}</dt>
-            <dd class="text-brand-dark mt-0.5" {...f('author')}>{item.author}</dd>
+            <dd class="text-brand-dark mt-0.5" {...f('author')}>{detail.data.author}</dd>
           </div>
         )}
-        {item?.publishedAt && (
+        {detail?.data.publishedAt && (
           <div>
             <dt class="text-brand-gray/50 text-xs uppercase tracking-wide">{publishedAtLabel}</dt>
-            <dd class="text-brand-dark mt-0.5" {...f('publishedAt')}>{item.publishedAt}</dd>
+            <dd class="text-brand-dark mt-0.5" {...f('publishedAt')}>{detail.data.publishedAt}</dd>
           </div>
         )}
-        {item?.tags && item.tags.length > 0 && (
+        {detail && detail.data.tags.length > 0 && (
           <div>
             <dt class="text-brand-gray/50 text-xs uppercase tracking-wide">{tagsLabel}</dt>
-            <dd class="text-brand-dark mt-0.5">{item.tags.join(', ')}</dd>
+            <dd class="text-brand-dark mt-0.5">{detail.data.tags.join(', ')}</dd>
           </div>
         )}
       </dl>
     )}
 
-    {image && <img src={image} alt={item?.imageAlt || title} class="w-full rounded-sm max-h-[340px] object-cover object-center mb-8" />}
+    {image && <img src={image} alt={title} class="w-full rounded-sm max-h-[340px] object-cover object-center mb-8" />}
 
-    {body && <div class="text-brand-gray/80 leading-relaxed whitespace-pre-line" {...f(item?.content ? 'content' : 'description')}>{body}</div>}
+    {body && <div class="text-brand-gray/80 leading-relaxed whitespace-pre-line" {...f('content')}>{body}</div>}
   </div>
 </article>

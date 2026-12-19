@@ -1,5 +1,7 @@
 ---
+import type { DestinationItem } from '@safari-systems-studio/template-engine';
 import type { SectionProps } from "../../data/site.ts";
+import { displayList, displayText } from "../../data/site.ts";
 import { fieldAttrs } from "../../data/bridge.ts";
 
 const { pageId, section, item } = Astro.props as SectionProps;
@@ -7,14 +9,15 @@ if (section.type !== 'destinationDetail') {
   throw new Error(`DestinationDetail expects destinationDetail, got ${section.type}`);
 }
 
+const detail = item as DestinationItem | undefined;
 const f = (prop: string) => fieldAttrs(`item.destinations.${prop}`);
 const { highlightsTitle, bestSeasonLabel } = section;
-const eyebrow = item?.location;
-const title = item?.name;
-const subtitle = item?.tagline;
-const body = item?.description;
-const image = item?.heroImage || item?.cardImage;
-const highlights = item?.highlights;
+const eyebrow = detail && displayText(detail.data.location);
+const title = detail && displayText(detail.data.name);
+const subtitle = detail && displayText(detail.data.tagline);
+const body = detail?.data.description;
+const image = detail?.data.heroImage || detail?.data.cardImage;
+const highlights = detail && displayList(detail.data.highlights);
 ---
 
 <article class="py-12 lg:py-16 bg-white">
@@ -23,14 +26,14 @@ const highlights = item?.highlights;
     {title && <h1 class="font-serif text-3xl lg:text-4xl text-brand-dark leading-tight mb-3" {...f('name')}>{title}</h1>}
     {subtitle && <p class="text-brand-gray/70 text-lg leading-relaxed mb-6" {...f('tagline')}>{subtitle}</p>}
 
-    {item?.bestSeason && (
+    {detail?.data.bestSeason && (
       <dl class="mb-8 pt-5 border-t border-brand-lightGray text-sm">
         <dt class="text-brand-gray/50 text-xs uppercase tracking-wide">{bestSeasonLabel}</dt>
-        <dd class="text-brand-dark mt-0.5" {...f('bestSeason')}>{item.bestSeason}</dd>
+        <dd class="text-brand-dark mt-0.5" {...f('bestSeason')}>{displayText(detail.data.bestSeason)}</dd>
       </dl>
     )}
 
-    {image && <img src={image} alt={item?.imageAlt || title} class="w-full rounded-sm max-h-[340px] object-cover object-center mb-8" />}
+    {image && <img src={image} alt={detail?.data.imageAlt || title} class="w-full rounded-sm max-h-[340px] object-cover object-center mb-8" />}
 
     {body && <div class="text-brand-gray/80 leading-relaxed whitespace-pre-line" {...f('description')}>{body}</div>}
 

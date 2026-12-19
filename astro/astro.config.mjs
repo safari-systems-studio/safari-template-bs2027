@@ -10,9 +10,8 @@ const tailwindConfig = fileURLToPath(new URL("./tailwind.config.mjs", import.met
 const dataDir = fileURLToPath(new URL("./src/data/", import.meta.url));
 const fragmentDir = path.join(dataDir, "site");
 const fixtureDir = path.join(dataDir, "fixtures/collections");
-const siteFile = path.join(dataDir, "site.json");
-const renderFile = path.join(dataDir, "render-data.json");
 const contractVersion = "1.5";
+const VIRTUAL_ID = "\0virtual:sf-render-data";
 
 const readJson = (file) => JSON.parse(readFileSync(file, "utf8"));
 const writeJson = (file, value) => writeFileSync(file, `${JSON.stringify(value, null, 2)}\n`);
@@ -28,24 +27,41 @@ function readSite() {
   };
 }
 
-function writeSite(site) {
+function writeSiteFragments(site) {
   if (site.contractVersion !== contractVersion) throw new Error(`expected SiteData ${contractVersion}`);
   for (const name of fragmentNames) {
     writeJson(path.join(fragmentDir, `${name}.json`), site[name]);
   }
-  writeJson(siteFile, site);
-  writeJson(renderFile, {
-    contractVersion,
-    site,
-    collections: readCollectionFixtures(fixtureDir),
-  });
 }
 
-/** 编辑写回通道：workspace POST SiteData；模板自身合并开发 fixtures 后触发 HMR */
-function siteBridge() {
+function readRenderData() {
+  const file = process.env.SF_RENDER_DATA_FILE;
+  if (file) return readJson(file);
   return {
-    name: "sf-site-bridge",
+    contractVersion,
+    site: readSite(),
+    collections: readCollectionFixtures(fixtureDir),
+  };
+}
+
+/** RenderData 虚拟模块 + 编辑写回通道；workspace POST 只接 SiteData */
+function siteDataPlugin() {
+  return {
+    name: "sf-site-data",
+    resolveId(id) {
+      if (id === "virtual:sf-render-data") return VIRTUAL_ID;
+    },
+    load(id) {
+      if (id === VIRTUAL_ID) return `export default ${JSON.stringify(readRenderData())};`;
+    },
     configureServer(server) {
+      server.watcher.add([fragmentDir, fixtureDir]);
+      server.watcher.on("change", (file) => {
+        if (file.startsWith(fragmentDir) || file.startsWith(fixtureDir)) {
+          server.ws.send({ type: "full-reload" });
+        }
+      });
+
       server.middlewares.use("/__site", (req, res) => {
         res.setHeader("Access-Control-Allow-Origin", "*");
         res.setHeader("Access-Control-Allow-Headers", "content-type");
@@ -61,7 +77,8 @@ function siteBridge() {
           req.on("data", (c) => { body += c; });
           req.on("end", () => {
             try {
-              writeSite(JSON.parse(body));
+              writeSiteFragments(JSON.parse(body));
+              server.ws.send({ type: "full-reload" });
               res.setHeader("Content-Type", "application/json");
               res.end(JSON.stringify({ ok: true }));
             } catch (e) {
@@ -84,7 +101,7 @@ export default defineConfig({
   output: "static",
   build: { inlineStylesheets: "auto" },
   vite: {
-    plugins: [siteBridge()],
+    plugins: [siteDataPlugin()],
     define: {
       "import.meta.env.PREVIEW": JSON.stringify(preview ? "true" : "false"),
     },

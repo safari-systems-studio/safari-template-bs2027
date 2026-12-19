@@ -1,13 +1,12 @@
 ---
 import type { BlogGridSection } from '@safari-systems-studio/template-engine';
 import type { SectionProps } from "../../data/site.ts";
-import { displayText, getBlogPosts } from "../../data/site.ts";
+import { blogs, displayText } from "../../data/site.ts";
 import { sectionFieldAttrs } from "../../data/bridge.ts";
 import SectionHeader from "../shared/SectionHeader.astro";
 
 const { pageId, section } = Astro.props as SectionProps<BlogGridSection>;
 
-const posts = getBlogPosts();
 const { eyebrow, title, subtitle, links, emptyState } = section;
 const link = links[0];
 ---
@@ -26,7 +25,7 @@ const link = links[0];
     />
 
     <div class="grid gap-6 md:grid-cols-3 mt-10">
-      {posts.map((post) => (
+      {blogs.map((post) => (
         <a href={`/blog/${post.slug}`} class="group block bg-white rounded-card overflow-hidden shadow-card hover:shadow-card-hover transition-all duration-card">
           <img src={post.data.coverImage} alt={displayText(post.data.title)} class="aspect-[4/3] w-full object-cover group-hover:scale-105 transition-transform duration-card" />
           <div class="p-4">
@@ -37,7 +36,7 @@ const link = links[0];
       ))}
     </div>
 
-    {posts.length === 0 && (
+    {blogs.length === 0 && (
       <div class="text-center py-12">
         <p class="text-brand-gray/60">{emptyState}</p>
       </div>

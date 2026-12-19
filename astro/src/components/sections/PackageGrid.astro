@@ -1,13 +1,12 @@
 ---
 import type { PackageGridSection } from '@safari-systems-studio/template-engine';
 import type { SectionProps } from "../../data/site.ts";
-import { displayText, getPackages } from "../../data/site.ts";
+import { displayText, packages } from "../../data/site.ts";
 import { sectionFieldAttrs } from "../../data/bridge.ts";
 import SectionHeader from "../shared/SectionHeader.astro";
 
 const { pageId, section } = Astro.props as SectionProps<PackageGridSection>;
 
-const packages = getPackages();
 const { eyebrow, title, subtitle, links, emptyState, ctaLabel } = section;
 const link = links[0];
 ---

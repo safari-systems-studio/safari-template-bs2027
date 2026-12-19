@@ -4,10 +4,26 @@ import { mkdtempSync, readFileSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
 import { build } from '../src/build.mjs';
+import { readCollectionFixtures } from '../scripts/read-collections.mjs';
 
 const root = path.resolve(import.meta.dirname, '..');
 const manifest = JSON.parse(readFileSync(path.join(root, 'template.manifest.json'), 'utf8'));
-const renderData = JSON.parse(readFileSync(path.join(root, 'astro/src/data/render-data.json'), 'utf8'));
+const fragmentDir = path.join(root, 'astro/src/data/site');
+const fixtureDir = path.join(root, 'astro/src/data/fixtures/collections');
+const readJson = (file) => JSON.parse(readFileSync(file, 'utf8'));
+
+const site = {
+  contractVersion: '1.5',
+  globals: readJson(path.join(fragmentDir, 'globals.json')),
+  layout: readJson(path.join(fragmentDir, 'layout.json')),
+  tokens: readJson(path.join(fragmentDir, 'tokens.json')),
+  pages: readJson(path.join(fragmentDir, 'pages.json')),
+};
+const renderData = {
+  contractVersion: '1.5',
+  site,
+  collections: readCollectionFixtures(fixtureDir),
+};
 
 describe('template contract (Astro)', () => {
   it('manifest declares versioned contract with RenderData input', () => {
@@ -40,7 +56,7 @@ describe('template contract (Astro)', () => {
     const home = readFileSync(path.join(out, 'index.html'), 'utf8');
     assert.match(home, /Contract Test Tours/);
 
-    const sections = renderData.site.pages.home.sections;
+    const sections = site.pages.home.sections;
     const valueBody = sections.find((s) => s.type === 'valueProps').cards[0].body;
     const stats = sections.find((s) => s.type === 'testimonialStats').stats;
     assert.ok(home.includes(valueBody), 'valueProps cards should render from SiteData');
@@ -48,8 +64,8 @@ describe('template contract (Astro)', () => {
     assert.ok(home.includes('View All Destinations'), 'destinations section link should render');
     assert.ok(home.includes('View All Packages'), 'packages section link should render');
 
-    const after = JSON.parse(readFileSync(path.join(root, 'astro/src/data/render-data.json'), 'utf8'));
-    assert.equal(after.site.globals.brandName, renderData.site.globals.brandName);
+    const after = readJson(path.join(fragmentDir, 'globals.json'));
+    assert.equal(after.brandName, site.globals.brandName);
   });
 
   it('CLI accepts --render input file', async () => {

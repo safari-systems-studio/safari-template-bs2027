@@ -2,8 +2,8 @@ import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 
 const srcDir = fileURLToPath(new URL('./astro/src', import.meta.url));
-const sitePath = fileURLToPath(new URL('./astro/src/data/site.json', import.meta.url));
-const { tokens } = JSON.parse(readFileSync(sitePath, 'utf8'));
+const tokensPath = fileURLToPath(new URL('./astro/src/data/site/tokens.json', import.meta.url));
+const tokens = JSON.parse(readFileSync(tokensPath, 'utf8'));
 
 // W3C design tokens: use $value, do not duplicate the palette here.
 const tokenValue = (token) => token?.$value ?? token;

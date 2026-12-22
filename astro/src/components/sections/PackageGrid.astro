@@ -1,71 +1,17 @@
 ---
 import type { PackageGridSection } from '@safari-systems-studio/template-engine';
 import type { SectionProps } from "../../data/site.ts";
-import { displayText, packages } from "../../data/site.ts";
-import { sectionFieldAttrs } from "../../data/bridge.ts";
-import SectionHeader from "../shared/SectionHeader.astro";
+import { packages, resolveCollectionItems } from "../../data/site.ts";
+import CollectionGrid from "./CollectionGrid.astro";
 
 const { pageId, section } = Astro.props as SectionProps<PackageGridSection>;
-
-const { eyebrow, title, subtitle, links, emptyState, ctaLabel } = section;
-const link = links[0];
+const { eyebrow, title, subtitle, links, emptyState, ctaLabel, collectionId, itemIds } = section;
+const actualCollectionId = collectionId ?? 'packages';
+const shown = resolveCollectionItems(collectionId, itemIds, packages);
 ---
 
-<section class="py-16 lg:py-24 bg-brand-bg">
-  <div class="section-pad">
-    <SectionHeader
-      label={eyebrow}
-      title={title}
-      description={subtitle}
-      eyebrowAttrs={sectionFieldAttrs(pageId, section, 'eyebrow')}
-      titleAttrs={sectionFieldAttrs(pageId, section, 'title')}
-      descriptionAttrs={sectionFieldAttrs(pageId, section, 'subtitle')}
-      linkHref={link?.href}
-      linkLabel={link?.label}
-    />
-
-    <div class="grid gap-6 md:grid-cols-2 lg:grid-cols-4 mt-10">
-      {packages.map((j) => (
-        <a
-          href={`/packages/${j.slug}`}
-          class="group block bg-white rounded-card overflow-hidden shadow-card hover:shadow-card-hover transition-all duration-card"
-        >
-          <div class="relative overflow-hidden aspect-[4/3]">
-            <img
-              src={j.data.cardImage}
-              alt={j.data.imageAlt}
-              class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-card"
-            />
-            <div class="absolute top-3 left-3">
-              <span class="bg-brand-gold text-white text-xs font-semibold px-2.5 py-1 rounded-card">
-                {displayText(j.data.duration)}
-              </span>
-            </div>
-            <div class="absolute bottom-3 right-3">
-              <span class="bg-black/60 text-white text-xs px-2.5 py-1 rounded-card">
-                {j.data.price}
-              </span>
-            </div>
-          </div>
-          <div class="p-4">
-            <h3 class="font-serif text-lg text-brand-dark mb-1 group-hover:text-brand-gold transition-colors">
-              {displayText(j.data.title)}
-            </h3>
-            <p class="text-brand-gold/80 text-sm font-serif italic mb-2">{displayText(j.data.tagline)}</p>
-            <p class="text-brand-gray/60 text-xs line-clamp-2 leading-relaxed">{j.data.overview}</p>
-            <div class="mt-3 flex items-center gap-1 text-brand-gold text-sm group-hover:gap-2 transition-all">
-              <span class="text-xs tracking-wide uppercase">{ctaLabel}</span>
-              <span>&rarr;</span>
-            </div>
-          </div>
-        </a>
-      ))}
-    </div>
-
-    {packages.length === 0 && (
-      <div class="text-center py-12">
-        <p class="text-brand-gray/60">{emptyState}</p>
-      </div>
-    )}
-  </div>
-</section>
+<CollectionGrid
+  pageId={pageId} section={section} items={shown} collectionId={actualCollectionId}
+  eyebrow={eyebrow} title={title} subtitle={subtitle} emptyState={emptyState}
+  link={links?.[0]} ctaLabel={ctaLabel}
+/>

@@ -2,6 +2,7 @@ import { spawnSync } from 'node:child_process';
 import { cpSync, mkdirSync, readFileSync, writeFileSync, existsSync, readdirSync, mkdtempSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
+import { renderDataSchema } from '@safari-systems-studio/template-engine';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 
 const here = path.dirname(fileURLToPath(import.meta.url));
@@ -15,16 +16,20 @@ function arg(argv, name) {
 
 /** 跑 Astro 编译；沙箱会拦截 Astro 清理空目录（EISDIR），产物已生成时容忍 */
 function runAstro(env = {}) {
+  const dist = path.join(astroDir, 'dist');
+  rmSync(dist, { recursive: true, force: true });
   const result = spawnSync('pnpm', ['astro:build'], {
     cwd: root,
     encoding: 'utf8',
     env: { ...process.env, ...env },
   });
-  const html = path.join(astroDir, 'dist/index.html');
-  if (!existsSync(html)) {
+  if (result.status !== 0) {
     throw new Error(`astro build failed: ${result.stderr || result.stdout || `status ${result.status}`}`);
   }
-  return path.join(astroDir, 'dist');
+  if (!existsSync(path.join(dist, 'index.html'))) {
+    throw new Error(`astro build produced no index.html: ${result.stdout || result.stderr || `status ${result.status}`}`);
+  }
+  return dist;
 }
 
 function collectFiles(dir, base = dir) {
@@ -42,24 +47,25 @@ function collectFiles(dir, base = dir) {
  * 入参写到临时文件，经 SF_RENDER_DATA_FILE 注入 virtual module；不污染模板工作树。
  */
 export function build(renderData, out) {
-  if (!renderData || renderData.contractVersion !== '1.5' || !renderData.site || !Array.isArray(renderData.collections)) {
-    throw new Error('template build expects RenderData@1 (contractVersion "1.5")');
+  const parsed = renderDataSchema.safeParse(renderData);
+  if (!parsed.success) {
+    throw new Error(`template build expects RenderData@1: ${JSON.stringify(parsed.error.issues.slice(0, 3))}`);
   }
   mkdirSync(out, { recursive: true });
 
   const work = mkdtempSync(path.join(tmpdir(), 'sf-render-'));
   const renderFile = path.join(work, 'render-data.json');
-  writeFileSync(renderFile, JSON.stringify(renderData, null, 2));
+  writeFileSync(renderFile, JSON.stringify(parsed.data, null, 2));
 
   try {
     const dist = runAstro({ PREVIEW: 'false', SF_RENDER_DATA_FILE: renderFile });
-    const pages = collectFiles(dist).filter((f) => f.endsWith('.html'));
-    for (const rel of pages) {
+    const files = collectFiles(dist);
+    for (const rel of files) {
       const target = path.join(out, rel);
       mkdirSync(path.dirname(target), { recursive: true });
       cpSync(path.join(dist, rel), target);
     }
-    return pages;
+    return files.filter((f) => f.endsWith('.html'));
   } finally {
     rmSync(work, { recursive: true, force: true });
   }

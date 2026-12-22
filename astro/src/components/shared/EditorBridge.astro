@@ -15,6 +15,25 @@ const preview = isPreview();
         if (window.parent !== window) window.parent.postMessage({ source: 'sf-template', type, ...payload }, '*');
       };
       const closestField = (t) => t instanceof Element ? t.closest('[data-field]') : null;
+
+      /** 媒体引用解析：浏览器不认识 media://，移除属性避免报错，问 workspace 要 data URL 后回填 */
+      const pendingMedia = new Map();
+      let mediaReqId = 0;
+      const resolveMedia = () => {
+        const refs = new Set();
+        document.querySelectorAll('[src^="media://"], [poster^="media://"]').forEach((el) => {
+          for (const attr of ['src', 'poster']) {
+            const val = el.getAttribute(attr);
+            if (val && val.startsWith('media://')) {
+              if (!pendingMedia.has(val)) pendingMedia.set(val, []);
+              pendingMedia.get(val).push({ el, attr });
+              refs.add(val);
+              el.removeAttribute(attr); // 阻止浏览器发起 unknown scheme 请求
+            }
+          }
+        });
+        if (refs.size) post('resolve-media', { refs: [...refs], requestId: ++mediaReqId });
+      };
       /** 自动统计每个 field 在 DOM 中的出现位置，标签由最近的语义容器推断 */
       const collectOccurrences = () => {
         const map = {};
@@ -31,6 +50,9 @@ const preview = isPreview();
         return map;
       };
       document.addEventListener('click', (e) => {
+        // 预览态是编辑模式：任何链接点击都不跳转（内部锚点也不导航）
+        const anchor = e.target instanceof Element ? e.target.closest('a') : null;
+        if (anchor) e.preventDefault();
         const f = closestField(e.target);
         if (f) { e.preventDefault(); e.stopPropagation(); post('field-select', { fieldId: f.getAttribute('data-field') }); }
         else post('blank-click');
@@ -49,13 +71,40 @@ const preview = isPreview();
             matches[idx]?.scrollIntoView({ behavior: 'smooth', block: 'center' });
           }
         }
+        if (d.type === 'media-resolved' && d.urls) {
+          for (const [ref, url] of Object.entries(d.urls)) {
+            for (const { el, attr } of pendingMedia.get(ref) || []) {
+              if (url) {
+                el.setAttribute(attr, url);
+                if (el.tagName === 'VIDEO') el.load?.(); // 换 src/poster 后需重新加载
+              }
+            }
+            pendingMedia.delete(ref);
+          }
+        }
         if (d.type === 'set-value' && d.fieldId) {
           // 编辑即时生效：同 fieldId 的所有标记元素一起更新（brand 同时出现在 Header/Footer）
           document.querySelectorAll('[data-field]').forEach((el) => {
-            if (el.getAttribute('data-field') === d.fieldId && typeof d.value === 'string') el.textContent = d.value;
+            if (el.getAttribute('data-field') !== d.fieldId || typeof d.value !== 'string') return;
+            const prop = d.fieldId.split('.').pop();
+            if (prop === 'href' || prop === 'src' || prop === 'poster') {
+              el.setAttribute(prop, d.value);
+            } else if (prop === 'backgroundImage') {
+              el.style.backgroundImage = `url("${d.value}")`;
+            } else if (prop === 'stars' || prop === 'video') {
+              const n = Number(d.value);
+              if (prop === 'stars' && Number.isFinite(n) && n > 0) el.textContent = '★'.repeat(n);
+              else if (prop === 'video' && el instanceof HTMLVideoElement) el.src = d.value;
+              else el.textContent = d.value;
+            } else {
+              el.textContent = d.value;
+            }
           });
+          // 媒体字段：DOM 重渲染后重新解析 media://
+          queueMicrotask(resolveMedia);
         }
       });
+      resolveMedia();
       post('ready', { occurrences: collectOccurrences() });
     })();
   </script>

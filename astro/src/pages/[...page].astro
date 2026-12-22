@@ -33,10 +33,14 @@ export function getStaticPaths() {
 
       const base = page.path.replace(/^\//, '').split('/')[0];
       for (const item of collection.items) {
-        paths.push({
-          params: { page: `${base}/${item.slug}` },
-          props: { pageId, page, item },
-        });
+        const slugs = new Set([item.slug]);
+        if (import.meta.env.PREVIEW === 'true') slugs.add(item.id);
+        for (const slug of slugs) {
+          paths.push({
+            params: { page: `${base}/${slug}` },
+            props: { pageId, page, item },
+          });
+        }
       }
       continue;
     }
@@ -66,7 +70,10 @@ const sectionComponents = {
   blogDetail: BlogDetail,
 } satisfies Record<Section['type'], unknown>;
 
-const { pageId, page, item } = Astro.props as Props;
+const { pageId, item } = Astro.props as Props;
+// getStaticPaths 在 dev 下只跑一次、props 里的 page 是启动快照。
+// 渲染期从 siteData（已含 override）重新取，确保 override 注入生效。
+const page = siteData.pages[pageId];
 const { title, description, image, sections } = page;
 const resolvedTitle = item
   ? `${displayText(item.data.name)} — ${siteData.globals.brandName}`

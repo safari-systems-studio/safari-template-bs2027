@@ -31,10 +31,11 @@ const links = topBar?.links;
       {links && links.length > 0 && <span class="text-white/20">|</span>}
       {links?.map((link, i) => (
         <a href={link.href}
+           {...attrs(`layout.topBar.links.${i}.label`)}
            target={link.external ? '_blank' : undefined}
            rel={link.external ? 'noopener noreferrer' : undefined}
            class="hover:text-brand-gold transition-colors">
-          <span {...attrs(`layout.topBar.links.${i}.label`)}>{link.label}</span>
+          <span>{link.label}</span>
         </a>
       ))}
     </div>

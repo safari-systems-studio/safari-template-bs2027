@@ -1,6 +1,6 @@
 import { describe, it } from 'node:test';
 import assert from 'node:assert/strict';
-import { mkdtempSync, readFileSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdtempSync, readFileSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
 import { build } from '../src/build.mjs';
@@ -53,6 +53,8 @@ describe('template contract (Astro)', () => {
       assert.doesNotMatch(page, /data-field=/, `${route} leaks editor attribute`);
       assert.doesNotMatch(page, /source: 'sf-template'/, `${route} leaks editor bridge`);
     }
+    assert.ok(existsSync(path.join(out, 'images/photos/hero.jpg')), 'static images must be copied');
+    assert.ok(existsSync(path.join(out, 'favicon.svg')), 'favicon must be copied');
     const home = readFileSync(path.join(out, 'index.html'), 'utf8');
     assert.match(home, /Contract Test Tours/);
 
@@ -66,6 +68,13 @@ describe('template contract (Astro)', () => {
 
     const after = readJson(path.join(fragmentDir, 'globals.json'));
     assert.equal(after.brandName, site.globals.brandName);
+  });
+
+  it('rejects invalid RenderData before running Astro', () => {
+    assert.throws(
+      () => build({ contractVersion: '1.5', site: {} }, path.join(tmpdir(), 'sf-invalid-render')),
+      /RenderData@1/,
+    );
   });
 
   it('CLI accepts --render input file', async () => {

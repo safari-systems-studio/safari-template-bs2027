@@ -24,13 +24,16 @@ const icons: Record<string, string> = {
       titleAttrs={sectionFieldAttrs(pageId, section, 'title')}
     />
     <div class="grid gap-8 md:grid-cols-3 mt-12">
-      {cards.map((card) => (
+      {cards.map((card, i) => (
         <div class="text-center px-4">
           {card.image && icons[card.image] && (
-            <div class="w-16 h-16 mx-auto mb-5 rounded-full bg-brand-bg flex items-center justify-center" set:html={icons[card.image]} />
+            <div class="w-16 h-16 mx-auto mb-5 rounded-full bg-brand-bg flex items-center justify-center"
+              {...sectionFieldAttrs(pageId, section, `cards.${i}.image`)} set:html={icons[card.image]} />
           )}
-          {card.title && <h3 class="font-serif text-xl text-brand-dark mb-3">{card.title}</h3>}
-          {card.body && <p class="text-brand-gray/80 text-sm leading-relaxed">{card.body}</p>}
+          {card.title && <h3 class="font-serif text-xl text-brand-dark mb-3"
+            {...sectionFieldAttrs(pageId, section, `cards.${i}.title`)}>{card.title}</h3>}
+          {card.body && <p class="text-brand-gray/80 text-sm leading-relaxed"
+            {...sectionFieldAttrs(pageId, section, `cards.${i}.body`)}>{card.body}</p>}
         </div>
       ))}
     </div>

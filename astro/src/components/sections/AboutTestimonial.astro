@@ -19,17 +19,19 @@ const cta = links?.[0];
 
     <!-- Stats -->
     <div class="grid grid-cols-2 md:grid-cols-4 gap-8 max-w-3xl mx-auto mt-10">
-      {stats.map((s) => (
+      {stats.map((s, i) => (
         <div>
-          <p class="font-serif text-4xl lg:text-5xl text-brand-gold mb-2">{s.value}</p>
-          <p class="text-brand-gray/60 text-sm tracking-wider uppercase">{s.label}</p>
+          <p class="font-serif text-4xl lg:text-5xl text-brand-gold mb-2"
+            {...sectionFieldAttrs(pageId, section, `stats.${i}.value`)}>{s.value}</p>
+          <p class="text-brand-gray/60 text-sm tracking-wider uppercase"
+            {...sectionFieldAttrs(pageId, section, `stats.${i}.label`)}>{s.label}</p>
         </div>
       ))}
     </div>
 
     {cta && (
       <div class="mt-12">
-        <Button href={cta.href} variant="secondary" size="md">{cta.label}</Button>
+        <Button href={cta.href} variant="secondary" size="md" dataField={sectionFieldAttrs(pageId, section, 'links.0.label')['data-field']}>{cta.label}</Button>
       </div>
     )}
   </div>

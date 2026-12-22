@@ -18,6 +18,7 @@ const media = section.type === 'heroMedia'
       {media && (
         <div class="overflow-hidden rounded-card">
           <video
+            {...sectionFieldAttrs(pageId, section, 'video')}
             src={media.video}
             poster={media.poster}
             autoplay
@@ -40,7 +41,7 @@ const media = section.type === 'heroMedia'
         <p class="text-brand-gray/80 text-lg leading-relaxed mb-8" {...sectionFieldAttrs(pageId, section, 'body')}>
           {body}
         </p>
-        <ButtonGroup links={links} size="lg" align="start" />
+        <ButtonGroup links={links} size="lg" align="start" pageId={pageId} section={section} />
       </div>
     </div>
   </div>

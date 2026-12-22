@@ -1,0 +1,102 @@
+---
+import type { CollectionItem } from '@safari-systems-studio/template-engine';
+import type { Section } from '@safari-systems-studio/template-engine';
+import { GRID_CONFIG, safeText } from '../../data/site.ts';
+import { sectionFieldAttrs } from '../../data/bridge.ts';
+import SectionHeader from '../shared/SectionHeader.astro';
+
+type Props = {
+  pageId: string;
+  section: Section;
+  items: CollectionItem[];
+  collectionId: string;
+  eyebrow: string;
+  title: string;
+  subtitle: string;
+  emptyState: string;
+  link?: { href: string; label: string };
+  ctaLabel?: string;
+};
+const {
+  pageId, section, items, collectionId, eyebrow, title, subtitle, emptyState, link, ctaLabel,
+} = Astro.props as Props;
+
+// 按实际 collectionId 选配置；未知集合用通用 card 配置兜底，不崩溃
+const config = GRID_CONFIG[collectionId] ?? {
+  hrefPrefix: '', imageField: '', titleField: 'name', layout: 'card' as const,
+};
+const text = (item: CollectionItem, field?: string) => field ? safeText(item, field) : '';
+---
+
+<section class="py-16 lg:py-24 bg-brand-bg">
+  <div class="section-pad">
+    <SectionHeader
+      label={eyebrow}
+      title={title}
+      description={subtitle}
+      eyebrowAttrs={sectionFieldAttrs(pageId, section, 'eyebrow')}
+      titleAttrs={sectionFieldAttrs(pageId, section, 'title')}
+      descriptionAttrs={sectionFieldAttrs(pageId, section, 'subtitle')}
+      linkHref={link?.href}
+      linkLabel={link?.label}
+      linkAttrs={sectionFieldAttrs(pageId, section, 'links.0.label')}
+    />
+
+    <div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-4 mt-10">
+      {items.map((item) => (
+        <a
+          href={config.hrefPrefix ? `${config.hrefPrefix}/${item.slug}` : '#'}
+          class="group block bg-white rounded-card overflow-hidden shadow-card hover:shadow-card-hover transition-all duration-card"
+        >
+          <div class="relative overflow-hidden aspect-[4/3]">
+            {config.imageField && text(item, config.imageField) && (
+              <img
+                src={text(item, config.imageField)}
+                alt={text(item, 'imageAlt')}
+                class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-card"
+              />
+            )}
+            {config.layout === 'overlay' ? (
+              <>
+                <div class="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent"></div>
+                <div class="absolute bottom-0 left-0 right-0 p-4">
+                  {config.overlineField && <p class="text-brand-gold/80 text-xs tracking-widest uppercase mb-1">{text(item, config.overlineField)}</p>}
+                  <h3 class="font-serif text-lg lg:text-xl text-white leading-tight">{text(item, config.titleField)}</h3>
+                  {config.subtitleField && <p class="text-white/70 text-sm mt-1 font-serif italic">{text(item, config.subtitleField)}</p>}
+                </div>
+              </>
+            ) : (
+              <>
+                {config.overlineField && (
+                  <div class="absolute top-3 left-3">
+                    <span class="bg-brand-gold text-white text-xs font-semibold px-2.5 py-1 rounded-card">{text(item, config.overlineField)}</span>
+                  </div>
+                )}
+                {config.metaFields?.map((m) => (
+                  <div class={`absolute bottom-3 right-3`}>
+                    <span class={`${m.style === 'dark' ? 'bg-black/60' : 'bg-brand-gold'} text-white text-xs px-2.5 py-1 rounded-card`}>{text(item, m.field)}</span>
+                  </div>
+                ))}
+              </>
+            )}
+          </div>
+          {config.layout === 'card' && (
+            <div class="p-4">
+              <h3 class="font-serif text-lg text-brand-dark mb-1 group-hover:text-brand-gold transition-colors">{text(item, config.titleField)}</h3>
+              {config.subtitleField && <p class="text-brand-gold/80 text-sm font-serif italic mb-2">{text(item, config.subtitleField)}</p>}
+              {ctaLabel && (
+                <div class="mt-3 flex items-center gap-1 text-brand-gold text-sm group-hover:gap-2 transition-all">
+                  <span class="text-xs tracking-wide uppercase" {...sectionFieldAttrs(pageId, section, 'ctaLabel')}>{ctaLabel}</span><span>&rarr;</span>
+                </div>
+              )}
+            </div>
+          )}
+        </a>
+      ))}
+    </div>
+
+    {items.length === 0 && (
+      <div class="text-center py-12"><p class="text-brand-gray/60">{emptyState}</p></div>
+    )}
+  </div>
+</section>

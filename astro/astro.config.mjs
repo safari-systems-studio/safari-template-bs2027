@@ -1,22 +1,27 @@
 import { defineConfig } from "astro/config";
 import tailwind from "@astrojs/tailwind";
 import { fileURLToPath } from "node:url";
-import { readFileSync, writeFileSync } from "node:fs";
+import { readFileSync } from "node:fs";
 import path from "node:path";
-import { readCollectionFixtures } from "../scripts/read-collections.mjs";
+import { resolveSiteData, siteOverrideSchema, fetchSupabaseCollections } from "@safari-systems-studio/template-engine";
 
 const preview = process.env.PREVIEW === "true";
 const tailwindConfig = fileURLToPath(new URL("./tailwind.config.mjs", import.meta.url));
 const dataDir = fileURLToPath(new URL("./src/data/", import.meta.url));
 const fragmentDir = path.join(dataDir, "site");
-const fixtureDir = path.join(dataDir, "fixtures/collections");
 const contractVersion = "1.5";
+/** collection SSOT：Supabase items/packages/blogs；无凭证时明确报错 */
+async function loadCollections() {
+  const url = process.env.SUPABASE_URL;
+  const key = process.env.SUPABASE_SERVICE_ROLE_KEY || process.env.SUPABASE_ANON_KEY;
+  if (!url || !key) throw new Error('template dev requires SUPABASE_URL + SUPABASE_ANON_KEY (collection SSOT)');
+  return fetchSupabaseCollections({ url, key });
+}
 const VIRTUAL_ID = "\0virtual:sf-render-data";
 
 const readJson = (file) => JSON.parse(readFileSync(file, "utf8"));
-const writeJson = (file, value) => writeFileSync(file, `${JSON.stringify(value, null, 2)}\n`);
-const fragmentNames = ["globals", "layout", "tokens", "pages"];
 
+/** 模板兜底 SiteData：fragments 只读，workspace 永不写入 */
 function readSite() {
   return {
     contractVersion,
@@ -27,37 +32,50 @@ function readSite() {
   };
 }
 
-function writeSiteFragments(site) {
-  if (site.contractVersion !== contractVersion) throw new Error(`expected SiteData ${contractVersion}`);
-  for (const name of fragmentNames) {
-    writeJson(path.join(fragmentDir, `${name}.json`), site[name]);
-  }
-}
+/** 用户稀疏 override（内存态，仅 dev 预览；不落盘到 fragments） */
+let currentOverride = {};
 
-function readRenderData() {
+async function readRenderData() {
   const file = process.env.SF_RENDER_DATA_FILE;
-  if (file) return readJson(file);
+  if (file) return readJson(file); // 发布构建：builder 注入完整 RenderData
+  if (!preview) throw new Error('build requires SF_RENDER_DATA_FILE; dev uses Supabase collections');
   return {
     contractVersion,
-    site: readSite(),
-    collections: readCollectionFixtures(fixtureDir),
+    site: resolveSiteData(readSite(), currentOverride),
+    collections: await loadCollections(),
   };
 }
 
-/** RenderData 虚拟模块 + 编辑写回通道；workspace POST 只接 SiteData */
+/** 发布构建用静态 JSON；dev 用 Proxy 指向 globalThis 上的可变引用，override 更新后所有读取方即时可见。
+ *  site.ts 的 siteData 持有 renderData.site 引用，POST 时 Object.assign 原地替换其 pages 等属性即生效。 */
+const renderDataModule = preview
+  ? `export default new Proxy({}, { get(_t, key) { return globalThis.__SF_RENDER_DATA?.[key]; } });`
+  : null; // build 走 SF_RENDER_DATA_FILE，在 load() 中读取
+
+/**
+ * RenderData 虚拟模块 + override 注入端点。
+ * 模板只从 virtual:sf-render-data 取数据，不关心来自兜底还是 override。
+ * GET /__site 返回兜底（只读）；POST /__site 接收 override（存内存，不写 fragments）。
+ */
 function siteDataPlugin() {
   return {
     name: "sf-site-data",
     resolveId(id) {
       if (id === "virtual:sf-render-data") return VIRTUAL_ID;
     },
-    load(id) {
-      if (id === VIRTUAL_ID) return `export default ${JSON.stringify(readRenderData())};`;
+    async load(id) {
+      if (id !== VIRTUAL_ID) return;
+      const data = await readRenderData();
+      if (preview) {
+        if (!globalThis.__SF_RENDER_DATA) globalThis.__SF_RENDER_DATA = data;
+        return renderDataModule;
+      }
+      return `export default ${JSON.stringify(data)};`;
     },
     configureServer(server) {
-      server.watcher.add([fragmentDir, fixtureDir]);
+      server.watcher.add([fragmentDir]);
       server.watcher.on("change", (file) => {
-        if (file.startsWith(fragmentDir) || file.startsWith(fixtureDir)) {
+        if (file.startsWith(fragmentDir)) {
           server.ws.send({ type: "full-reload" });
         }
       });
@@ -75,9 +93,17 @@ function siteDataPlugin() {
         if (req.method === "POST") {
           let body = "";
           req.on("data", (c) => { body += c; });
-          req.on("end", () => {
+          req.on("end", async () => {
             try {
-              writeSiteFragments(JSON.parse(body));
+              const parsed = siteOverrideSchema.parse(JSON.parse(body));
+              currentOverride = parsed;
+              // 原地更新 site 对象：site.ts 的 siteData 持有该引用，pages 等属性替换后即时可见
+              const fresh = await readRenderData();
+              if (globalThis.__SF_RENDER_DATA) {
+                Object.assign(globalThis.__SF_RENDER_DATA.site, fresh.site);
+              } else {
+                globalThis.__SF_RENDER_DATA = fresh;
+              }
               server.ws.send({ type: "full-reload" });
               res.setHeader("Content-Type", "application/json");
               res.end(JSON.stringify({ ok: true }));

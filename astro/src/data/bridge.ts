@@ -22,5 +22,6 @@ export function sectionFieldAttrs(
   section: Section,
   prop: string,
 ): Record<string, string> {
+  if (!pageId || !section.id) throw new Error('section field requires pageId and section.id');
   return getFieldAttrs(`${pageId}.${section.id}.${prop}`);
 }

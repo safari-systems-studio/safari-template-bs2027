@@ -10,6 +10,7 @@ interface Props {
   descriptionAttrs?: Record<string, string>;
   linkHref?: string;
   linkLabel?: string;
+  linkAttrs?: Record<string, string>;
 }
 
 const {
@@ -21,6 +22,7 @@ const {
   descriptionAttrs = {},
   linkHref,
   linkLabel,
+  linkAttrs = {},
 } = Astro.props;
 ---
 
@@ -41,6 +43,7 @@ const {
   {linkHref && linkLabel && (
     <a
       href={linkHref}
+      {...linkAttrs}
       class="inline-flex items-center gap-1.5 text-brand-gold text-sm font-bold tracking-tight hover:text-brand-dark transition-colors mt-4 border-b border-brand-gold hover:border-brand-dark pb-0.5"
     >
       {linkLabel}

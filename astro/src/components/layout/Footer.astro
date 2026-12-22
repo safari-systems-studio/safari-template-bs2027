@@ -63,8 +63,8 @@ const socialIcons: Record<string, string> = {
             <ul class="space-y-2.5">
               {column.links.map((link, j) => (
                 <li>
-                  <a href={link.href} class="text-white/50 hover:text-brand-gold transition-colors text-sm">
-                    <span {...attrs(`layout.footer.navColumns.${i}.links.${j}.label`)}>{link.label}</span>
+                  <a href={link.href} {...attrs(`layout.footer.navColumns.${i}.links.${j}.label`)} class="text-white/50 hover:text-brand-gold transition-colors text-sm">
+                    <span>{link.label}</span>
                   </a>
                 </li>
               ))}
@@ -74,12 +74,13 @@ const socialIcons: Record<string, string> = {
               {globals.whatsapp && (
                 <li>
                   <a href={`https://wa.me/${globals.whatsapp.replace(/\s|\+/g, "")}`}
+                     {...attrs('globals.whatsapp')}
                      target="_blank" rel="noopener noreferrer" class="hover:text-brand-gold transition-colors">
                     {globals.whatsapp}
                   </a>
                 </li>
               )}
-              {globals.email && <li><a href={`mailto:${globals.email}`} class="hover:text-brand-gold transition-colors break-all">{globals.email}</a></li>}
+              {globals.email && <li><a href={`mailto:${globals.email}`} {...attrs('globals.email')} class="hover:text-brand-gold transition-colors break-all">{globals.email}</a></li>}
               {globals.wechat && <li>{globals.wechat}</li>}
               {globals.registeredIn && <li>{globals.registeredIn}</li>}
             </ul>

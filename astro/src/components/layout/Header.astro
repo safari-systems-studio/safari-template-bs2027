@@ -18,8 +18,8 @@ const cta = header.cta;
 <header class="bg-brand-dark">
   <div class="section-pad flex items-center justify-between py-4">
     <!-- Logo -->
-    <a href="/" class="flex items-center gap-3 group">
-      <span {...attrs('globals.brandName')} class="font-serif text-2xl lg:text-3xl text-white group-hover:text-brand-gold transition-colors">
+    <a href="/" {...attrs('globals.brandName')} class="flex items-center gap-3 group">
+      <span class="font-serif text-2xl lg:text-3xl text-white group-hover:text-brand-gold transition-colors">
         {brandName}
       </span>
     </a>
@@ -27,12 +27,12 @@ const cta = header.cta;
     <!-- Desktop Nav -->
     <nav class="hidden lg:flex items-center gap-8">
       {nav.map((item, i) => (
-        <a href={item.href} class="text-white/70 hover:text-brand-gold transition-colors text-sm tracking-wide uppercase">
-          <span {...attrs(`nav.${i}.label`)}>{item.label}</span>
+        <a href={item.href} {...attrs(`nav.${i}.label`)} class="text-white/70 hover:text-brand-gold transition-colors text-sm tracking-wide uppercase">
+          <span>{item.label}</span>
         </a>
       ))}
       {cta && (
-        <Button href={cta.href} variant="gold" size="sm"><span {...attrs('layout.header.cta.label')}>{cta.label}</span></Button>
+        <Button href={cta.href} variant="gold" size="sm" dataField={attrs('layout.header.cta.label')['data-field']}><span>{cta.label}</span></Button>
       )}
     </nav>
 
@@ -55,12 +55,12 @@ const cta = header.cta;
   >
     <nav class="section-pad py-6 flex flex-col gap-4">
       {nav.map((item, i) => (
-        <a href={item.href} class="text-white/80 hover:text-brand-gold transition-colors text-lg">
-          <span {...attrs(`nav.${i}.label`)}>{item.label}</span>
+        <a href={item.href} {...attrs(`nav.${i}.label`)} class="text-white/80 hover:text-brand-gold transition-colors text-lg">
+          <span>{item.label}</span>
         </a>
       ))}
       {cta && (
-        <Button href={cta.href} variant="gold" size="md" class="mt-2"><span {...attrs('layout.header.cta.label')}>{cta.label}</span></Button>
+        <Button href={cta.href} variant="gold" size="md" class="mt-2" dataField={attrs('layout.header.cta.label')['data-field']}><span>{cta.label}</span></Button>
       )}
     </nav>
   </div>

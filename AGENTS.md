@@ -13,22 +13,23 @@
 
 ## 依赖
 
-- 只依赖 `@safari-systems-studio/template-engine`（GitHub Packages 私有包，`^0.8.1`）
+- 只依赖 `@safari-systems-studio/template-engine`（GitHub Packages 私有包，`^1.12.0`，独立仓 `../sf-template-engine` 发布；只提供契约类型/派生，零数据）
 - 本地安装需在 `~/.npmrc` 配 PAT（`read:packages`）；仓库 `.npmrc` 只放 registry 映射
 - 包以编译产物（`.js` + `.d.ts`）发布，消费方 Node 22+ 或 Vite/TS 链
 - 本仓安装的是发布版；主仓改了契约导出后需发新版再安装
 
 ## 数据分层
 
-- `astro/src/data/site/*.json`：SiteData 源片段（globals/layout/tokens/pages），workspace 写回落到这些文件。
-- `astro/src/data/fixtures/collections/*.json`：模板开发假数据，按 id 拆为 `destinations.json` / `packages.json` / `blogs.json`；只用于 dev/preview。
-- `virtual:sf-render-data`：Vite 虚拟模块，运行时组装 RenderData；dev 用 fragments + fixtures，build 用 `--render` 注入的外部数据。
+- `astro/src/data/site/*.json`：模板兜底 SiteData（globals/layout/tokens/pages），**只读**；workspace 永不写入，无 git commit。
+- `astro/src/data/fixtures/collections/*.json`：模板开发假数据，按 id 拆为 `destinations.json` / `packages.json` / `blogs.json`；仅用于契约测试，dev/preview 已改走 Supabase。
+- `virtual:sf-render-data`：Vite 虚拟模块，模板取数据的**唯一约定入口**；dev 用 `resolveSiteData(fragments, override)` 组装，build 用 `--render` 注入的外部数据。模板只从此处读，不关心数据来自兜底还是 override。
 - 仓库不再保存 `site.json` / `render-data.json` 生成物；`pnpm site:build` 只做数据校验并打印摘要。
-- 初始 SiteData 内容与主仓 `packages/template-engine/src/data/site.fixture.json` 一致。
+- fragments 是**模板兜底真源**；用户改动是稀疏 override（存 Supabase `posts` 表运行态 override 行，由主进程投影到模板 dev），不落本仓；契约包零数据。
 
 ## 写者
 
-- 开发：`pnpm dev` 的中间件 `GET/POST /__site` 只接收 SiteData，写入 fragments，并触发 full reload。
+- 开发：`pnpm dev` 中间件 `GET /__site` 返回只读兜底；`POST /__site` 接收**稀疏 override**（siteOverrideSchema 校验），存内存并原地更新共享 renderData 引用（Proxy），触发 full reload，**不写 fragments**。
+- dev 下 `[...page].astro` 渲染期从 `siteData.pages[pageId]` 实时取（getStaticPaths 只生成路由），确保 override 注入生效。
 - 构建：`pnpm build --render <render-data.json> --out <dir>`；入参写到临时文件，经 `SF_RENDER_DATA_FILE` 注入 virtual module，不污染模板工作树。
 - 生产：builder 从 Supabase 读 collections 并注入 RenderData；缺失数据源必须报错，禁止静默使用 fixtures。
 

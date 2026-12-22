@@ -1,56 +1,17 @@
 ---
 import type { DestinationGridSection } from '@safari-systems-studio/template-engine';
 import type { SectionProps } from "../../data/site.ts";
-import { destinations, displayText } from "../../data/site.ts";
-import { sectionFieldAttrs } from "../../data/bridge.ts";
-import SectionHeader from "../shared/SectionHeader.astro";
+import { destinations, resolveCollectionItems } from "../../data/site.ts";
+import CollectionGrid from "./CollectionGrid.astro";
 
 const { pageId, section } = Astro.props as SectionProps<DestinationGridSection>;
-
-const { eyebrow, title, subtitle, links, emptyState } = section;
-const link = links[0];
+const { eyebrow, title, subtitle, links, emptyState, collectionId, itemIds } = section;
+const actualCollectionId = collectionId ?? 'destinations';
+const shown = resolveCollectionItems(collectionId, itemIds, destinations);
 ---
 
-<section class="py-16 lg:py-24 bg-brand-bg">
-  <div class="section-pad">
-    <SectionHeader
-      label={eyebrow}
-      title={title}
-      description={subtitle}
-      eyebrowAttrs={sectionFieldAttrs(pageId, section, 'eyebrow')}
-      titleAttrs={sectionFieldAttrs(pageId, section, 'title')}
-      descriptionAttrs={sectionFieldAttrs(pageId, section, 'subtitle')}
-      linkHref={link?.href}
-      linkLabel={link?.label}
-    />
-
-    <div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-4 mt-10">
-      {destinations.map((dest) => (
-        <a
-          href={`/destinations/${dest.slug}`}
-          class="group block bg-white rounded-card overflow-hidden shadow-card hover:shadow-card-hover transition-all duration-card"
-        >
-          <div class="relative overflow-hidden aspect-[4/3]">
-            <img
-              src={dest.data.cardImage}
-              alt={dest.data.imageAlt}
-              class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-card"
-            />
-            <div class="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent"></div>
-            <div class="absolute bottom-0 left-0 right-0 p-4">
-              <p class="text-brand-gold/80 text-xs tracking-widest uppercase mb-1">{displayText(dest.data.location)}</p>
-              <h3 class="font-serif text-lg lg:text-xl text-white leading-tight">{displayText(dest.data.name)}</h3>
-              <p class="text-white/70 text-sm mt-1 font-serif italic">{displayText(dest.data.tagline)}</p>
-            </div>
-          </div>
-        </a>
-      ))}
-    </div>
-
-    {destinations.length === 0 && (
-      <div class="text-center py-12">
-        <p class="text-brand-gray/60">{emptyState}</p>
-      </div>
-    )}
-  </div>
-</section>
+<CollectionGrid
+  pageId={pageId} section={section} items={shown} collectionId={actualCollectionId}
+  eyebrow={eyebrow} title={title} subtitle={subtitle} emptyState={emptyState}
+  link={links?.[0]}
+/>

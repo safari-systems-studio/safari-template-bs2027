@@ -1,5 +1,7 @@
 ---
 import Button from "./Button.astro";
+import { sectionFieldAttrs } from "../../data/bridge.ts";
+import type { Section } from "@safari-systems-studio/template-engine";
 
 interface Props {
   links: { label: string; href?: string }[];
@@ -7,6 +9,9 @@ interface Props {
   align?: "start" | "center" | "end";
   tone?: "default" | "light";
   class?: string;
+  /** 编辑桥接：传 pageId + section 生成 links.N.label 的 data-field（发布模式自动省略） */
+  pageId?: string;
+  section?: Section;
 }
 
 const {
@@ -15,6 +20,8 @@ const {
   align = "start",
   tone = "default",
   class: extraClass = "",
+  pageId,
+  section,
 } = Astro.props as Props;
 
 const alignClass = {
@@ -35,6 +42,7 @@ const secondaryClass = tone === "light"
       variant={i === 0 ? "primary" : "secondary"}
       size={size}
       class={i > 0 ? secondaryClass : ""}
+      dataField={pageId && section ? sectionFieldAttrs(pageId, section, `links.${i}.label`)['data-field'] : undefined}
     >
       {link.label}
     </Button>
